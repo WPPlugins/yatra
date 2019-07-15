@@ -69,6 +69,7 @@ if (!class_exists('Yatra_Taxonomy_Destination')) {
 
         public function register()
         {
+            $permalinks = yatra_get_permalink_structure();
             // Add new taxonomy, make it hierarchical (like categories)
             $labels = array(
                 'name' => __('Destinations', 'yatra'),
@@ -89,7 +90,10 @@ if (!class_exists('Yatra_Taxonomy_Destination')) {
                 'show_ui' => true,
                 'show_admin_column' => true,
                 'query_var' => true,
-                'rewrite' => array('slug' => 'destination'),
+                'rewrite' => array(
+                    'slug' => $permalinks['yatra_destination_base'],
+                    'with_front' => true
+                )
             );
             register_taxonomy('destination', array('tour'), $args);
 
@@ -154,7 +158,7 @@ if (!class_exists('Yatra_Taxonomy_Destination')) {
                                     // Fire the original procedure with the same arguments
                                     uploadSuccess_original(fileObj, serverData);
                                     // Execute whatever you want here:
-                                    alert('Upload Complete!');
+
                                 }
                             }
 
@@ -163,7 +167,7 @@ if (!class_exists('Yatra_Taxonomy_Destination')) {
                             // Hooking on the uploader queue (on reset):
                             if (typeof wp.Uploader !== 'undefined' && typeof wp.Uploader.queue !== 'undefined') {
                                 wp.Uploader.queue.on('reset', function () {
-                                    alert('Upload Complete!');
+
                                 });
                             }
                         });

@@ -1,14 +1,27 @@
-<div class="tab-content tabs">
-    <div role="tabpanel" class="tab-pane fade active in" id="Section1">
+<h3 class="tab-title"><?php echo esc_html($title); ?><span class="fa fa-minus"></span></h3>
+<ul class="yatra-list yatra-itinerary-list">
+    <?php
 
-        <h3><?php echo esc_html($title); ?></h3>
-        <?php
-        foreach($itinerary as $itinerary_content){
+    foreach ($itinerary as $itinerary_item) {
+
+        echo '<li class="yatra-list-item">';
+
+        echo '<div class="yatra-itinerary-list-item">';
+
+        echo '<h4 class="yatra-heading itinerary-heading">' . esc_html($itinerary_item['itinerary_heading']) . '<span class="icon fa fa-minus"></span></h4>';
+
+        echo '<div class="yatra-content itinerary-content">';
+
+        echo '<h4 class="itinerary-title">'.esc_html($itinerary_item['itinerary_title']).'</h4>';
+
+        echo '<div class="itinerary-details">'.($itinerary_item['itinerary_details']).'</div>';
+
+        echo '</div>';
+
+        echo '</div>';
 
 
-            echo $itinerary_content['text'];
-
-        }
-        ?>
-    </div>
-</div>
+        echo '</li>';
+    }
+    ?>
+</ul>

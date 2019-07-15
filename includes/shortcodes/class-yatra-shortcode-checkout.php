@@ -46,11 +46,11 @@ class Yatra_Shortcode_Checkout
     private static function checkout()
     {
         // Show non-cart errors.
-        do_action('yatra_before_checkout_form_cart_notices');
+        do_action('yatra_before_checkout_template');
 
         $checkout = array();
 
-        $checkout = yatra_get_session('tour_cart');
+        $checkout = yatra_get_session('yatra_tour_cart');
 
         yatra_get_template('tmpl-checkout.php', array('checkout' => $checkout));
 

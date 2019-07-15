@@ -1,5 +1,10 @@
 .yatra-book-btn-wrapper {
-  text-align: center;
+  text-align: right;
+}
+
+.mb-clear {
+  clear: both;
+  display: block;
 }
 
 .yatra-content-area {
@@ -14,11 +19,17 @@
     margin: 0;
   }
   .yatra-book-now-btn {
+    line-height: 1.5em;
     padding: 10px 20px;
     display: inline-block;
     margin: 15px 0;
     background: none;
     border: 2px solid #777;
+    color: #ccc;
+    &:hover {
+      background: #fff;
+      color: #777;
+    }
   }
 }
 
@@ -155,7 +166,7 @@
     margin-right: 0;
   }
   .yatra-tab-content {
-    ul {
+    ul, ol {
       margin: 0;
       padding: 0;
       li {
@@ -177,11 +188,13 @@
         margin: 5px 0 15px;
         &:before {
           position: absolute;
-          font: normal normal normal 12px/1 FontAwesome;
+          font-family: "Font Awesome 5 Free";
+          font-weight: 900;
           font-size: 13px;
           left: 0;
           top: 4px
         }
+
       }
       &.cost_included {
         li {
@@ -208,11 +221,12 @@
         text-align: center;
         padding: 10px 0;
         /* background: #d77b5d; */
-        color: #ef805c;
-        border-bottom: 2px solid #ef805c;
+        color: #1abc9c;
+        border-bottom: 2px solid #1abc9c;
         margin-bottom: 20px;
 
       }
+
     }
     .tab-inner:after {
       clear: both;
@@ -254,10 +268,84 @@
 }
 
 .detail-tab .tabs h3 {
-  color: #ef805c;
+  color: #1abc9c;
 }
 
 .overview-section {
   padding-bottom: 20px;
   overflow: hidden;
+}
+
+.yatra-itinerary-list {
+  padding: 10px;
+}
+
+.yatra-tour-gallery li.yatra-gallery-item {
+  width: 25%;
+  float: left;
+  position: relative;
+  padding-top: 25%;
+  a {
+    display: block;
+    padding: 5px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.yatra-itinerary-list, .yatra-faq-list-item {
+  .itinerary-content, .itinerary-heading, .faq-content, .faq-heading {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 0;
+  }
+  .itinerary-heading, .faq-heading {
+    .fa, svg {
+      float: right;
+      cursor: pointer;
+    }
+  }
+}
+
+.yatra-single-meta-content {
+  float: left;
+  width: 50%;
+}
+
+.yatra-single-meta-options {
+  float: right;
+  width: 50%;
+}
+
+.entry-content {
+  &.entry-tabs {
+    &:before {
+      content: '';
+      display: block;
+      clear: both;
+      width: 100%;
+    }
+  }
+}
+
+.yatra-overlay {
+  z-index: 1000;
+  border: none;
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+  height: 100%;
+  top: 0px;
+  left: 0px;
+  background: rgb(255, 255, 255);
+  opacity: 0.6;
+  cursor: wait;
+  position: absolute;
 }

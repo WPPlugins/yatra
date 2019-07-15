@@ -9,10 +9,10 @@
   border-top: 1px solid #ddd;
   .tab-inner {
     background: #fff;
-    padding:10px;
-    border:1px solid #ddd;
-    &:focus{
-      outline:none;
+    padding: 10px;
+    border: 1px solid #ddd;
+    &:focus {
+      outline: none;
     }
   }
 }
@@ -22,9 +22,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid #0274be;
+  border: 1px solid #1abc9c;
   font-size: 0;
-  background: #0274be;
+  background: #1abc9c;
 }
 
 .yatra-tabs > ul .indicator {
@@ -54,28 +54,43 @@
   text-align: center;
   font-weight: bold;
   color: #fff;
-  border-right: 1px solid #0274be;
-
+  border-right: 1px solid #00bc7c;
 
 }
 
 .yatra-tabs > ul li a:focus {
   text-shadow: none;
   box-shadow: none;
-  outline:none;
+  outline: none;
 }
 
 .yatra-tabs > ul li:last-child a {
   border-right: 0;
 }
 
-.yatra-tabs > ul li a[aria-selected], .yatra-tabs > ul li a:hover {
-  color: #0274be;
+.yatra-tabs > ul li a[data-aria-selected],
+.yatra-tabs > ul li a:hover,
+.yatra-tabs > ul li.active a,
+.yatra-tabs > ul li.active:hover a,
+.yatra-tabs > ul li a:hover {
+  color: #1abc9c;
   background: #fff;
 
 }
 
-.yatra-tabs > ul li a[aria-selected]:before {
+.yatra-tabs {
+  ul.yatra-tab-wrap {
+    li.item {
+      & > a {
+        .fa, svg {
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+}
+
+.yatra-tabs > ul li a[data-aria-selected]:before {
   /*-webkit-transform: translateZ(0) translateY(0);
   transform: translateZ(0) translateY(0);*/
 }
@@ -86,6 +101,12 @@
 
 .yatra-tabs section.yatra-tab-content {
   padding: 15px;
+  h3.tab-title {
+    .fa, svg {
+      float: right;
+      cursor: pointer;
+    }
+  }
 }
 
 .yatra-field-wrap p {
