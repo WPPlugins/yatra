@@ -9,9 +9,10 @@ if (!function_exists('yatra_get_taxonomy_term_lists')) {
 
         if ($terms) {
             printf(
-            /* translators: 1: SVG icon. 2: posted in label, only visible to screen readers. 3: list of categories. */
-                '<span class="cat-links"><span class="screen-reader-text">%1$s</span>%2$s</span>',
-                __('Posted in', 'yatra'),
+            /* translators: 1: Taxonomy name 2: SVG icon. 3: posted in label, only visible to screen readers.*/
+                '<span class="cat-links %1$s-links"><span class="screen-reader-text">%2$s</span>%3$s</span>',
+                ($taxonomy),
+                ucwords($taxonomy),
                 $terms
             ); // WPCS: XSS OK.
         }
@@ -202,12 +203,11 @@ if (!function_exists('yatra_entry_meta_for_frontend_archive')) {
     }
 }
 
-
 if (!function_exists('yatra_entry_meta_options')) {
 
-    function yatra_entry_meta_options()
+    function yatra_entry_meta_options($post_id = 0)
     {
-        $post_id = get_the_id();
+        $post_id = $post_id > 0 ? $post_id : get_the_id();
 
         $meta_frontend = yatra_entry_meta_for_frontend_archive($post_id);
 
@@ -236,7 +236,7 @@ if (!function_exists('yatra_entry_meta_options')) {
 
             $list .= '<li><i class="' . esc_attr($icon) . '"></i>&nbsp;<strong>' . esc_html($title) . ': </strong>' . ($text) . '</li>';
         }
-        echo '<ul>';
+        echo '<ul class="yatra-tour-meta-options">';
 
         echo $list;
 
@@ -657,6 +657,14 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'is_multiple' => true,
                 'select2' => true,
                 'row_start' => true,
+
+            ),
+            'yatra_tour_meta_tour_featured' => array(
+                'name' => 'yatra_tour_meta_tour_featured',
+                'title' => esc_html__('Feature this tour', 'yatra'),
+                'type' => 'checkbox',
+                'wrap_class' => 'yatra-right',
+                'row_end' => true,
 
             ),
             'yatra_tour_meta_tour_tabs_ordering' => array(

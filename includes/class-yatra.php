@@ -209,6 +209,7 @@ final class Yatra
         include_once YATRA_ABSPATH . 'includes/class-yatra-custom-post-type.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-taxonomy.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-metabox.php';
+        include_once YATRA_ABSPATH . 'includes/class-yatra-widgets.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-shortcodes.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-ajax.php';
 
@@ -245,7 +246,9 @@ final class Yatra
 
 
         // Classes/actions loaded for the frontend and for ajax requests.
-        if ($this->is_request('frontend')) {
+        //if ($this->is_request('frontend')) {
+        if (is_null($this->cart) || !$this->cart instanceof Yatra_Cart) {
+
             $this->initialize_cart();
         }
 
