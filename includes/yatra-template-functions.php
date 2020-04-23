@@ -169,6 +169,8 @@ if (!function_exists('yatra_account_bookings')) {
 
             $yatra_booking_meta = get_post_meta($booking_id, 'yatra_booking_meta', true);
 
+
+
             yatra_get_template('myaccount/tmpl-booking-details.php', array('yatra_booking_meta' => $yatra_booking_meta));
 
         } else {
@@ -198,6 +200,7 @@ if (!function_exists('yatra_account_bookings')) {
 
                 array_push($booking_details, $booking_detail);
             }
+
             yatra_get_template('myaccount/tmpl-booking.php', array('booking_details' => $booking_details));
         }
     }
@@ -348,3 +351,33 @@ if (!function_exists('yatra_my_account_change_password_form_fields')) {
         $yatra_user->change_password_form_fields();
     }
 }
+
+if (!function_exists('yatra_single_tour_additional_information')) {
+
+    function yatra_single_tour_additional_information()
+    {
+        $additional_info = yatra_tour_additional_info();
+        yatra_get_template('parts/tour-additional.php',
+            array(
+                'additional_info' => $additional_info
+            )
+        );
+
+    }
+}
+
+if (!function_exists('yatra_cart_edit_person_pricing_details')) {
+
+    function yatra_cart_edit_person_pricing_details($cart_id, $cart_items, $tour_id)
+    {
+        $booking_pricing_info = yatra_cart_pricing_details($tour_id, $cart_items);
+
+        yatra_get_template('tmpl-cart-edit-form.php',
+            array(
+                'yatra_booking_pricing_info' => $booking_pricing_info,
+            )
+        );
+
+    }
+}
+

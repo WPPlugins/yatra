@@ -1,4 +1,5 @@
 <?php
+include_once YATRA_ABSPATH . 'includes/hooks/yatra-template-hooks.php';
 
 if (!function_exists('yatra_checkout_form_fields')) {
 
@@ -54,7 +55,7 @@ if (!function_exists('yatra_main_content_callback')) {
     function yatra_main_content_callback()
     {
         ?>
-        <main id="main" class="site-main">
+        <main id="main" class="site-main yatra-site-main">
 
             <?php
 
@@ -107,7 +108,6 @@ if (!function_exists('yatra_after_main_content_loop_callback')) {
             return;
         }
 
-        yatra_book_now_button();
     }
 
     add_action('yatra_after_main_content_loop', 'yatra_after_main_content_loop_callback');
@@ -117,17 +117,10 @@ function yatra_book_now_button()
 { ?>
     <div class="yatra-book-btn-wrapper book-btn">
         <?php $book_now_text = get_option('yatra_booknow_button_text', __('Book now', 'yatra')); ?>
-        <label><?php echo __('Number of person: ', 'yatra') ?>
-            <input type="number" name="yatra_number_of_person"
-                   class="yatra_number_of_person"
-                   id="yatra_number_of_person"
-                   placeholder="<?php echo __('Number of person: ', 'yatra') ?>"
-                   value="1"/>
-        </label>
-        <a href="" class="btn primary-btn yatra-book-now-btn"
-           data-text="<?php echo esc_attr($book_now_text); ?>"
-           data-loading-text="<?php echo esc_attr(get_option('yatra_booknow_loading_text', __('Loading....', 'yatra'))) ?>"
-           data-tour-id="<?php the_ID(); ?>"><?php echo esc_html($book_now_text); ?></a>
+        <button type="submit" class="btn primary-btn yatra-book-now-btn"
+                data-text="<?php echo esc_attr($book_now_text); ?>"
+                data-loading-text="<?php echo esc_attr(get_option('yatra_booknow_loading_text', __('Loading....', 'yatra'))) ?>"
+                data-tour-id="<?php the_ID(); ?>"><?php echo esc_html($book_now_text); ?></button>
     </div>
     <?php
 }

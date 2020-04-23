@@ -69,9 +69,18 @@ if (!class_exists('Yatra_Tour_Booking')) {
 
                         $booking_post_meta['yatra_tour_meta_tour_duration_days'] = get_post_meta($yatra_tour_id, 'yatra_tour_meta_tour_duration_days', true);
 
+                        $booking_post_meta['yatra_tour_meta_tour_fixed_departure'] = get_post_meta($yatra_tour_id, 'yatra_tour_meta_tour_fixed_departure', true);
+
+                        $booking_post_meta['yatra_tour_meta_tour_start_date'] = get_post_meta($yatra_tour_id, 'yatra_tour_meta_tour_start_date', true);
+
+                        $booking_post_meta['yatra_tour_meta_tour_end_date'] = get_post_meta($yatra_tour_id, 'yatra_tour_meta_tour_end_date', true);
+
                         $booking_post_meta['yatra_tour_meta_tour_country'] = get_post_meta($yatra_tour_id, 'yatra_tour_meta_tour_country', true);
 
                         $booking_post_meta['yatra_currency_symbol'] = $currency_symbol;
+
+                        $booking_post_meta['yatra_multiple_pricing'] = get_post_meta($yatra_tour_id, 'yatra_multiple_pricing', true);
+
 
                         $booking_post_meta['yatra_currency'] = $currency;
 
@@ -128,9 +137,9 @@ if (!class_exists('Yatra_Tour_Booking')) {
 
                 $customer_id = Yatra_Customers::get_instance()->update($yatra_tour_customer_info, $yatra_booking_meta_params);
 
-                if (!yatra_enable_guest_checkout()) {
+                $current_user_id = get_current_user_id();
 
-                    $current_user_id = get_current_user_id();
+                if ($current_user_id > 0) {
 
                     update_post_meta($booking_id, 'yatra_user_id', $current_user_id);
 
@@ -205,7 +214,7 @@ if (!class_exists('Yatra_Tour_Booking')) {
             $booking_details->yatra_booking_meta_params = $yatra_booking_meta_params;
 
             $booking_details->yatra_customer_id = $customer_id;
-            
+
             $booking_details->yatra_user_id = $user_id;
 
             return $booking_details;
