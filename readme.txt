@@ -3,7 +3,7 @@ Contributors: Mantrabrain, ughimire1
 Tags: travel, travel-booking, tour-booking, tour-operator, travel-agency, package-booking, trip-booking, tours, packages
 Requires at least: 4.7
 Tested up to: 5.8.1
-Stable tag: 2.0.14
+Stable tag: 2.0.15
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -20,7 +20,7 @@ Compatible theme [Yatri](https://wpyatri.com/?ref=yatrapluginorg)is live now
 == Installation ==
 
 1. Install the plugin either via the WordPress.org plugin directory, or by uploading the files to your server (in the /wp-content/plugins/ directory).
-2. Activate the Mantra Audience plugin through the 'Plugins' menu in WordPress.
+2. Activate the Yatra plugin through the 'Plugins' menu in WordPress.
 
 
 == Yatra - Features ==
@@ -103,7 +103,8 @@ Shortcode for Tour Listing:
 
 == Changelog ==
 
-= 2.0.14 | 2021/10/05 =
-* Fixed - PHP error on extra tab
-* Fixed - Ordering issue
+= 2.0.15 | 2021/10/08 =
+* Fixed - Tab Ordering
+* Added - Dynamic Tab and design setting
+
 
