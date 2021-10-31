@@ -1,15 +1,53 @@
 // @var yatra_params
 (function ($) {
+    let yatra_availability_enable_dates = yatra_params.single_tour.enabled_dates;
+    let yatra_availability_date_data = yatra_params.single_tour.all_available_date_data;
     var YatraFrontend = function ($) {
         return {
-
             init: function () {
                 this.cacheDom();
                 this.bindEvents();
                 this.initLib();
+                this.initNiceNumber();
+                this.initDateTimePicker();
+            },
+            initNiceNumber: function () {
+                var _that = this;
+                $('body').on('click', '.yatra-nice-input-number button.plus-button', function () {
+                    var input = $(this).closest('.yatra-nice-input-number').find('input');
+                    _that.calculateNiceNumber(input, 'plus');
+                });
+                $('body').on('click', '.yatra-nice-input-number button.minus-button', function () {
+                    var input = $(this).closest('.yatra-nice-input-number').find('input');
+                    _that.calculateNiceNumber(input, 'minus');
+                });
+            },
+            calculateNiceNumber: function (input, type) {
+                var step = input.attr('data-step') === undefined ? 1 : parseInt(input.attr('data-step'));
+                var max = input.attr('data-max') === undefined ? 99999 : parseInt(input.attr('data-max'));
+                var min = input.attr('data-min') === undefined ? 0 : parseInt(input.attr('data-min'));
+                var current = parseInt(input.val());
+
+                if (type === 'plus') {
+                    current = current + step;
+                } else {
+                    current = current - step;
+                }
+
+                if (current >= max) {
+                    input.val(max).trigger('change');
+                    return;
+                }
+                if (current < min) {
+                    input.val(min).trigger('change');
+                    return;
+                }
+
+                input.val(current).trigger('change');
             },
             cacheDom: function () {
                 this.$booking_form = $('#yatra-tour-booking-form-fields');
+                this.$enquiry_form = $('#yatra-tour-enquiry-form-fields');
                 this.$yatra_update_cart = $('.yatra_update_cart');
             },
 
@@ -22,6 +60,12 @@
                     $this.bookTour(form_data);
                 });
 
+                this.$enquiry_form.on('submit', function (e) {
+                    e.preventDefault();
+                    var form_data = $(this).serialize();
+                    $this.sendEnquiry(form_data);
+                });
+
                 $('body').on('click', '.yatra_update_cart', function (e) {
 
                     e.preventDefault();
@@ -31,7 +75,7 @@
 
                     $this.update_cart(form_data, $(this));
                 });
-                $('body').on('click', 'table.yatra_cart_table input.yatra-number-of-person-field', function (e) {
+                $('body').on('change', 'table.yatra_cart_table input.yatra-number-of-person-field', function (e) {
                     e.preventDefault();
 
                     var yatra_cart_table = $(this).closest('.yatra_cart_table');
@@ -45,7 +89,7 @@
                         if ($(this).find('.icon').length === 0 && $(this).find('svg').length === 0) {
                             return;
                         }
-                        var toggle_node = $(this).find('.icon').length!==0 ? $(this).find('.icon'): $(this).find('svg');
+                        var toggle_node = $(this).find('.icon').length !== 0 ? $(this).find('.icon') : $(this).find('svg');
 
                         if (toggle_node.hasClass('fa-minus')) {
 
@@ -59,7 +103,7 @@
                     if ($(this).find('.icon').length === 0 && $(this).find('svg').length === 0) {
                         return;
                     }
-                    var toggle_node = $(this).find('.icon').length!==0 ? $(this).find('.icon'): $(this).find('svg');
+                    var toggle_node = $(this).find('.icon').length !== 0 ? $(this).find('.icon') : $(this).find('svg');
                     var span = $('<span class=""/>');
                     var heading = toggle_node.closest('h3');
                     toggle_node.hide();
@@ -83,6 +127,11 @@
 
                     heading.append(span);
                     toggle_node.remove();
+
+                });
+                $('body').on('click', '.yatra-enquiry-now-btn', function (event) {
+                    $('#yatra-tour-sidebar-tabs').find('.yatra-tab-wrap li').find('a[aria-controls="yatra-tour-enquiry-form"]').trigger('click');
+                    event.preventDefault();
 
                 });
 
@@ -157,11 +206,16 @@
                     },
                     success: function (response) {
 
-
+                        var el = cart_form.closest('.yatra-shortcode-wrapper');
                         if (response.success === true) {
-
+                            var table = response.data.table;
                             cart_form.find('.yatra-cart-table-wrapper').find('table.yatra_cart_table').remove();
-                            cart_form.find('.yatra-cart-table-wrapper').append(response.data)
+                            cart_form.find('.yatra-cart-table-wrapper').append(table)
+                            YatraMessages.showSuccess(el, response.data.message);
+
+                        } else {
+                            YatraMessages.showError(el, response.data);
+
                         }
                         cart_form.find('.yatra-overlay').remove();
                     },
@@ -185,9 +239,13 @@
                     },
                     success: function (data) {
 
+                        var el = $('.yatra-book-btn-wrapper.book-btn');
                         if (data.success === true) {
 
                             window.location = data.data.cart_page_url;
+
+                        } else {
+                            YatraMessages.showError(el, data.data);
 
                         }
                     },
@@ -195,7 +253,136 @@
                         $this.removeLoading($btn);
                     }
                 });
-            }
+            },
+
+            sendEnquiry: function (form_data) {
+                var $this = this;
+                $.ajax({
+                    type: "POST",
+                    url: yatra_params.ajax_url,
+                    data: form_data,
+                    beforeSend: function () {
+                        $this.$enquiry_form.find('fieldset').prop('disabled', true);
+                    },
+                    success: function (data) {
+                        var el = $('.yatra-enquiry-submit-btn-wrapper');
+
+                        if (data.success === true) {
+                            YatraMessages.showSuccess(el, data.data);
+                            $this.$enquiry_form[0].reset();
+
+                        } else {
+                            YatraMessages.showError(el, data.data);
+                        }
+                    },
+                    complete: function () {
+                        $this.$enquiry_form.find('fieldset').prop('disabled', false);
+                    }
+                });
+            },
+            initDateTimePicker: function () {
+
+                var _that = this;
+                if ($(".yatra_tour_start_date").length === 0) {
+                    return;
+                }
+                var single_tour = yatra_params.single_tour;
+
+                let container = $(".yatra-calendar-wrap").YatraCalendar({
+
+                    fixedStartDay: 0, // begin weeks by sunday
+
+                    enable: function (d) {
+                        return yatra_availability_enable_dates;
+                    },
+
+                    onDayCreate: function (el, fullDate, day, month, year) {
+                        var date = fullDate.trim();
+                        var object = yatra_availability_date_data[date];
+                        if (object !== undefined && !$(el).hasClass('disabled')) {
+                            var class_name = 'yatra-tippy-tooltip yatra-availability-' + object.availability;
+                            $(el).addClass(class_name).attr('data-tippy-content', object.description);
+                        }
+                    },
+                    onCalendarLoad: function () {
+                        tippy('.yatra-tippy-tooltip', {
+                            allowHTML: true,
+                        });
+                    },
+                    onDateSelect: function (date) {
+                        $(".yatra_tour_start_date").find('input').attr('data-selected-date', date).val(date);
+
+                        const date_full = new Date(date);  // 2009-11-10
+                        const month = date_full.toLocaleString('default', {month: 'long'});
+                        
+                        var date_string = month + ' ' + date_full.getDate() + ', ' + date_full.getFullYear();
+
+                        $('.tour-info-pricing-header').find('h2').html(date_string);
+                        $.ajax({
+                            type: "POST",
+                            url: yatra_params.ajax_url,
+                            data: {
+                                tour_id: $('form#yatra-tour-booking-form-fields').find('input[name="tour_id"]').val(),
+                                selected_date: date,
+                                action: yatra_params.single_tour.availability_action,
+                                yatra_nonce: yatra_params.single_tour.availability_nonce
+                            },
+                            beforeSend: function () {
+                                $("#yatra-tour-booking-form").addClass('yatra-loading');
+                            },
+                            success: function (data) {
+
+                                if (typeof data.success !== undefined) {
+                                    if (data.success) {
+                                        $('.yatra-tour-booking-pricing-wrap').html(data.data);
+                                    }
+                                }
+
+                            },
+                            complete: function () {
+
+                                $("#yatra-tour-booking-form").removeClass('yatra-loading');
+                            }
+                        });
+                    },
+
+                    onBeforeMonthChange: function (month, year) {
+                        var _that = this;
+                        var selected_date = year + '-' + (month + 1) + '-01';
+                        $("#yatra-tour-booking-form").addClass('yatra-loading');
+                        $.ajax({
+                            type: "POST",
+                            url: yatra_params.ajax_url,
+                            async: false,
+                            data: {
+                                tour_id: $('form#yatra-tour-booking-form-fields').find('input[name="tour_id"]').val(),
+                                selected_date: selected_date,
+                                action: yatra_params.single_tour.availability_month_action,
+                                yatra_nonce: yatra_params.single_tour.availability_month_nonce
+                            },
+                            beforeSend: function () {
+
+                            },
+                            success: function (data) {
+                                if (typeof data.success) {
+                                    yatra_availability_enable_dates = data.data.enable_dates;
+                                    yatra_availability_date_data = data.data.available_data;
+                                }
+
+                            },
+                            complete: function () {
+                            }
+                        });
+                        $("#yatra-tour-booking-form").removeClass('yatra-loading');
+                    }
+
+                });
+
+                tippy('.yatra-tippy-tooltip', {
+                    allowHTML: true,
+                });
+            },
+
 
         };
     }(jQuery);
@@ -230,16 +417,16 @@
                     },
 
                     bindEvents: function () {
-                        this.$tabLink.on('click', function () {
+                        this.$tabLink.on('click', function (e) {
 
-                            this.changeTab();
+                            this.changeTab(e);
                         }.bind(this));
                         this.$tabLink.on('keydown', function () {
-                            this.changeTabKey();
+                            this.changeTabKey(e);
                         }.bind(this));
                     },
 
-                    changeTab: function () {
+                    changeTab: function (event) {
                         var self = $(event.target);
                         event.preventDefault();
                         this.removeTabFocus();
@@ -248,7 +435,7 @@
                         this.setSelectedTabPanel(self);
                     },
 
-                    changeTabKey: function () {
+                    changeTabKey: function (event) {
                         var self = $(event.target),
                             $target = this.setKeyboardDirection(self, event.keyCode);
 
@@ -342,6 +529,53 @@
 
         // allow jQuery chaining
         return this;
+    };
+
+
+    var YatraMessages = {
+
+        getMessageHTML: function (messages) {
+            var message_html = $("<ul/>");
+
+            if (typeof messages === "object") {
+                messages.forEach((value, index) => {
+                    var li = $('<li/>').text(value);
+                    message_html.append(li);
+                });
+            } else if (typeof messages === "string") {
+                var li = $('<li/>').text(messages);
+                message_html.append(li);
+            }
+            return message_html;
+        },
+        showError: function (el, messages) {
+
+            var message_html = this.getMessageHTML(messages);
+
+            var error_html = $('<div class="yatra-message yatra-error"/>');
+
+            error_html.append(message_html);
+
+            $(el).find('.yatra-message').remove();
+
+            $(el).append(error_html);
+
+            $(el).find('.yatra-message').delay(5000).fadeOut(800);
+        },
+        showSuccess: function (el, messages) {
+
+            var message_html = this.getMessageHTML(messages);
+
+            var error_html = $('<div class="yatra-message yatra-success"/>');
+
+            error_html.append(message_html);
+
+            $(el).find('.yatra-message').remove();
+
+            $(el).append(error_html);
+
+            $(el).find('.yatra-message').delay(5000).fadeOut(800);
+        }
     };
 
     $(document).ready(function () {

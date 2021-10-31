@@ -148,14 +148,18 @@
 
     var YatraAdmin = {
 
+
         init: function () {
 
             this.initElement();
             this.initLib();
             this.initGalleryBuilder();
             this.groupPricing();
-            this.fixedDeparture();
+            this.conditionalVisibility();
             this.initDateTimePicker();
+            this.initDateRangePicker();
+
+
         },
         initElement: function () {
             this.gallery_upload_frame = '';
@@ -165,7 +169,64 @@
             if (typeof "select2" !== 'undefined') {
                 $('.yatra-select2').select2();
             }
+
+            tippy('.yatra-tippy-tooltip', {
+                //content: "Hello World",
+
+                allowHTML: true,
+            });
+
+
         },
+        conditionalVisibility: function () {
+
+            var _that = this;
+
+            var conditions = yatra_admin_params.visibility_conditions;
+
+            for (var eventTarget in conditions) {
+
+                if (conditions.hasOwnProperty(eventTarget)) {
+
+                    $('body').on('change', '#' + eventTarget, function (event) {
+
+                        var type = event.target.type;
+
+                        var currentValue = $(this).val();
+
+                        var id = $(this).attr('id');
+
+                        if (type === "checkbox") {
+                            currentValue = $(this).prop("checked");
+                        }
+
+                        _that.applyConditionalVisibility(id, currentValue);
+
+                    });
+                }
+            }
+            //  console.log(conditions);
+        },
+
+        applyConditionalVisibility: function (id, currentValue) {
+
+
+            var all_values = yatra_admin_params.visibility_conditions[id];
+
+            var loopIndex = 0;
+            for (loopIndex = 0; loopIndex < all_values.length; ++loopIndex) {
+                var value = all_values[loopIndex].value;
+                var target = all_values[loopIndex].target;
+                if ($('#' + target).length > 0) {
+                    if (value === currentValue) {
+                        $('#' + target).closest('.yatra-field-wrap').removeClass('yatra-hide');
+                    } else {
+                        $('#' + target).closest('.yatra-field-wrap').addClass('yatra-hide');
+                    }
+                }
+            }
+        },
+
         initGalleryBuilder: function () {
             var uploadBtn = $('.mb-gallery-add');
             var parent = uploadBtn.closest('.mb-admin-gallery');
@@ -253,6 +314,14 @@
                     $(this).closest('.yatra-pricing-group-wrap-container').remove();
                 }
             });
+            $('body').on('change', '.yatra_multiple_pricing_price_per', function () {
+                var val = $(this).val();
+                if (val === 'group') {
+                    $(this).closest('.yatra-pricing-group-wrap').find('.yatra_multiple_pricing_group_size').removeClass('yatra-hide');
+                } else {
+                    $(this).closest('.yatra-pricing-group-wrap').find('.yatra_multiple_pricing_group_size').addClass('yatra-hide');
+                }
+            });
         },
         uniqid: function () {
             return '_' + Math.random().toString(36).substr(2, 9);
@@ -260,25 +329,7 @@
         _replaceAll: function (str, toReplace, replaceWith) {
             return str ? str.split(toReplace).join(replaceWith) : '';
         },
-        fixedDeparture: function () {
-            $('#yatra_tour_meta_tour_fixed_departure').on('click', function () {
 
-                if ($(this).prop('checked') == true) {
-                    $('div[data-wrap-id="yatra_tour_meta_tour_start_date"]').removeClass('yatra-hide');
-                    $('div[data-wrap-id="yatra_tour_meta_tour_end_date"]').removeClass('yatra-hide');
-
-                    $('div[data-wrap-id="yatra_tour_meta_tour_duration_days"]').addClass('yatra-hide');
-                    $('div[data-wrap-id="yatra_tour_meta_tour_duration_nights"]').addClass('yatra-hide');
-                } else {
-                    $('div[data-wrap-id="yatra_tour_meta_tour_start_date"]').addClass('yatra-hide');
-                    $('div[data-wrap-id="yatra_tour_meta_tour_end_date"]').addClass('yatra-hide');
-
-                    $('div[data-wrap-id="yatra_tour_meta_tour_duration_days"]').removeClass('yatra-hide');
-                    $('div[data-wrap-id="yatra_tour_meta_tour_duration_nights"]').removeClass('yatra-hide');
-                }
-            });
-
-        },
         initDateTimePicker: function () {
 
             if ($.fn.yatra_datepicker) {
@@ -325,6 +376,122 @@
 
                 });
             }
+        },
+        initDateRangePicker: function () {
+            var _that = this;
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+            var dateFormat = 'YYYY-MM-DD';
+
+            var drpconfig = {
+                opens: 'right',
+                locale: {
+                    format: dateFormat,
+                },
+                minDate: new Date(),
+                selectPastInvalidDate: false,
+                isInvalidDate: function (date, log) {
+                    return _that.getSelectedDateRanges($('#yatra_tour_meta_availability_date_ranges')).reduce(function (bool, range) {
+                        return bool || (date >= moment(range.start) && date <= moment(range.end));
+                    }, false);
+                },
+            };
+            $('.yatra-daterange-picker').daterangepicker(drpconfig);
+            $('.yatra-daterange-picker').on('apply.daterangepicker', function (event, picker) {
+
+                var start_date = picker.startDate.format(dateFormat);
+                var end_date = picker.endDate.format(dateFormat);
+                var wrap_ul = $(this).closest('.yatra-field-wrap').find('ul.yatra-daterange-list');
+
+                var updateStatus = _that.updateSelectedDateRanges(start_date, end_date, $(this).closest('.yatra-field-wrap').find('input'));
+                if (updateStatus) {
+                    var list_item = $('<li class="yatra-tippy-tooltip"  data-tippy-content="' + start_date + ' - ' + end_date + '" data-start-date="' + start_date + '" data-end-date="' + end_date + '"/>');
+                    list_item.append('<small class="dashicons dashicons-no"></small><span>' + start_date + ' - ' + end_date + '</span>');
+                    wrap_ul.append(list_item);
+                    tippy('.yatra-daterange-list li', {
+                        allowHTML: true,
+                    });
+                }
+
+            });
+            $('body').on('click', 'ul.yatra-daterange-list li small.dashicons', function () {
+
+
+                _that.deleteSelectedDateRanges($(this));
+                $(this).closest('li').remove();
+            });
+        },
+        getSelectedDateRanges: function (el) {
+
+
+            var ranges = el.val();
+
+
+            return ranges == null || ranges === "" ? [] : Object.values(JSON.parse(ranges));
+
+        },
+        deleteSelectedDateRanges: function (el) {
+
+            var start_date = el.closest('li').attr('data-start-date');
+            var end_date = el.closest('li').attr('data-end-date');
+            var selectedDateRanges = this.getSelectedDateRanges(el.closest('.yatra-field-wrap').find('input'));
+            var updatedRanges = [];
+            selectedDateRanges.every(function (arr_obj, number) {
+                var arrStartDate = arr_obj.start;
+                var arrEndDate = arr_obj.end;
+                if (start_date !== arrStartDate && end_date !== arrEndDate) {
+                    updatedRanges.push(arr_obj);
+                }
+
+            });
+            var rangesString = JSON.stringify(updatedRanges);
+            el.closest('.yatra-field-wrap').find('input').val(rangesString);
+        },
+        updateSelectedDateRanges: function (start_date, end_date, el) {
+            var _that = this;
+            var status = true;
+            var selectedDateRanges = (this.getSelectedDateRanges(el.closest('.yatra-field-wrap').find('input')));
+
+            selectedDateRanges.every(function (arr_obj) {
+                var arrStartDate = arr_obj.start;
+                var arrEndDate = arr_obj.end;
+                var isOverlap = _that.isDateRangeOverlaps(start_date, end_date, arrStartDate, arrEndDate);
+                if (isOverlap) {
+
+                    status = false;
+                    alert('You cant select that range because one of the selected date range already included into this range.');
+                    return status;
+                }
+
+            });
+            if (!status) {
+                return false;
+            }
+            selectedDateRanges.push({
+                'start': start_date,
+                'end': end_date
+            });
+            var sortedDateRanges = selectedDateRanges.sort((a, b) => moment(a.start) - moment(b.start))
+            var rangesString = JSON.stringify(sortedDateRanges);
+            el.closest('.yatra-field-wrap').find('input').val(rangesString);
+
+            return status;
+        },
+        isDateRangeOverlaps: function (a_start, a_end, b_start, b_end) {
+            a_start = moment(a_start);
+            a_end = moment(a_end);
+            b_start = moment(b_start);
+            b_end = moment(b_end);
+            /*if (a_start <= b_start && b_start <= a_end) return true; // b starts in a
+            if (a_start <= b_end && b_end <= a_end) return true; // b ends in a
+            if (b_start <= a_start && a_end <= b_end) return true; // a in b*/
+
+            if (a_start <= b_start && a_end >= b_start) return true; // b start in a range
+            if (a_start <= b_end && a_end >= b_end) return true; // b end  in a range
+            if (b_start <= a_start && b_end >= a_start) return true; // a start in b range
+            if (b_start <= a_end && b_end >= a_end) return true; // a end  in b range
+
+            return false;
         }
 
     };
@@ -354,16 +521,25 @@
                 this.changeTab();
             }.bind(this));
 
-            $('body').on('click', '.mb-repeator-heading span.toggle', function () {
+            $('body').on('click', '.mb-repeator-heading', function (e) {
 
+                if ($(e.target).hasClass('add') || $(e.target).hasClass('remove')) {
+                    return;
+                }
                 $(this).closest('.mb-repeator').find('.mb-repeator-fields').slideToggle('slow', function () {
-
+                    if ($(this).closest('.mb-repeator').find('.toggle').hasClass('dashicons-arrow-down-alt2')) {
+                        $(this).closest('.mb-repeator').find('.toggle').removeClass('dashicons-arrow-down-alt2')
+                        $(this).closest('.mb-repeator').find('.toggle').addClass('dashicons-arrow-up-alt2')
+                    } else {
+                        $(this).closest('.mb-repeator').find('.toggle').removeClass('dashicons-arrow-up-alt2')
+                        $(this).closest('.mb-repeator').find('.toggle').addClass('dashicons-arrow-down-alt2')
+                    }
                 });
             });
 
             $('body').on('click', '.mb-repeator-heading span.add', function () {
 
-                $(this).closest('.mb-meta-vertical-tab-content-item').find('.mb-repeator:last').after($(this).closest('.mb-repeator').clone());
+                $(this).closest('.mb-meta-vertical-tab-content-item').find('.mb-repeator:last').closest('.yatra-field-wrap').after($(this).closest('.yatra-field-wrap').clone());
 
                 var node = $(this).closest('.mb-meta-vertical-tab-content-item').find('.mb-repeator:last').find('.mb-repeator-heading-input');
 
@@ -495,6 +671,7 @@
 
             this.$tabPanel.removeClass('active');
             this.$tabList.closest('section').find('.mb-meta-vertical-tab-content-item[data-tab-content="' + data_tab_content_id + '"]').addClass('active');
+            $('input#yatra_tour_meta_tour_admin_subtab_active_tab').val(data_tab_content_id);
         },
         tabReordering: function () {
             var $this = this;

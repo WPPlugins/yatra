@@ -11,8 +11,19 @@ if (!class_exists('Yatra_Assets')) {
         public function scripts($hook)
         {
 
-            wp_enqueue_script( 'jquery-ui-datepicker' );
-            wp_enqueue_style( 'jquery-ui-datepicker' );
+            wp_enqueue_script('jquery-ui-datepicker');
+
+            wp_enqueue_style('jquery-ui-datepicker');
+
+            wp_register_script('yatra-popper', YATRA_PLUGIN_URI . '/assets/lib/popperjs/popper.js', array(), YATRA_VERSION);
+
+            wp_register_script('yatra-tippy', YATRA_PLUGIN_URI . '/assets/lib/tippyjs/tippy.js', array(), YATRA_VERSION);
+
+            wp_register_script('yatra-moment', YATRA_PLUGIN_URI . '/assets/lib/moment/js/moment.min.js', false, YATRA_VERSION);
+
+
+            wp_register_style('yatra-calendarcss', YATRA_PLUGIN_URI . '/assets/lib/yatra-calendar/css/yatra-calendar.css', false, YATRA_VERSION);
+            wp_register_script('yatra-calendarjs', YATRA_PLUGIN_URI . '/assets/lib/yatra-calendar/js/yatra-calendar.js', false, YATRA_VERSION);
 
             // Register Only Script
             wp_register_script('yatra-select2js', YATRA_PLUGIN_URI . '/assets/lib/select2/js/select2.min.js', false, YATRA_VERSION);
@@ -26,7 +37,8 @@ if (!class_exists('Yatra_Assets')) {
             wp_register_style('lightbox', YATRA_PLUGIN_URI . '/assets/lib/lightbox2/css/lightbox.css', false, '2.11.0');
 
             // Other Register and Enqueue
-            wp_register_style('yatra-style', YATRA_PLUGIN_URI . '/assets/css/yatra.css', array('yatra-font-awesome', 'lightbox'), YATRA_VERSION);
+            wp_register_style('yatra-style', YATRA_PLUGIN_URI . '/assets/css/yatra.css',
+                array('yatra-font-awesome', 'lightbox', 'yatra-calendarcss'), YATRA_VERSION);
             wp_enqueue_style('yatra-style');
 
             wp_register_script('lightbox-script', YATRA_PLUGIN_URI . '/assets/lib/lightbox2/js/lightbox.js', false, '2.11.0');
@@ -34,15 +46,40 @@ if (!class_exists('Yatra_Assets')) {
             wp_enqueue_script('yatra-select2js');
             wp_enqueue_style('yatra-select2css');
 
-            wp_register_script('yatra-script', YATRA_PLUGIN_URI . '/assets/js/yatra.js', array('jquery', 'lightbox-script'), YATRA_VERSION);
+            wp_register_script('yatra-script', YATRA_PLUGIN_URI . '/assets/js/yatra.js',
+                array('jquery', 'lightbox-script', 'yatra-moment', 'yatra-popper', 'yatra-tippy', 'yatra-calendarjs'), YATRA_VERSION);
             wp_enqueue_script('yatra-script');
 
+            $enabled_date = array();
+
+            $yatra_available_date_data = array();
+
+            if (is_singular('tour')) {
+                $date_range = yatra_get_current_month_start_and_end_date();
+
+                $yatra_available_date_data = Yatra_Core_Tour_Availability::get_availability(get_the_ID(), $date_range['start'], $date_range['end'], array(
+                    'is_expired' => false,
+                    'is_full' => false
+                ), true);
+
+           
+                $enabled_date = array_keys($yatra_available_date_data);
+
+            }
             $yatra_params = array(
 
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'booking_params' => array(
                     'booking_action' => 'yatra_tour_add_to_cart',
                     'booking_nonce' => wp_create_nonce('wp_yatra_tour_add_to_cart_nonce')
+                ),
+                'single_tour' => array(
+                    'enabled_dates' => $enabled_date,
+                    'all_available_date_data' => $yatra_available_date_data,
+                    'availability_action' => 'yatra_tour_frontend_availability',
+                    'availability_nonce' => wp_create_nonce('wp_yatra_tour_frontend_availability_nonce'),
+                    'availability_month_action' => 'yatra_tour_frontend_availability_month',
+                    'availability_month_nonce' => wp_create_nonce('wp_yatra_tour_frontend_availability_month_nonce')
                 )
             );
 

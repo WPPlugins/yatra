@@ -1,4 +1,4 @@
-.yatra-book-btn-wrapper {
+.yatra-book-btn-wrapper, .yatra-enquiry-btn-wrapper, .yatra-enquiry-submit-btn-wrapper {
   text-align: right;
 }
 
@@ -27,26 +27,6 @@
       width: 100px;
       border: 2px solid #1abc9c;
       border-radius: 0;
-    }
-  }
-
-  .yatra-book-now-btn {
-    line-height: 1.5em;
-    padding: 10px 20px;
-    display: block;
-    width: 100%;
-    margin: 15px 0;
-    background: none;
-    border: 2px solid #1abc9c;
-    color: #484848;
-    font-size: 15px;
-    margin-left: 0;
-    border-radius: 0;
-
-
-    &:hover {
-      background: #1abc9c;
-      color: #fff;
     }
   }
 
@@ -175,19 +155,7 @@
   .navigation .nav-links span.current,
   .navigation .nav-links span.dots,
   .bttn, button {
-    background: blue;
-    color: #ffffff;
-    cursor: pointer;
-    /* Improves usability and consistency of cursor style between image-type 'input' and others */
-    font-size: 14px;
-    line-height: 13px;
-    height: 33px;
-    padding: 10px 15px;
-    font-weight: 400;
-    display: inline-block;
-    position: relative;
-    text-shadow: none;
-    border: 1px solid blue;
+
   }
 
   .navigation .nav-links span.current,
@@ -353,6 +321,7 @@
     border: 1px solid #ddd;
     padding: 10px;
     margin: 0;
+    font-weight: 400;
   }
 
   .itinerary-heading, .faq-heading {
@@ -361,10 +330,6 @@
       cursor: pointer;
     }
   }
-}
-
-.yatra-single-meta-content {
-  padding: 10px
 }
 
 .yatra-single-meta-options {
@@ -452,7 +417,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       margin: 0;
-      padding: 23px;
+      padding: 15px;
       pointer-events: none;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
       white-space: nowrap;
@@ -556,7 +521,7 @@
 
       a {
         border-radius: 50px;
-        padding: 15px 25px;
+        padding: 10px 25px;
         background-color: #1abc9c;
         border: 1px solid #1abc9c;
         color: #fff;
@@ -570,4 +535,8 @@
     clear: both;
     width: 100%;
   }
+}
+
+.yatra-flex-row {
+  display: flex;
 }

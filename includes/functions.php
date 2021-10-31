@@ -485,67 +485,58 @@ if (!function_exists('yatra_tour_price')) {
 
 if (!function_exists('yatra_get_final_tour_price')) {
 
-    function yatra_get_final_tour_price($tour_id, $number_of_people = 1, $type = 'single')
+    function yatra_get_final_tour_price($tour_id, $number_of_people, $selected_date)
     {
 
-        if (is_array($number_of_people) && $type == 'single') {
-            $type = 'multi';
+        $tour_options = new Yatra_Tour_Options($tour_id, $selected_date, $selected_date, $number_of_people);
+
+        $tourData = $tour_options->getTourData();
+
+        $todayDataSettings = $tour_options->getTodayData($selected_date);
+
+        if ($todayDataSettings instanceof Yatra_Tour_Dates) {
+
+            $todayData = (boolean)$todayDataSettings->isActive() ? $todayDataSettings : $tourData;
+
+        } else {
+
+            $todayData = $tourData;
         }
 
-        $yatra_tour_meta_regular_price = absint(get_post_meta($tour_id, 'yatra_tour_meta_regular_price', true));
+        $pricing = $todayData->getPricing();
 
-        $yatra_tour_meta_sales_price = absint(get_post_meta($tour_id, 'yatra_tour_meta_sales_price', true));
+        $final_pricing = 0;
 
-        $yatra_tour_meta_price_per = get_post_meta($tour_id, 'yatra_tour_meta_price_per', true);
+        if ($pricing instanceof Yatra_Tour_Pricing) {
 
-        $yatra_tour_meta_group_size = absint(get_post_meta($tour_id, 'yatra_tour_meta_group_size', true));
+            $final_pricing += $pricing->getFinalPrice();
 
-        if ($yatra_tour_meta_group_size == 0) {
+        } else {
 
-            $yatra_tour_meta_group_size = 1;
+            foreach ($pricing as $pricing_item) {
+
+                $final_pricing += $pricing_item->getFinalPrice();
+            }
+
         }
-        if ($type == 'single') {
-
-            $number_of_people = absint($number_of_people);
-
-            $price_per_person = empty($yatra_tour_meta_sales_price) || $yatra_tour_meta_sales_price == 0 ? $yatra_tour_meta_regular_price : $yatra_tour_meta_sales_price;
-
-            if ($yatra_tour_meta_price_per == 'person') {
-
-                return $price_per_person * $number_of_people;
-            }
-            if ($yatra_tour_meta_price_per == 'group') {
+        return apply_filters('yatra_tour_booking_final_price', absint($final_pricing), $tour_id, $number_of_people, $selected_date);
+    }
+}
 
 
-                $number_of_group = ceil($number_of_people / $yatra_tour_meta_group_size);
+if (!function_exists('yatra_get_booking_final_price')) {
 
-                return $price_per_person * $number_of_group;
-            }
-            return $price_per_person;
+    function yatra_get_booking_final_price($booking_parameters = array(), $net_pricing = false)
+    {
+        $total_booking_price = 0;
 
-        } else if ($type == "multi") {
+        foreach ($booking_parameters as $parameter) {
 
-            $total_price = 0;
+            $total_booking_price = $total_booking_price + absint(yatra_get_final_tour_price($parameter['tour_id'], $parameter['number_of_person'], $parameter['selected_date']));
 
-            $yatra_multiple_pricing = get_post_meta($tour_id, 'yatra_multiple_pricing', true);
-
-            foreach ($yatra_multiple_pricing as $pricing_key => $price_args) {
-                $person = is_array($number_of_people) && isset($number_of_people[$pricing_key]) ? absint($number_of_people[$pricing_key]) : 0;
-                $regular_price = isset($price_args['regular_price']) ? absint($price_args['regular_price']) : 0;
-                $sales_price = isset($price_args['sales_price']) ? absint($price_args['sales_price']) : 0;
-                $sales_price = isset($price_args['sales_price']) && '' != $price_args['sales_price'] ? $sales_price : $regular_price;
-                switch ($yatra_tour_meta_price_per) {
-                    case "person":
-                        $total_price += ($sales_price * $person);
-                        break;
-                    case "group":
-                        $number_of_group = ceil($person / $yatra_tour_meta_group_size);
-                        $total_price += ($sales_price * $number_of_group);
-                        break;
-                }
-            }
-            return $total_price;
         }
+
+        return apply_filters('yatra_booking_final_price', $total_booking_price, $booking_parameters, $net_pricing);
     }
 }
 
@@ -665,8 +656,11 @@ if (!function_exists('yatra_customer_smart_tags')) {
 }
 if (!function_exists('yatra_get_date')) {
 
-    function yatra_get_date()
+    function yatra_get_date($date_only = false)
     {
+        if ($date_only) {
+            return date('Y-m-d');
+        }
         return date('Y-m-d H:i:s');
     }
 }
@@ -831,6 +825,21 @@ if (!function_exists('yatra_maybeintempty')) {
     }
 }
 
+if (!function_exists('yatra_maybe_json_decode')) {
+    function yatra_maybe_json_decode($var, $assoc = true)
+    {
+        if ($var == '') {
+            return array();
+        }
+        if (is_array($var)) {
+
+            return $var;
+        }
+        return json_decode($var, $assoc);
+    }
+}
+
+
 if (!function_exists('yatra_tour_tabs_additional_types')) {
     function yatra_tour_tabs_additional_types()
     {
@@ -946,5 +955,235 @@ if (!function_exists('yatra_frontend_tabs_available_options')) {
 
         return $all_valid_available_tabs;
 
+    }
+}
+if (!function_exists('yatra_tour_availability')) {
+
+    function yatra_tour_meta_availability_date_ranges($tour_id)
+    {
+
+        $availability = get_post_meta($tour_id, 'yatra_tour_meta_availability_date_ranges', true);
+
+        return yatra_maybe_json_decode($availability);
+    }
+}
+
+if (!function_exists('yatra_is_date_overlap')) {
+
+    function yatra_is_date_overlap($start_one, $end_one, $start_two, $end_two)
+    {
+
+        if ($start_one <= $end_two && $end_one >= $start_two) { //If the dates overlap
+            return min($end_one, $end_two)->diff(max($start_two, $start_one))->days + 1; //return how many days overlap
+        }
+
+        return 0; //Return 0 if there is no overlap
+    }
+}
+
+if (!function_exists('yatra_is_date_overlapped')) {
+    function yatra_is_date_range_overlap($date_ranges, $input_range)
+    {
+        $start = new DateTime($input_range['start']);
+
+        $end = new DateTime($input_range['end']);
+
+        $overlaped_ranges = array();
+
+        foreach ($date_ranges as $range) {
+
+            $range_start = new DateTime($range['start']);
+
+            $range_end = new DateTime($range['end']);
+
+            $status = yatra_is_date_overlap($start, $end, $range_start, $range_end);
+
+            if ($status) {
+
+                $overlaped_ranges[] = $range;
+            }
+
+        }
+
+        return $overlaped_ranges;
+    }
+
+
+}
+if (!function_exists('yatra_get_unique_date_ranges')) { // Get ranges with not overlapped each other
+    function yatra_get_unique_date_ranges($date_ranges)
+    {
+        $unique_ranges = array();
+
+        foreach ($date_ranges as $range_index => $range) {
+
+            $new_ranges = $date_ranges;
+
+            unset($new_ranges[$range_index]);
+
+            if (!yatra_is_date_range_overlap($new_ranges, $range)) {
+                $unique_ranges[] = $range;
+            }
+
+        }
+        return $unique_ranges;
+
+
+    }
+
+
+}
+if (!function_exists('yatra_parse_args')) {
+
+    function yatra_parse_args($args, $defaults = array(), $limited_to_defaults = false)
+    {
+        $parsed = wp_parse_args($args, $defaults);
+
+        if (!$limited_to_defaults) {
+            return $parsed;
+        }
+        $final_parsed = array();
+
+        foreach ($defaults as $array_key => $array_value) {
+
+            $final_parsed[$array_key] = isset($parsed[$array_key]) ? $parsed[$array_key] : $defaults[$array_key];
+        }
+
+
+        return $final_parsed;
+    }
+}
+
+if (!function_exists('yatra_get_pricing_type')) {
+
+    function yatra_get_pricing_type($tourID)
+    {
+        $multiple_pricing = get_post_meta($tourID, 'yatra_multiple_pricing', true);
+
+        if (is_array($multiple_pricing)) {
+
+            if (count($multiple_pricing) > 0) {
+
+                return 'multi';
+            }
+        }
+        return 'single';
+    }
+}
+
+if (!function_exists('yatra_get_tour_base_multiple_pricing')) {
+
+    function yatra_get_tour_base_multiple_pricing($tourID, $override_overridable_fields_from_base = false)
+    {
+        $multiple_pricing = get_post_meta($tourID, 'yatra_multiple_pricing', true);
+
+        if (is_array($multiple_pricing)) {
+
+            if ($override_overridable_fields_from_base) {
+
+                $base_pricing = yatra_get_tour_base_single_pricing($tourID);
+
+                foreach ($multiple_pricing as $pricing_id => $pricing) {
+                    $multiple_pricing[$pricing_id]['group_size'] = $pricing['pricing_per'] === '' ? $base_pricing['group_size'] : $pricing['group_size'];
+                    $multiple_pricing[$pricing_id]['pricing_per'] = $pricing['pricing_per'] === '' ? $base_pricing['pricing_per'] : $pricing['pricing_per'];
+                    $multiple_pricing[$pricing_id]['minimum_pax'] = $pricing['minimum_pax'] === '' ? $base_pricing['minimum_pax'] : $pricing['minimum_pax'];
+                    $multiple_pricing[$pricing_id]['maximum_pax'] = $pricing['maximum_pax'] === '' ? $base_pricing['maximum_pax'] : $pricing['maximum_pax'];
+
+                }
+
+            }
+            return $multiple_pricing;
+        }
+        return array();
+    }
+}
+
+if (!function_exists('yatra_get_tour_base_single_pricing')) {
+
+    function yatra_get_tour_base_single_pricing($tourID, $pricing_key = null)
+    {
+        $pricing = array();
+        $pricing['regular_price'] = get_post_meta($tourID, 'yatra_tour_meta_regular_price', true);
+        $pricing['sales_price'] = get_post_meta($tourID, 'yatra_tour_meta_sales_price', true);
+        $pricing['pricing_label'] = sanitize_text_field(get_post_meta($tourID, 'yatra_tour_meta_pricing_label', true));
+        $pricing['pricing_label'] = $pricing['pricing_label'] ? $pricing['pricing_label'] : __('Guest', 'yatra');
+        $pricing['pricing_description'] = sanitize_text_field(get_post_meta($tourID, 'yatra_tour_meta_pricing_description', true));
+        $pricing['pricing_per'] = get_post_meta($tourID, 'yatra_tour_meta_price_per', true);
+        $pricing['group_size'] = get_post_meta($tourID, 'yatra_tour_meta_group_size', true);
+        $pricing['minimum_pax'] = get_post_meta($tourID, 'yatra_tour_minimum_pax', true);
+        $pricing['maximum_pax'] = get_post_meta($tourID, 'yatra_tour_maximum_pax', true);
+        if (!is_null($pricing_key)) {
+
+            if (isset($pricing[$pricing_key])) {
+
+                return $pricing[$pricing_key];
+            }
+        }
+        return $pricing;
+    }
+}
+
+function yatra_get_current_month_start_and_end_date($year = null, $month = null, $week_start_from = 0)
+{
+    $year = is_null($year) ? date('Y') : $year;
+
+    $month = is_null($month) ? date('m') : $month;
+
+    $first_day = 1;
+
+    $week_start_from = absint($week_start_from);
+
+    $month_start = $year . '-' . $month . '-' . $first_day;
+
+    $first_day_of_week = absint(date('w', strtotime($month_start)));
+
+    $modified_date = new DateTime($month_start);
+
+    while ($first_day_of_week !== $week_start_from) {
+
+        $modified_date->modify('-1 day');
+
+        $first_day_of_week = absint(date('w', strtotime($modified_date->format('Y-m-d'))));
+
+    }
+    $start_date_string = $modified_date->format('Y-m-d');
+
+    $modified_date->modify('+41 day');
+
+    $end_date_string = $modified_date->format('Y-m-d');
+
+    return [
+        'start' => $start_date_string,
+        'end' => $end_date_string
+    ];
+
+}
+
+
+if (!function_exists('yatra_get_visitor_ip_address')) {
+
+    function yatra_get_visitor_ip_address()
+    {
+
+        if (getenv('HTTP_CLIENT_IP')) {
+            $ip_address = getenv('HTTP_CLIENT_IP');
+        } else if (getenv('HTTP_X_FORWARDED_FOR')) {
+            $ip_address = getenv('HTTP_X_FORWARDED_FOR');
+        } else if (getenv('HTTP_X_FORWARDED')) {
+            $ip_address = getenv('HTTP_X_FORWARDED');
+        } else if (getenv('HTTP_FORWARDED_FOR')) {
+            $ip_address = getenv('HTTP_FORWARDED_FOR');
+        } else if (getenv('HTTP_FORWARDED')) {
+            $ip_address = getenv('HTTP_FORWARDED');
+        } else if (getenv('REMOTE_ADDR')) {
+            $ip_address = getenv('REMOTE_ADDR');
+        } else {
+            $ip_address = 'UNKNOWN';
+        }
+        if (apply_filters('yatra_track_visitor_ip_address', true)) {
+
+            return $ip_address;
+        }
+        return 'TRACKING_DISABLED';
     }
 }

@@ -3,7 +3,7 @@ Contributors: Mantrabrain, ughimire1
 Tags: travel, travel-booking, tour-booking, tour-operator, travel-agency, package-booking, trip-booking, tours, packages
 Requires at least: 4.7
 Tested up to: 5.8.1
-Stable tag: 2.0.15
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,7 +15,7 @@ Yatra is a free travel & tour booking WordPress plugin to create travel and tour
 Get [free support](https://mantrabrain.com/support-forum/)
 Wanna [contribute](https://github.com/mantrabrain/yatra/)
 Feature [request](https://mantrabrain.com/request-new-feature/)
-Compatible theme [Yatri](https://wpyatri.com/?ref=yatrapluginorg)is live now
+Compatible theme [Yatri](https://wpyatri.com/?ref=yatrapluginorg) is live now
 
 == Installation ==
 
@@ -83,16 +83,18 @@ Shortcode for Tour Listing:
 3. Add new tour and manage frontend tabs while creating new tour - Backend
 4. Custom destination create option - Backend
 5. Custom activity create option - Backend
-6. Custom attribute create option - Backend
+6. Customer enquiries - Backend
 7. Booking listing page - Backend
 8. Booking view option - Backend
 9. General setting page - Backend
-10. General page setting page - Backend
-11. Design setting (Custom container class) page - Backend
-12. Single tour page with all tabs - Frontend
-13. Tour cart page - Frontend
-14. Checkout page - Frontend
-15. Thank you page ( after checkout success ) - Frontend
+10. Dynamic Tab Setting - Backend
+11. Availability options - Backend
+12. Dynamic day wise pricing as per availability - Backend
+13. Tour Single Page with booking calendar
+14. Enquiry form - frontend
+15. Frontend Tour Tab view
+16. Yatra Cart Page
+17. Yatra Checkout Page
 
 
 == IMPORTANT LINKS ==
@@ -103,8 +105,8 @@ Shortcode for Tour Listing:
 
 == Changelog ==
 
-= 2.0.15 | 2021/10/08 =
-* Fixed - Tab Ordering
-* Added - Dynamic Tab and design setting
-
-
+= 2.1.0 | 2021/10/31 =
+* Fixed - Frontend design update
+* Added - Dynamic Pricing option with availability feature
+* Added - User Enquiries feature
+* Added - Availability date range option

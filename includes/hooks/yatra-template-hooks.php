@@ -6,9 +6,10 @@ class Yatra_Template_Hooks
     {
         add_action('yatra_main_content', array($this, 'single_tour_info'), 15);
         add_action('single_tour_info', array($this, 'tour_info'), 10);
-        add_action('yatra_single_tour_booking_form', array($this, 'single_tour_booking_form'), 10);
-        add_action('yatra_single_tour_enquiry_form', array($this, 'single_tour_enquiry_form'), 10);
-     }
+        add_action('yatra_single_tour_booking_form', array($this, 'single_tour_booking_form'), 10, 1);
+        add_action('yatra_tour_booking_pricing_content', array(__class__, 'tour_booking_pricing_content'), 10, 2);
+        add_action('yatra_single_tour_enquiry_form', array($this, 'single_tour_enquiry_form'), 10, 1);
+    }
 
     public function single_tour_info()
     {
@@ -19,52 +20,100 @@ class Yatra_Template_Hooks
 
     public function tour_info()
     {
-        yatra_get_template('parts/tour-sidebar.php',
+        $yatra_tour_options = new Yatra_Tour_Options(get_the_ID(), null, null);
+
+        $tourData = $yatra_tour_options->getTourData();
+
+        $pricing = $tourData->getPricing();
+
+        $min_regular_price = 0;
+
+        $min_sales_price = 0;
+
+        if ($pricing instanceof Yatra_Tour_Pricing) {
+
+            $min_regular_price = $pricing->getRegularPrice();
+
+            $min_sales_price = $pricing->getSalesPrice();
+        } else {
+
+            /* @var $single Yatra_Tour_Pricing */
+            foreach ($pricing as $single) {
+
+                $regular_price = $single->getRegularPrice();
+
+                $sales_price = $single->getSalesPrice();
+
+                $min_pax = $single->getMinimumPax();
+
+                if (absint($min_pax) > 0) {
+
+                    $min_sales_price += $sales_price;
+
+                    $min_regular_price += $regular_price;
+
+
+                }
+            }
+        }
+
+        yatra_get_template('tour/sidebar.php',
             array(
-                //'map' => $yatra_tour_meta_map_content,
-                //'title' => $title
+                'data' => $tourData,
+                'currency' => '$',
+                'min_regular' => $min_regular_price,
+                'min_sales' => $min_sales_price
             )
         );
     }
 
-
-
-    public function single_tour_booking_form()
+    public function single_tour_booking_form($tourData)
     {
 
-        $booking_pricing_info = yatra_booking_pricing_details();
-        /* $booking_pricing_info = array(
-             array(
-                 'name' => 'yatra_number_of_person[single_pricing]',
-                 'pricing_label' => 'Person',
-                 'regular_price' => '$ 15',
-                 'sales_price' => '$ 5',
-                 'pricing_per' => 'group',
-                 'group_size' => 5
-             ), array(
-                 'name' => 'yatra_number_of_person[single_pricing1]',
-                 'pricing_label' => 'Person',
-                 'regular_price' => '$ 15',
-                 'sales_price' => '$ 5',
-                 'pricing_per' => 'group',
-                 'group_size' => 5
-             )
-         );*/
-        yatra_get_template('parts/tour-booking-form.php',
+        yatra_get_template('tour/booking-form.php',
             array(
-                'yatra_booking_pricing_info' => $booking_pricing_info,
+                'pricing_type' => $tourData->getPricingType(),
+                'yatra_booking_pricing_info' => $tourData,
             )
         );
+
+
     }
 
-    public function single_tour_enquiry_form()
+    public static function tour_booking_pricing_content($date_wise_info, $pricing_type)
     {
-        yatra_get_template('parts/tour-enquiry-form.php',
-            array(
-                //'map' => $yatra_tour_meta_map_content,
-                //'title' => $title
-            )
-        );
+        if (!$date_wise_info instanceof Yatra_Tour_Dates) {
+            return;
+        }
+
+        $pricing = $date_wise_info->getPricing();
+
+        if ($pricing instanceof Yatra_Tour_Pricing) {
+
+            yatra_get_template('tour/pricing-item.php',
+                array(
+                    'pricing_type' => $pricing_type,
+                    'yatra_booking_pricing' => $pricing,
+                )
+            );
+        } else {
+
+            foreach ($pricing as $booking_pricing_args) {
+                yatra_get_template('tour/pricing-item.php',
+                    array(
+                        'pricing_type' => $pricing_type,
+                        'yatra_booking_pricing' => $booking_pricing_args,
+                    )
+                );
+            }
+        }
+
+        yatra_book_now_button($date_wise_info->getAvailabilityFor());
+    }
+
+    public function single_tour_enquiry_form($tourData)
+    {
+        yatra_get_template('tour/enquiry-form.php');
     }
 
 }

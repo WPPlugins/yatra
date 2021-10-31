@@ -94,6 +94,13 @@ if (!class_exists('Yatra_Metabox_Base')) {
                         $updated_value = wp_kses_post(sanitize_text_field($field_value));
                     }
                     break;
+                case "date_range":
+
+                    $field_value_array = (yatra_maybe_json_decode(stripslashes($field_value), true));
+
+                    $updated_value = json_encode(yatra_get_unique_date_ranges($field_value_array));
+
+                    break;
                 default:
                     $updated_value = wp_kses_post(sanitize_text_field($field_value));
                     break;
@@ -202,6 +209,7 @@ if (!class_exists('Yatra_Metabox_Base')) {
 
             $post_meta = get_post_meta($post_id, $field_key, true);
 
+
             if (!isset($field['repeator_id']) && metadata_exists('post', $post_id, $field_key)) {
 
                 $value = $post_meta;
@@ -232,9 +240,12 @@ if (!class_exists('Yatra_Metabox_Base')) {
             }
             $is_visible = true;
 
+
             if (isset($field['visibility_condition'])) {
 
+
                 $visibility_total = 0;
+
                 $visibility_condition = $field['visibility_condition'];
 
                 foreach ($visibility_condition as $visibility_meta_key => $visibility_meta_val) {
@@ -242,20 +253,24 @@ if (!class_exists('Yatra_Metabox_Base')) {
                     $visibility_post_meta = get_post_meta($post_id, $visibility_meta_key, true);
 
                     if ($visibility_post_meta == $visibility_meta_val) {
+
                         $visibility_total++;
                     }
 
                 }
                 if (!$visibility_total == count($visibility_condition)) {
+
                     $is_visible = false;
                 }
 
             }
 
             $wrap_class .= !$is_visible || $field['type'] === 'hidden' ? ' yatra-hide' : '';
-            echo '<div class="yatra-field-wrap ' . esc_attr($wrap_class) . '" data-wrap-id="' . esc_attr($field_key) . '">';
+
+            echo '<div class="yatra-field-wrap' . esc_attr($wrap_class) . '" data-wrap-id="' . esc_attr($field_key) . '">';
 
             $field_class = isset($field['class']) ? 'widefat ' . $field['class'] : 'widefat';
+
             switch ($field['type']) {
                 case "heading":
                     ?>
@@ -303,6 +318,36 @@ if (!class_exists('Yatra_Metabox_Base')) {
                            type="text"
                            value="<?php echo esc_attr($value); ?>" <?php echo $extra_attribute_text; ?>/>
 
+
+                    <?php
+                    break;
+                case "date_range":
+                    ?>
+                    <label
+                            for="<?php echo esc_attr(($field_key)); ?>"><?php echo esc_html($field['title']); ?>
+                    </label>
+
+                    <span class="yatra-daterange-picker dashicons dashicons-calendar"></span>
+                    <input autocomplete="off"
+                           class="<?php echo esc_attr($field_class) ?>"
+                           id="<?php echo esc_attr(($field_key)); ?>"
+                           name="<?php echo esc_attr(($field_key)); ?>"
+                           type="hidden"
+                           value="<?php echo esc_attr($value); ?>" <?php echo $extra_attribute_text; ?>/>
+                    <?php $range_array = yatra_maybe_json_decode($value);
+
+                    ?>
+                    <ul class="yatra-daterange-list">
+
+                        <?php foreach ($range_array as $range) { ?>
+                            <li class="yatra-tippy-tooltip"
+                                data-tippy-content="<?php echo esc_attr($range['start'] . ' - ' . $range['end']); ?>"
+                                data-start-date="<?php echo esc_attr($range['start']); ?>"
+                                data-end-date="<?php echo esc_attr($range['end']); ?>"><small
+                                        class="dashicons dashicons-no"></small><span><?php echo esc_html($range['start'] . ' - ' . $range['end']); ?></span>
+                            </li>
+                        <?php } ?>
+                    </ul>
 
                     <?php
                     break;
@@ -535,6 +580,12 @@ if (!class_exists('Yatra_Metabox_Base')) {
                     do_action('yatra_metabox_html_' . sanitize_text_field($field['type']), $field, $post_id);
                     break;
 
+            }
+
+            $description = isset($field['description']) ? sanitize_text_field($field['description']) : '';
+
+            if ('' !== $description) {
+                echo '<span class="yatra-tippy-tooltip dashicons dashicons-editor-help" data-tippy-content="' . esc_attr($description) . '"></span>';
             }
             echo "</div>";
 

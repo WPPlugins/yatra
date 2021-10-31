@@ -1,11 +1,8 @@
 .yatra-tabs section.yatra-tab-content {
-  padding: 15px;
-  background: #f5f5f5;
-  margin-top: 10px;
-  border-top: 1px solid #ddd; }
+  background: #f5f5f5; }
   .yatra-tabs section.yatra-tab-content .tab-inner {
     background: #fff;
-    padding: 10px;
+    padding: 10px 15px;
     border: 1px solid #ddd; }
     .yatra-tabs section.yatra-tab-content .tab-inner:focus {
       outline: none; }
@@ -15,9 +12,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid #1abc9c;
+  border: 1px solid #ddd;
   font-size: 0;
-  background: #1abc9c; }
+  background: #eafffb;
+  border-bottom: none; }
 
 .yatra-tabs > ul .indicator {
   display: block;
@@ -43,21 +41,19 @@
 .yatra-tabs > ul li a {
   display: block;
   position: relative;
-  padding: 10px 20px;
+  padding: 12px 20px;
   text-decoration: none;
   text-align: center;
   font-weight: bold;
-  color: #fff;
-  border-right: 1px solid #00bc7c; }
+  color: #343434;
+  border-right: 1px solid #ddd;
+  text-transform: uppercase; }
 
 .yatra-tabs > ul li a:focus {
   text-shadow: none;
   -webkit-box-shadow: none;
           box-shadow: none;
   outline: none; }
-
-.yatra-tabs > ul li:last-child a {
-  border-right: 0; }
 
 .yatra-tabs > ul li a[data-aria-selected],
 .yatra-tabs > ul li a:hover,
@@ -77,11 +73,9 @@
 .yatra-tabs > section[aria-hidden="true"] {
   display: none; }
 
-.yatra-tabs section.yatra-tab-content {
-  padding: 15px; }
-  .yatra-tabs section.yatra-tab-content h3.tab-title .fa, .yatra-tabs section.yatra-tab-content h3.tab-title svg {
-    float: right;
-    cursor: pointer; }
+.yatra-tabs section.yatra-tab-content h3.tab-title .fa, .yatra-tabs section.yatra-tab-content h3.tab-title svg {
+  float: right;
+  cursor: pointer; }
 
 .yatra-field-wrap p {
   padding-left: 10px;
@@ -143,6 +137,73 @@
     .yatra-tabs.heading-and-content .yatra-tab-item .yatra-tab-content .cost-info-half li {
       line-height: unset; }
 
+.yatra-nice-input-number {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+     -moz-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+     -moz-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
+  .yatra-nice-input-number .nice-button {
+    background: none !important;
+    border: none;
+    color: #000 !important;
+    height: 35px;
+    width: 30px;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    position: relative;
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0;
+    padding: 0; }
+    .yatra-nice-input-number .nice-button:focus, .yatra-nice-input-number .nice-button:hover {
+      outline: none; }
+    .yatra-nice-input-number .nice-button:before {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      line-height: 35px; }
+    .yatra-nice-input-number .nice-button:hover {
+      border-color: #000; }
+    .yatra-nice-input-number .nice-button .icon {
+      font-weight: 900 !important; }
+    .yatra-nice-input-number .nice-button:hover, .yatra-nice-input-number .nice-button:focus, .yatra-nice-input-number .nice-button:active {
+      -webkit-box-shadow: none;
+              box-shadow: none; }
+  .yatra-nice-input-number input[type="number"] {
+    width: 40px !important;
+    height: 35px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    text-align: center;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    font-size: 18px;
+    border-top: 1px solid #aaa !important;
+    border-bottom: 1px solid #aaa !important;
+    border-radius: 0; }
+    .yatra-nice-input-number input[type="number"]:focus, .yatra-nice-input-number input[type="number"]:hover {
+      border: none;
+      -webkit-appearance: none;
+      -moz-appearance: textfield;
+      outline: none; }
+    .yatra-nice-input-number input[type="number"]::-webkit-inner-spin-button, .yatra-nice-input-number input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      -moz-appearance: textfield; }
+
 .yatra-account-messages {
   list-style: square;
   margin: 0;
@@ -153,7 +214,15 @@
   margin: 10px 0px;
   padding: 15px 10px 15px 50px;
   background-repeat: no-repeat;
-  background-position: 10px center; }
+  background-position: 10px center;
+  text-align: left; }
+  .yatra-info ul, .yatra-success ul, .yatra-warning ul, .yatra-error ul, .yatra-validation ul {
+    margin: 0;
+    padding: 0; }
+    .yatra-info ul li, .yatra-success ul li, .yatra-warning ul li, .yatra-error ul li, .yatra-validation ul li {
+      margin: 0;
+      padding: 0;
+      list-style: disc !important; }
 
 .yatra-info {
   color: #00529B;
@@ -175,7 +244,7 @@
   color: #D63301;
   background-color: #FFCCBA; }
 
-.yatra-book-btn-wrapper {
+.yatra-book-btn-wrapper, .yatra-enquiry-btn-wrapper, .yatra-enquiry-submit-btn-wrapper {
   text-align: right; }
 
 .mb-clear {
@@ -198,22 +267,6 @@
   width: 100px;
   border: 2px solid #1abc9c;
   border-radius: 0; }
-
-.yatra-content-area .yatra-book-now-btn {
-  line-height: 1.5em;
-  padding: 10px 20px;
-  display: block;
-  width: 100%;
-  margin: 15px 0;
-  background: none;
-  border: 2px solid #1abc9c;
-  color: #484848;
-  font-size: 15px;
-  margin-left: 0;
-  border-radius: 0; }
-  .yatra-content-area .yatra-book-now-btn:hover {
-    background: #1abc9c;
-    color: #fff; }
 
 .yatra-content-area .fa, .yatra-content-area .far, .yatra-content-area .fas {
   font-family: "Font Awesome 5 Free" !important;
@@ -300,24 +353,6 @@
 
 .yatra-page-wrapper .navigation.pagination {
   padding: 0 0 30px; }
-
-.yatra-page-wrapper .navigation .nav-links a,
-.yatra-page-wrapper .navigation .nav-links span.current,
-.yatra-page-wrapper .navigation .nav-links span.dots,
-.yatra-page-wrapper .bttn, .yatra-page-wrapper button {
-  background: blue;
-  color: #ffffff;
-  cursor: pointer;
-  /* Improves usability and consistency of cursor style between image-type 'input' and others */
-  font-size: 14px;
-  line-height: 13px;
-  height: 33px;
-  padding: 10px 15px;
-  font-weight: 400;
-  display: inline-block;
-  position: relative;
-  text-shadow: none;
-  border: 1px solid blue; }
 
 .yatra-page-wrapper .navigation .nav-links span.current,
 .yatra-page-wrapper .navigation .nav-links span.dots {
@@ -435,14 +470,12 @@
 .yatra-itinerary-list .itinerary-content, .yatra-itinerary-list .itinerary-heading, .yatra-itinerary-list .faq-content, .yatra-itinerary-list .faq-heading, .yatra-faq-list-item .itinerary-content, .yatra-faq-list-item .itinerary-heading, .yatra-faq-list-item .faq-content, .yatra-faq-list-item .faq-heading {
   border: 1px solid #ddd;
   padding: 10px;
-  margin: 0; }
+  margin: 0;
+  font-weight: 400; }
 
 .yatra-itinerary-list .itinerary-heading .fa, .yatra-itinerary-list .itinerary-heading svg, .yatra-itinerary-list .faq-heading .fa, .yatra-itinerary-list .faq-heading svg, .yatra-faq-list-item .itinerary-heading .fa, .yatra-faq-list-item .itinerary-heading svg, .yatra-faq-list-item .faq-heading .fa, .yatra-faq-list-item .faq-heading svg {
   float: right;
   cursor: pointer; }
-
-.yatra-single-meta-content {
-  padding: 10px; }
 
 .yatra-single-meta-options {
   float: right;
@@ -530,7 +563,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       margin: 0;
-      padding: 23px;
+      padding: 15px;
       pointer-events: none;
       background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0)), to(rgba(0, 0, 0, 0.65)));
       background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
@@ -619,7 +652,7 @@
       left: 33%; }
       .yatra-destination-wrap .yatra-item-inner .deals-footer a, .yatra-activity-wrap .yatra-item-inner .deals-footer a, .yatra-discount-deals-wrap .yatra-item-inner .deals-footer a, .yatra-tour-list-wrap .yatra-item-inner .deals-footer a {
         border-radius: 50px;
-        padding: 15px 25px;
+        padding: 10px 25px;
         background-color: #1abc9c;
         border: 1px solid #1abc9c;
         color: #fff; }
@@ -628,6 +661,12 @@
     display: block;
     clear: both;
     width: 100%; }
+
+.yatra-flex-row {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex; }
 
 body.single .yatra-single-tour .yatra-site-main {
   width: 65%;
@@ -639,10 +678,7 @@ body.single .yatra-single-tour .yatra-tour-info {
   width: 35%;
   padding: 10px; }
   body.single .yatra-single-tour .yatra-tour-info .yatra-tour-info-inner {
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
-    -moz-box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
-    -webkit-box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
-    padding: 10px; }
+    background: #f5f5f5; }
 
 body.single .yatra-single-tour:after {
   clear: both;
@@ -650,19 +686,52 @@ body.single .yatra-single-tour:after {
   display: block; }
 
 .yatra-tour-additional-info {
-  padding: 10px;
-  background: #f9f9f9;
-  border: 1px solid #ddd; }
+  padding: 0;
+  border: 1px solid #ddd;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+     -moz-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  border-right: 0; }
   .yatra-tour-additional-info .yatra-tour-additional-info-item {
-    font-weight: 500;
-    font-size: 15px;
-    padding: 5px 0;
-    width: 50%;
-    float: left; }
-    .yatra-tour-additional-info .yatra-tour-additional-info-item .icon {
-      width: 30px;
-      display: inline-block;
-      margin-right: 4px; }
+    padding: 10px;
+    -webkit-box-pack: start;
+       -moz-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -webkit-box-align: center;
+       -moz-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-flex: 1;
+       -moz-box-flex: 1;
+        -ms-flex-positive: 1;
+            flex-grow: 1;
+    -ms-flex-preferred-size: 0;
+        flex-basis: 0;
+    border-right: 1px solid #ddd;
+    text-align: center;
+    background: #fff;
+    position: relative; }
+    .yatra-tour-additional-info .yatra-tour-additional-info-item .question {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      color: #aaa; }
+    .yatra-tour-additional-info .yatra-tour-additional-info-item .icon-wrap {
+      font-size: 45px;
+      color: #1abc9c; }
+    .yatra-tour-additional-info .yatra-tour-additional-info-item .info-title {
+      color: #1a2b48;
+      margin: 0 0 3px;
+      font-weight: bold; }
+    .yatra-tour-additional-info .yatra-tour-additional-info-item .info-content {
+      color: #5e6d77;
+      margin: 10px 0 0 0; }
   .yatra-tour-additional-info:after {
     clear: both;
     content: '';
@@ -671,7 +740,7 @@ body.single .yatra-single-tour:after {
 #yatra-tour-booking-form-fields {
   display: block;
   width: 100%; }
-  #yatra-tour-booking-form-fields .yatra-traveler-info-wrap {
+  #yatra-tour-booking-form-fields .yatra-traveller-info-wrap {
     border-bottom: 1px solid #ddd;
     margin-bottom: 25px;
     padding-bottom: 25px;
@@ -684,7 +753,7 @@ body.single .yatra-single-tour:after {
         -ms-flex-align: center;
             align-items: center;
     overflow: hidden; }
-    #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-number {
+    #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-number {
       -webkit-box-flex: 1;
          -moz-box-flex: 1;
           -ms-flex: 1;
@@ -703,63 +772,193 @@ body.single .yatra-single-tour:after {
          -moz-box-align: center;
           -ms-flex-align: center;
               align-items: center; }
-      #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-number span {
-        font-weight: 500; }
-      #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-number .yatra-traveler-number-inner {
-        width: 60px;
+      #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-number .yatra-traveller-number-inner {
+        width: 100px;
         height: 35px;
         border-radius: 0px;
-        margin-right: 5px;
-        border: 1px solid #ddd; }
-        #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-number .yatra-traveler-number-inner input {
+        margin-right: 10px; }
+        #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-number .yatra-traveller-number-inner input {
           height: 100%;
           margin: 0;
           border: none; }
-    #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-price {
+    #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-price {
       text-align: right;
       -webkit-box-flex: 1;
          -moz-box-flex: 1;
           -ms-flex: 1;
               flex: 1; }
-      #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-price ins {
+      #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-price ins {
         font-weight: 500; }
-      #yatra-tour-booking-form-fields .yatra-traveler-info-wrap .yatra-traveler-price span {
+      #yatra-tour-booking-form-fields .yatra-traveller-info-wrap .yatra-traveller-price span {
         display: block;
-        font-size: 12px; }
-  #yatra-tour-booking-form-fields .yatra-form-fields:last-child .yatra-traveler-info-wrap {
+        font-size: 12px;
+        color: #5e6d77; }
+  #yatra-tour-booking-form-fields .yatra-form-fields:last-child .yatra-traveller-info-wrap {
     border-bottom: none;
     margin-bottom: 0; }
 
 .yatra-tour-attribute-info {
-  padding: 10px 15px;
-  background: #f9f9f9;
+  padding: 0;
+  margin: 15px 0; }
+  .yatra-tour-attribute-info .yatra-tour-additional-text-number {
+    text-align: center;
+    margin-bottom: 20px; }
+    .yatra-tour-attribute-info .yatra-tour-additional-text-number .yatra-attribute-item {
+      -webkit-box-flex: 0;
+         -moz-box-flex: 0;
+          -ms-flex: 0 0 25%;
+              flex: 0 0 25%;
+      -webkit-box-align: center;
+         -moz-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      -webkit-box-pack: center;
+         -moz-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center;
+      background: #fff;
+      border: 1px solid #ddd;
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+         -moz-box-orient: vertical;
+         -moz-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column;
+      padding: 10px; }
+      .yatra-tour-attribute-info .yatra-tour-additional-text-number .yatra-attribute-item .attribute-icon {
+        font-size: 30px;
+        color: #1abc9c; }
+      .yatra-tour-attribute-info .yatra-tour-additional-text-number .yatra-attribute-item .attribute-title, .yatra-tour-attribute-info .yatra-tour-additional-text-number .yatra-attribute-item .attribute-content, .yatra-tour-attribute-info .yatra-tour-additional-text-number .yatra-attribute-item .attribute-icon {
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 5px;
+        margin-top: 5px; }
+  .yatra-tour-attribute-info .attribute-icon, .yatra-tour-attribute-info .attribute-title {
+    margin-right: 10px; }
+  .yatra-tour-attribute-info .attribute-title {
+    color: #1a2b48;
+    font-weight: bold; }
+  .yatra-tour-attribute-info .attribute-content {
+    color: #5e6d77; }
+
+.day.yatra-availability-booking {
+  border: 1px solid #2f582b !important;
+  border-bottom: 5px solid #2f582b !important; }
+
+.day.yatra-availability-enquiry {
+  border: 2px solid #008bb5 !important;
+  border-bottom: 5px solid #008bb5 !important; }
+
+.day.yatra-availability-none {
+  border: 2px solid #aaa !important;
+  border-bottom: 5px solid #aaa !important; }
+
+.yatra-loading {
+  position: relative; }
+  .yatra-loading:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 9;
+    padding: 20px; }
+
+.yatra-tour-enquiry-form-wrap label {
+  display: block;
+  margin1: 0; }
+
+.yatra-tour-enquiry-form-wrap p {
+  margin: 0;
+  margin-bottom: 15px; }
+
+.yatra-tour-enquiry-form-wrap .yatra-field-wrap {
+  width: 100%;
+  display: inline-block; }
+
+.yatra-tour-enquiry-form-wrap input, .yatra-tour-enquiry-form-wrap select {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 10px !important;
+  border-color: #ddd;
+  border-radius: 0; }
+
+.yatra-tour-enquiry-form-wrap .select2-container--default .select2-selection--single {
+  border-radius: 0;
+  border-color: #ddd;
+  height: 45px; }
+
+.yatra-tour-enquiry-form-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 45px; }
+
+.yatra-tour-enquiry-form-wrap .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 40px;
+  right: 6px; }
+
+#yatra-tour-enquiry-form-fields fieldset {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  border: none;
+  margin: 0;
+  padding: 0; }
+
+.yatra-booking-calendar-choosen-date {
+  border: none !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 30px !important;
+  text-align: center;
+  margin-bottom: 21px !important;
+  border-bottom: 1px solid #ddd !important;
+  padding-bottom: 10px !important; }
+
+.yatra-tour-info-pricing-wrap {
   border: 1px solid #ddd;
-  margin: 5px 0; }
-  .yatra-tour-attribute-info table, .yatra-tour-attribute-info td, .yatra-tour-attribute-info th, .yatra-tour-attribute-info tr {
-    padding: 0;
-    border: 0; }
+  padding: 0;
+  border-bottom: none;
+  border-top: 4px solid #1abc9c; }
+  .yatra-tour-info-pricing-wrap .tour-info-pricing-header {
+    padding: 10px 15px;
+    background: #dffff9; }
+    .yatra-tour-info-pricing-wrap .tour-info-pricing-header h2 {
+      font-weight: 500;
+      font-size: 25px;
+      text-align: center; }
+  .yatra-tour-info-pricing-wrap .tour-info-pricing-content {
+    border-top: 1px solid #ddd;
+    padding: 20px;
+    background: #fff; }
+    .yatra-tour-info-pricing-wrap .tour-info-pricing-content p {
+      font-size: 20px;
+      text-align: center;
+      color: #1abc9c; }
 
 .yatra-shortcode-wrapper form.yatra-cart-form {
   position: relative; }
   .yatra-shortcode-wrapper form.yatra-cart-form .actions {
     text-align: right; }
   .yatra-shortcode-wrapper form.yatra-cart-form .button.yatra-proceed-to-checkout, .yatra-shortcode-wrapper form.yatra-cart-form .button.yatra_update_cart {
-    float: right;
-    padding: 10px;
-    background: #1abc9c;
-    color: #fff;
-    border: 1px solid #1abc9c; }
-    .yatra-shortcode-wrapper form.yatra-cart-form .button.yatra-proceed-to-checkout:hover, .yatra-shortcode-wrapper form.yatra-cart-form .button.yatra_update_cart:hover {
-      background: #fff;
-      color: #1abc9c !important; }
+    padding: 10px; }
+
+.yatra-shortcode-wrapper .yatra-proceed-to-checkout-wrap {
+  text-align: right;
+  margin-top: 15px; }
 
 #yatra-tour-cart-edit-form-fields {
   display: block;
   width: 100%; }
-  #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap {
+  #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap {
     border-bottom: 1px solid #f8f8f8;
     margin-bottom: 0;
-    padding-bottom: 0;
     display: -webkit-box;
     display: -moz-box;
     display: -ms-flexbox;
@@ -768,57 +967,75 @@ body.single .yatra-single-tour:after {
        -moz-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    overflow: hidden; }
-    #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-number {
-      -webkit-box-flex: 1;
-         -moz-box-flex: 1;
-          -ms-flex: 1;
-              flex: 1;
-      position: relative;
-      padding-right: 20px;
+    overflow: hidden;
+    padding: 0 20px; }
+    #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-number {
       display: -webkit-box;
       display: -moz-box;
       display: -ms-flexbox;
       display: flex;
-      -webkit-box-flex: initial;
-         -moz-box-flex: initial;
-          -ms-flex: initial;
-              flex: initial;
-      -webkit-box-align: center;
-         -moz-box-align: center;
-          -ms-flex-align: center;
-              align-items: center; }
-      #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-number span {
+      position: relative;
+      width: 50%; }
+      #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-number span {
         font-weight: 500;
         font-size: 14px; }
-      #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-number .yatra-traveler-number-inner {
-        width: 55px;
+      #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-number .yatra-traveller-number-inner {
+        width: 100px;
         height: 35px;
         border-radius: 0px;
-        margin-right: 5px;
-        border: 1px solid #ddd; }
-        #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-number .yatra-traveler-number-inner input {
+        margin-right: 18px; }
+        #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-number .yatra-traveller-number-inner input {
           height: 100%;
           margin: 0;
           border: none;
           padding: 0 10px; }
-    #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-price {
-      text-align: center;
-      -webkit-box-flex: 1;
-         -moz-box-flex: 1;
-          -ms-flex: 1;
-              flex: 1; }
-      #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-price ins {
+    #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-price {
+      width: 30%; }
+      #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-price ins {
         font-weight: 500; }
-      #yatra-tour-cart-edit-form-fields .yatra-traveler-info-wrap .yatra-traveler-price span {
+      #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-price span {
         display: block;
-        font-size: 12px; }
-  #yatra-tour-cart-edit-form-fields .yatra-form-fields:last-child .yatra-traveler-info-wrap {
+        font-size: 12px;
+        color: #5e6d77; }
+    #yatra-tour-cart-edit-form-fields .yatra-traveller-info-wrap .yatra-traveller-total-price {
+      width: 20%; }
+  #yatra-tour-cart-edit-form-fields .yatra-form-fields:last-child .yatra-traveller-info-wrap {
     border-bottom: none;
     margin-bottom: 0; }
 
 form.yatra-checkout-form label {
-  display: block; }
+  display: block;
+  padding: 5px 0; }
+
+form.yatra-checkout-form .yatra-field-wrap p {
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 10px !important; }
+
+form.yatra-checkout-form .yatra-field-wrap input, form.yatra-checkout-form .yatra-field-wrap select {
+  width: 100%;
+  -webkit-appearance: none;
+  color: #4a5568;
+  border: 1px solid #cbd5e0;
+  border-radius: 3px;
+  padding: 0.4em 0.5em;
+  max-width: 100%; }
+
+form.yatra-checkout-form .yatra-field-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding: 0.4em 0.5em;
+  color: #4a5568; }
+
+form.yatra-checkout-form .yatra-field-wrap .select2-container--default .select2-selection--single {
+  height: auto;
+  border: 1px solid #cbd5e0;
+  border-radius: 3px;
+  color: #4a5568; }
+
+form.yatra-checkout-form .yatra-checkout-form-fields, form.yatra-checkout-form .yatra-checkout-order-table {
+  padding: 10px 0; }
+
+form.yatra-checkout-form .yatra-checkout-review-tour-book-table {
+  text-align: center; }
 
 .select2-container {
   max-width: 100%; }

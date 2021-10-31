@@ -19,14 +19,48 @@ if (!class_exists('Yatra_Admin_Assets')) {
 
             $screen_id = isset($screen->id) ? $screen->id : '';
 
-            // Register Only Script
+            $visibility_conditions = array();
 
+            $yatra_tour_metabox_tabs = yatra_tour_metabox_tabs();
+
+            foreach ($yatra_tour_metabox_tabs as $tab) {
+
+                $settings = $tab['settings'] ?? array();
+
+                foreach ($settings as $setting_id => $setting_values) {
+
+                    $setting_visibility_condition = $setting_values['visibility_condition'] ?? array();
+
+                    foreach ($setting_visibility_condition as $single_condition => $condition_value) {
+
+                        $visibility_conditions[$single_condition][] = array(
+                            'value' => $condition_value,
+                            'target' => $setting_id
+                        );
+
+                    }
+
+                }
+            }
+
+            // Register Only Script
+            wp_register_script('yatra-popper', YATRA_PLUGIN_URI . '/assets/lib/popperjs/popper.js', array(), YATRA_VERSION);
+            wp_register_script('yatra-tippy', YATRA_PLUGIN_URI . '/assets/lib/tippyjs/tippy.js', array(), YATRA_VERSION);
 
             //ICOPick
 
             wp_register_style('yatra-icopick-css', YATRA_PLUGIN_URI . '/assets/lib/icopick/css/icopick.css', array(), YATRA_VERSION);
 
             wp_register_script('yatra-icopick-js', YATRA_PLUGIN_URI . '/assets/lib/icopick/js/icopick.js', array(), YATRA_VERSION);
+
+            //ICOPick
+            //
+
+            //Full Calendar
+
+            wp_register_style('yatra-fullcalendar-css', YATRA_PLUGIN_URI . '/assets/lib/fullcalendar/lib/main.css', array(), YATRA_VERSION);
+
+            wp_register_script('yatra-fullcalendar-js', YATRA_PLUGIN_URI . '/assets/lib/fullcalendar/lib/main.js', array(), YATRA_VERSION);
 
             //ICOPick
 
@@ -40,10 +74,14 @@ if (!class_exists('Yatra_Admin_Assets')) {
 
             wp_register_script('yatra-datepicker', YATRA_PLUGIN_URI . '/assets/lib/datepicker/js/datepicker.js', array('yatra-moment'), YATRA_VERSION);
 
+            wp_register_script('yatra-daterangepicker', YATRA_PLUGIN_URI . '/assets/lib/daterangepicker/daterangepicker.js', array('yatra-moment'), YATRA_VERSION);
+
 
             // Register Only Styles
             wp_register_style('yatra-select2css', YATRA_PLUGIN_URI . '/assets/lib/select2/css/select2.min.css', false, YATRA_VERSION);
+
             wp_register_style('yatra-datepickercss', YATRA_PLUGIN_URI . '/assets/lib/datepicker/css/datepicker.min.css', false, YATRA_VERSION);
+            wp_register_style('yatra-daterangepickercss', YATRA_PLUGIN_URI . '/assets/lib/daterangepicker/daterangepicker.css', false, YATRA_VERSION);
 
             // Font Awesome
             wp_register_style('yatra-font-awesome', YATRA_PLUGIN_URI . '/assets/lib/font-awesome/css/fontawesome.min.css', false, YATRA_VERSION);
@@ -57,7 +95,7 @@ if (!class_exists('Yatra_Admin_Assets')) {
 
             // Other Register and Enqueue
             wp_register_style('yatra-admin-style', YATRA_PLUGIN_URI . '/assets/admin/css/admin-style.css', array(
-                'yatra-select2css', 'yatra-font-awesome', 'yatra-datepickercss', 'yatra-swal-css', 'yatra-icopick-css'
+                'yatra-select2css', 'yatra-font-awesome', 'yatra-datepickercss', 'yatra-swal-css', 'yatra-icopick-css', 'yatra-daterangepickercss'
             ), YATRA_VERSION);
             wp_enqueue_style('yatra-admin-style');
 
@@ -73,7 +111,7 @@ if (!class_exists('Yatra_Admin_Assets')) {
 
 
             wp_register_script('yatra-admin-script', YATRA_PLUGIN_URI . '/assets/admin/js/admin-script.js', array(
-                'yatra-select2js', 'jquery', 'yatra-datepicker', 'yatra-swal-js', 'yatra-icopick-js'
+                'yatra-select2js', 'jquery', 'yatra-datepicker', 'yatra-swal-js', 'yatra-icopick-js', 'yatra-popper', 'yatra-tippy', 'yatra-daterangepicker'
             ), YATRA_VERSION);
             wp_enqueue_script('yatra-admin-script');
 
@@ -110,11 +148,10 @@ if (!class_exists('Yatra_Admin_Assets')) {
                         'icons' => yatra_fontawesome_icon_lists(),
                         'title' => __('Font Awesome', 'yatra')
                     )
-                )
-
+                ),
+                'visibility_conditions' => $visibility_conditions,
 
             );
-
             wp_localize_script('yatra-admin-script', 'yatra_admin_params', $yatra_admin_params);
 
         }

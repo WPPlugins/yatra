@@ -169,8 +169,6 @@ if (!function_exists('yatra_account_bookings')) {
 
             $yatra_booking_meta = get_post_meta($booking_id, 'yatra_booking_meta', true);
 
-
-
             yatra_get_template('myaccount/tmpl-booking-details.php', array('yatra_booking_meta' => $yatra_booking_meta));
 
         } else {
@@ -357,7 +355,8 @@ if (!function_exists('yatra_single_tour_additional_information')) {
     function yatra_single_tour_additional_information()
     {
         $additional_info = yatra_tour_additional_info();
-        yatra_get_template('parts/tour-additional.php',
+
+        yatra_get_template('tour/additional.php',
             array(
                 'additional_info' => $additional_info
             )
@@ -370,14 +369,99 @@ if (!function_exists('yatra_cart_edit_person_pricing_details')) {
 
     function yatra_cart_edit_person_pricing_details($cart_id, $cart_items, $tour_id)
     {
-        $booking_pricing_info = yatra_cart_pricing_details($tour_id, $cart_items);
+        $number_of_person = isset($cart_items['number_of_person']) ? $cart_items['number_of_person'] : 0;
+
+        $selected_date = isset($cart_items['selected_date']) ? $cart_items['selected_date'] : '';
+
+        if ($selected_date == '') {
+            return;
+        }
+
+        $tour_options = new Yatra_Tour_Options($tour_id, $selected_date, $selected_date, $number_of_person);
+
+        $tourData = $tour_options->getTourData();
+
+        $todayDataSettings = $tour_options->getTodayData($selected_date);
+
+        if ($todayDataSettings instanceof Yatra_Tour_Dates) {
+
+            $todayData = (boolean)$todayDataSettings->isActive() ? $todayDataSettings : $tourData;
+
+        } else {
+
+            $todayData = $tourData;
+        }
+
+        $booking_pricing_info = $todayData->getPricing();
 
         yatra_get_template('tmpl-cart-edit-form.php',
             array(
                 'yatra_booking_pricing_info' => $booking_pricing_info,
+                'tour_id' => $tour_id,
+                'number_of_person' => $number_of_person
             )
         );
 
     }
 }
 
+if (!function_exists('yatra_cart_edit_item')) {
+
+    function yatra_cart_edit_item($pricing_item, $currency, $tour_id, $number_of_person)
+    {
+        $person = $number_of_person;
+
+
+        if ($pricing_item instanceof Yatra_Tour_Pricing) {
+
+            $person = is_array($number_of_person) ? 0 : absint($number_of_person);
+
+            yatra_get_template('tmpl-cart-item.php', array('pricing' => $pricing_item, 'currency' => $currency, 'tour_id' => $tour_id, 'pricing_type' => 'single', 'person' => $person));
+        } else {
+            foreach ($pricing_item as $pricing) {
+
+                $person = is_array($number_of_person) && isset($number_of_person[$pricing->getID()]) ? $number_of_person[$pricing->getID()] : 1;
+
+                yatra_get_template('tmpl-cart-item.php', array('pricing' => $pricing, 'currency' => $currency, 'tour_id' => $tour_id, 'pricing_type' => 'multi', 'person' => $person));
+            }
+        }
+
+
+    }
+
+}
+if (!function_exists('yatra_get_price')) {
+
+    function yatra_get_price($currency, $price, $echo = false)
+    {
+        $currency_price_separator = apply_filters('yatra_currency_price_separator', '');
+
+        $price_string = ($currency . $currency_price_separator . $price);
+
+        if (!$echo) {
+            return $price_string;
+        }
+        if ($echo) {
+            echo esc_html($price_string);
+        }
+    }
+}
+
+if (!function_exists('yatra_tour_availability_status')) {
+    function yatra_tour_availability_status($key = null)
+    {
+
+        $status = apply_filters('yatra_tour_availability_status', array(
+            'booking' => __('For Booking', 'yatra'),
+            'enquiry' => __('For Enquiry Only', 'yatra'),
+            'none' => __('Not Available', 'yatra'),
+        ));
+        if ($key != '') {
+            if (isset($status[$key])) {
+                return $status[$key];
+            }
+            return '';
+        }
+        return $status;
+    }
+}

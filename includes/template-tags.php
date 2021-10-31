@@ -104,9 +104,7 @@ if (!function_exists('yatra_get_current_currency_symbol')) {
     {
         $currency = get_option('yatra_currency');
 
-        $currency_symbol = yatra_get_currency_symbols($currency);
-
-        return $currency_symbol;
+        return yatra_get_currency_symbols($currency);
     }
 }
 
@@ -125,38 +123,19 @@ if (!function_exists('yatra_entry_meta_for_frontend_archive')) {
 
         $yatra_tour_meta_regular_price_string = $currency_symbol . $regular_yatra_tour_meta_regular_price;
 
-        if ((int)$yatra_tour_meta_sales_price > 0) {
-
-            $yatra_tour_meta_regular_price_string = '<del>' . $yatra_tour_meta_regular_price_string . '</del> &nbsp;' . $currency_symbol . $yatra_tour_meta_sales_price;;
-
-        }
-
-        $yatra_tour_meta_tour_fixed_departure = get_post_meta($post_id, 'yatra_tour_meta_tour_fixed_departure', true);
-
-        if ((boolean)$yatra_tour_meta_tour_fixed_departure && !is_null($yatra_tour_meta_tour_fixed_departure)) {
-            $tour_duration = '{{yatra_tour_meta_tour_start_date}} to {{yatra_tour_meta_tour_end_date}}';
-        } else {
-            $tour_duration = '{{yatra_tour_meta_tour_duration_days}} days and {{yatra_tour_meta_tour_duration_nights}} nights';
-        }
-
         $meta_frontend = array(
             array(
-                'icon' => 'fa fa-user',
-                'text' => '{{yatra_tour_meta_price_per}}',
-                'title' => __('Price Per', 'yatra')
-
-            ), array(
-                'icon' => 'fa fa-user-circle',
-                'text' => '{{yatra_tour_meta_group_size}}',
-                'title' => __('Group Size', 'yatra')
+                'icon' => 'fa fa-users',
+                'text' => '{{yatra_tour_maximum_number_of_traveller}}',
+                'title' => __('Maximum Traveller', 'yatra')
 
             ),
             array(
-                'icon' => 'fa fa-clock-o',
-                'text' => $tour_duration,
-                'title' => __('Duration', 'yatra')
+                'icon' => 'fa fa-chair',
+                'text' => '{{yatra_tour_minimum_pax}}',
+                'title' => __('Minimum Pax', 'yatra')
 
-            ),
+            )
 
         );
         if (!empty($yatra_tour_meta_tour_country)) {
@@ -175,7 +154,7 @@ if (!function_exists('yatra_entry_meta_for_frontend_archive')) {
 
             $meta_frontend[] =
                 array(
-                    'icon' => 'fa fa-map',
+                    'icon' => 'fa fa-globe',
                     'text' => $country_string,
                     'title' => __('Country', 'yatra')
 
@@ -598,10 +577,9 @@ if (!function_exists('yatra_tour_attribute_type_options')) {
                         'shortcode' => array(
                             'name' => 'shortcode',
                             'title' => __('Shortcode', 'yatra'),
-                            'placeholder' => __('Default value for text field.', 'yatra'),
-                            'description' => __('Default value for text field.', 'yatra'),
+                            'placeholder' => __('Default value for shortcode field.', 'yatra'),
+                            'description' => __('Default value for shortcode field.', 'yatra'),
                             'type' => 'shortcode',
-                            'wrap_class' => 'yatra-left',
 
 
                         )
@@ -689,40 +667,24 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'name' => 'yatra_tour_meta_tour_fixed_departure',
                 'title' => esc_html__('Fixed Departure', 'yatra'),
                 'type' => 'switch',
+                'description' => esc_html__('This option let you enable/disable fix depdeparture option for this tour package. ', 'yatra'),
                 //'wrap_class' => 'yatra-right',
                 //'row_end' => true,
 
             ),
-            'yatra_tour_meta_tour_start_date' => array(
-                'name' => 'yatra_tour_meta_tour_start_date',
-                'title' => esc_html__('Start Date', 'yatra'),
-                'description' => esc_html__('Start Date', 'yatra'),
-                'type' => 'date',
-                // 'wrap_class' => 'yatra-left',
-                'extra_attributes' => array(
-                    'placeholder' => __('Tour Start Date', 'yatra'),
-                ),
+
+            'yatra_tour_meta_availability_date_ranges' => array(
+                'name' => 'yatra_tour_meta_availability_date_ranges',
+                'title' => esc_html__('Tour Availability Date Ranges', 'yatra'),
+                'description' => esc_html__('You can choose date range slot for this tour availability. Do not add any date range slot to show this tour on all dates.', 'yatra'),
+                'type' => 'date_range',
                 'visibility_condition' => array(
                     'yatra_tour_meta_tour_fixed_departure' => true
                 )
                 //'row_start' => true,
 
             ),
-            'yatra_tour_meta_tour_end_date' => array(
-                'name' => 'yatra_tour_meta_tour_end_date',
-                'title' => esc_html__('End Date', 'yatra'),
-                'description' => esc_html__('End Date', 'yatra'),
-                'type' => 'date',
-                // 'wrap_class' => 'yatra-left',
-                'extra_attributes' => array(
-                    'placeholder' => __('Tour End Date', 'yatra'),
-                ),
-                'visibility_condition' => array(
-                    'yatra_tour_meta_tour_fixed_departure' => true
-                )
-                //'row_start' => true,
-
-            ), 'yatra_tour_meta_tour_duration_days' => array(
+            'yatra_tour_meta_tour_duration_days' => array(
                 'name' => 'yatra_tour_meta_tour_duration_days',
                 'title' => esc_html__('Tour Duration Days', 'yatra'),
                 'description' => esc_html__('Total duration days for this tour', 'yatra'),
@@ -731,9 +693,6 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'extra_attributes' => array(
                     'placeholder' => __('Number of days', 'yatra'),
                 ),
-                'visibility_condition' => array(
-                    'yatra_tour_meta_tour_fixed_departure' => false
-                )
 
 
                 //'row_start' => true,
@@ -747,9 +706,6 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'extra_attributes' => array(
                     'placeholder' => __('Number of nights', 'yatra'),
                 ),
-                'visibility_condition' => array(
-                    'yatra_tour_meta_tour_fixed_departure' => false
-                )
                 ///'row_end' => true,
 
             ),
@@ -772,10 +728,48 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'name' => 'yatra_tour_meta_tour_featured',
                 'title' => esc_html__('Feature this tour', 'yatra'),
                 'type' => 'switch',
+                'description' => esc_html__('This option let you enable/disable feature option for this tour package. ', 'yatra'),
+
                 //'wrap_class' => 'yatra-right',
                 //'row_end' => true,
 
             ),
+            'yatra_tour_minimum_pax' => array(
+                'name' => 'yatra_tour_minimum_pax',
+                'title' => esc_html__('Minimum People (Pax)', 'yatra'),
+                'description' => esc_html__('Minimum number of people per booking. Leave it blank to ignore minimum limit per booking.', 'yatra'),
+                'type' => 'number',
+                // 'wrap_class' => 'yatra-left',
+                'extra_attributes' => array(
+                    'placeholder' => __('Minimum number of people per booking', 'yatra'),
+                ),
+
+            ),
+            'yatra_tour_maximum_pax' => array(
+                'name' => 'yatra_tour_maximum_pax',
+                'title' => esc_html__('Maximum People (Pax)', 'yatra'),
+                'description' => esc_html__('Maximum number of people per booking. Leave it blank to ignore maximum limit per booking.', 'yatra'),
+                'type' => 'number',
+                // 'wrap_class' => 'yatra-left',
+                'extra_attributes' => array(
+                    'placeholder' => __('Maximum number of people per booking', 'yatra'),
+                ),
+
+            ),
+
+
+            'yatra_tour_maximum_number_of_traveller' => array(
+                'name' => 'yatra_tour_maximum_number_of_traveller',
+                'title' => esc_html__('Maximum number of traveller', 'yatra'),
+                'description' => esc_html__('Maximum number of traveller', 'yatra'),
+                'type' => 'number',
+                // 'wrap_class' => 'yatra-left',
+                'extra_attributes' => array(
+                    'placeholder' => __('Maximum number of traveller for this tour package.', 'yatra'),
+                )
+
+            ),
+
             'yatra_tour_meta_tour_tabs_ordering' => array(
                 'name' => 'yatra_tour_meta_tour_tabs_ordering',
                 'type' => 'hidden',
@@ -787,6 +781,11 @@ if (!function_exists('yatra_tour_general_configurations')) {
                 'type' => 'hidden',
                 'default' => 'general'
 
+            ),
+            'yatra_tour_meta_tour_admin_subtab_active_tab' => array(
+                'name' => 'yatra_tour_meta_tour_admin_subtab_active_tab',
+                'type' => 'hidden',
+                'default' => 'overview'
             ),
         );
         return apply_filters('yatra_tour_general_configurations', $tour_options);
@@ -812,6 +811,7 @@ if (!function_exists('yatra_tour_pricing_configurations')) {
                     'person' => __('Person', 'yatra'),
                     'group' => __('Group', 'yatra')
                 ),
+
             ), 'yatra_tour_meta_group_size' => array(
                 'name' => 'yatra_tour_meta_group_size',
                 'title' => __('Group Size', 'yatra'),
@@ -820,9 +820,9 @@ if (!function_exists('yatra_tour_pricing_configurations')) {
                 'extra_attributes' => array(
                     'placeholder' => __('Group Size', 'yatra'),
                 ),
-                'conditional_and_display' =>
-
-                    array(array('yatra_tour_meta_price_per', '=', 'group')),
+                'visibility_condition' => array(
+                    'yatra_tour_meta_price_per' => 'group'
+                ),
                 // 'row_end' => true,
             ),
             'yatra_tour_meta_regular_price' => array(
@@ -845,6 +845,26 @@ if (!function_exists('yatra_tour_pricing_configurations')) {
                 ),
                 //'row_end' => true,
             ),
+            'yatra_tour_meta_pricing_label' => array(
+                'name' => 'yatra_tour_meta_pricing_label',
+                'title' => __('Pricing Label', 'yatra'),
+                'type' => 'text',
+                'default' => __('Guest', 'yatra'),
+                'extra_attributes' => array(
+                    'placeholder' => __('Pricing Label', 'yatra'),
+                ),
+                //'row_end' => true,
+            ),
+            'yatra_tour_meta_pricing_description' => array(
+                'name' => 'yatra_tour_meta_pricing_description',
+                'title' => __('Pricing Description', 'yatra'),
+                'type' => 'text',
+                //'wrap_class' => 'yatra-right',
+                'extra_attributes' => array(
+                    'placeholder' => __('Pricing Description', 'yatra'),
+                ),
+                //'row_end' => true,
+            )
         );
         return apply_filters('yatra_tour_general_configurations', $tour_options);
     }
@@ -983,32 +1003,109 @@ if (!function_exists('yatra_frontend_tabs')) {
     }
 }
 
-if (!function_exists('yatra_tour_custom_attributes_template')) {
-    function yatra_tour_custom_attributes_template()
+if (!function_exists('yatra_tour_custom_attributes')) {
+    function yatra_tour_custom_attributes()
     {
+        $all_args = array();
         $post_id = get_the_ID();
         $tour_meta_custom_attributes = get_post_meta($post_id, 'tour_meta_custom_attributes', true);
         if (count($tour_meta_custom_attributes) > 0) {
-            echo '<h3>' . esc_html(get_option('yatra_custom_attributes_title_text', 'Attributes')) . '</h3>';
             $yatra_tour_attribute_type_options = yatra_tour_attribute_type_options();
-            ?>
-            <table>
-                <?php foreach ($tour_meta_custom_attributes as $term_id => $content) {
-                    $term = get_term($term_id);
-                    $field_key = get_term_meta($term_id, 'attribute_field_type', true);
-                    $field = $yatra_tour_attribute_type_options[$field_key] ?? array();
-                    $field_option = $field['options'] ?? array();
-                    if (isset($term->name)) {
-                        $args['term'] = $term;
-                        $args['content'] = $content;
-                        $args['field_option'] = $field_option;
-                        yatra_get_template('parts/additional/attributes.php', $args);
-                    }
-                } ?>
-            </table>
+            foreach ($tour_meta_custom_attributes as $term_id => $content) {
+                $term = get_term($term_id);
+                $field_key = get_term_meta($term_id, 'attribute_field_type', true);
+                $field = $yatra_tour_attribute_type_options[$field_key] ?? array();
+                $field_option = $field['options'] ?? array();
+                if (isset($term->name)) {
+                    foreach ($content as $content_key => $content_value) {
 
-            <?php
+                        $type = isset($field_option[$content_key]['type']) ? $field_option[$content_key]['type'] : '';
+
+                        if ($type != '') {
+                            $type_index = in_array($type, array('text', 'number')) ? 'text_number' : '';
+                            $type_index = in_array($type, array('shortcode', 'textarea')) ? 'textarea_shortcode' : $type_index;
+
+                            $all_args[$type_index][] = array(
+                                'title' => $term->name,
+                                'content' => $content_value,
+                                'type' => $type
+
+                            );
+                        }
+
+                    }
+                }
+            }
         }
+        return $all_args;
+    }
+}
+
+if (!function_exists('yatra_tour_custom_attributes_template')) {
+
+
+    function yatra_tour_custom_attributes_template()
+    {
+        $all_args = yatra_tour_custom_attributes();
+
+        if (count($all_args) > 0) {
+
+            foreach ($all_args as $arg_type => $arg_item) {
+
+                foreach ($arg_item as $item_index => $item) {
+
+                    $type = $item['type'];
+
+                    switch ($arg_type) {
+                        case "text_number":
+
+                            if ($item_index === 0) {
+                                echo '<div class="yatra-tour-additional-text-number">';
+                            }
+
+                            if (($item_index + 1) % 4 === 1) {
+
+                                echo '<div class="yatra-flex-row">';
+                            }
+                            yatra_get_template("tour/attributes-{$type}.php", $item);
+
+
+                            if (count($arg_item) === ($item_index + 1) || (($item_index + 1) % 4 === 0)) {
+
+                                echo '</div>';
+
+                            }
+
+                            if (count($arg_item) === ($item_index + 1)) {
+
+
+                                echo '</div>';
+                            }
+                            break;
+                        case "textarea_shortcode":
+                            yatra_get_template("tour/attributes-{$type}.php", $item);
+                            break;
+
+
+                    }
+
+
+                }
+            }
+
+        }
+
+
+        /*if (count($short_code_args) > 0) {
+
+            echo '<div class="yatra-tour-additional-info-shortcode">';
+
+            foreach ($short_code_args as $shortcode_content) {
+                yatra_get_template("tour/attributes-shortcode.php", $shortcode_content);
+            }
+            echo '</div>';
+
+        }*/
 
     }
 }
@@ -1023,11 +1120,8 @@ if (!function_exists('yatra_tour_additional_info')) {
         $yatra_tour_meta_tour_duration_days = get_post_meta($post_id, 'yatra_tour_meta_tour_duration_days', true);
         $yatra_tour_meta_tour_duration_nights = get_post_meta($post_id, 'yatra_tour_meta_tour_duration_nights', true);
         $yatra_tour_meta_tour_country = get_post_meta($post_id, 'yatra_tour_meta_tour_country', true);
-        $yatra_tour_meta_tour_fixed_departure = get_post_meta($post_id, 'yatra_tour_meta_tour_fixed_departure', true);
-        $yatra_tour_meta_tour_start_date = get_post_meta($post_id, 'yatra_tour_meta_tour_start_date', true);
-        $yatra_tour_meta_tour_end_date = get_post_meta($post_id, 'yatra_tour_meta_tour_end_date', true);
-
-        $yatra_tour_meta_tour_fixed_departure = $yatra_tour_meta_tour_fixed_departure == 1 ? true : false;
+        $yatra_tour_maximum_number_of_traveller = get_post_meta($post_id, 'yatra_tour_maximum_number_of_traveller', true);
+        $yatra_tour_minimum_pax = get_post_meta($post_id, 'yatra_tour_minimum_pax', true);
 
 
         $currency = get_option('yatra_currency');
@@ -1073,15 +1167,15 @@ if (!function_exists('yatra_tour_additional_info')) {
 
             $tour_duration_string .= absint($yatra_tour_meta_tour_duration_nights) . ' Nights ';
         }
-        if ($yatra_tour_meta_tour_fixed_departure) {
-            $tour_duration_string = $yatra_tour_meta_tour_start_date . ' to ' . $yatra_tour_meta_tour_end_date;
-        }
+
         $additional_info = array(
-            'price_per' => ucwords($yatra_tour_meta_price_per),
+            'pricing_per' => ucwords($yatra_tour_meta_price_per),
             'group_size' => $yatra_tour_meta_group_size,
             'price' => $price_string,
             'tour_duration' => $tour_duration_string,
-            'country' => $country_string
+            'country' => $country_string,
+            'max_travellers' => $yatra_tour_maximum_number_of_traveller,
+            'min_pax' => $yatra_tour_minimum_pax
         );
         return $additional_info;
 
