@@ -10,7 +10,7 @@
  */
 
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+<div id="post-<?php the_ID(); ?>" <?php yatra_tour_class(); ?>>
     <?php
     $template = get_option('yatra_archive_template', 'template-default');
     switch ($template) {
@@ -19,7 +19,7 @@
 
             <div class="thumb-wrap">
                 <div class="inner">
-                    <?php yatra_post_thumbnail(); ?>
+                    <?php yatra_tour_thumbnail(); ?>
                 </div>
             </div>
 
@@ -46,4 +46,4 @@
     //yatra_entry_footer();
 
     ?>
-</article><!-- #post-${ID} -->
+</div><!-- #post-${ID} -->

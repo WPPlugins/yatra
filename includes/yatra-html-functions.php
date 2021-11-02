@@ -283,3 +283,53 @@ if (!function_exists('yatra_nice_input_number_field')) {
         <?php
     }
 }
+if (!function_exists('yatra_pricing_html')) {
+
+    function yatra_pricing_html($pricing_array, $yatra_currency_symbol, $number_of_person)
+    {
+        ob_start();
+
+        yatra_get_template('myaccount/tmpl-pricing-header.php');
+
+        if ($pricing_array instanceof Yatra_Tour_Pricing) {
+
+
+            yatra_get_template('myaccount/tmpl-pricing-item.php',
+
+                array(
+                    'pricing' => $pricing_array,
+                    'currency' => $yatra_currency_symbol,
+                    'person' => $number_of_person
+                )
+
+            );
+
+        } else {
+
+
+            foreach ($pricing_array as $pricing) {
+
+                if ($pricing instanceof Yatra_Tour_Pricing) {
+
+                    $person = isset($number_of_person[$pricing->getID()]) ? $number_of_person[$pricing->getID()] : '';
+
+                    yatra_get_template('myaccount/tmpl-pricing-item.php',
+
+                        array(
+                            'pricing' => $pricing,
+                            'currency' => $yatra_currency_symbol,
+                            'person' => $person
+                        )
+
+                    );
+
+                }
+            }
+
+        }
+        yatra_get_template('myaccount/tmpl-pricing-footer.php');
+
+        return ob_get_clean();
+
+    }
+}

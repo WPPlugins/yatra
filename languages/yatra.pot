@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yatra - Complete Travel & Tour Booking System 2.1.0\n"
+"Project-Id-Version: Yatra - Complete Travel & Tour Booking System 2.1.1\n"
 "Report-Msgid-Bugs-To: mantrabrain@gmail.com\n"
-"POT-Creation-Date: 2021-10-31 11:09:42+00:00\n"
+"POT-Creation-Date: 2021-11-02 08:19:11+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -366,7 +366,9 @@ msgid "Tour"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-bookings.php:127
-#: templates/myaccount/tmpl-booking.php:15
+#: templates/myaccount/tmpl-booking-details.php:22
+#: templates/myaccount/tmpl-booking.php:15 templates/tmpl-cart-table.php:16
+#: templates/tmpl-order-table.php:7
 msgid "Date"
 msgstr ""
 
@@ -391,8 +393,8 @@ msgid "Full name"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-bookings.php:131
-#: templates/myaccount/tmpl-booking.php:17 templates/tmpl-cart-table.php:17
-#: templates/tmpl-order-table.php:7 templates/tmpl-order-table.php:40
+#: templates/myaccount/tmpl-booking.php:17 templates/tmpl-cart-table.php:18
+#: templates/tmpl-order-table.php:9 templates/tmpl-order-table.php:56
 msgid "Total"
 msgstr ""
 
@@ -432,6 +434,7 @@ msgstr ""
 #: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:125
 #: includes/custom-post-type/class-yatra-custom-post-type-booking.php:82
 #: includes/custom-post-type/class-yatra-custom-post-type-booking.php:91
+#: includes/yatra-template-functions.php:26
 msgid "Bookings"
 msgstr ""
 
@@ -771,19 +774,52 @@ msgid "Title for booking form"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:171
-#: templates/tour/sidebar.php:24
+#: templates/tour/sidebar.php:30
 msgid "Booking Form"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:175
-msgid "Attributes Title"
+msgid "Enquiry Form Title"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:176
-msgid "Title for custom attributes"
+msgid "Title for enquiry form"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:178
+#: templates/tour/sidebar.php:36
+msgid "Enquiry Form"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:183
+#: includes/admin/settings/class-yatra-settings-general.php:184
+msgid "Enquiry Button Text"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:186
+#: templates/tour/enquiry-button.php:2 templates/tour/enquiry-form.php:14
+msgid "Send Enquiry"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:190
+#: includes/admin/settings/class-yatra-settings-general.php:191
+msgid "Select Date Title"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:193
+#: templates/tour/sidebar.php:8
+msgid "Please select date"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:197
+msgid "Attributes Title"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:198
+msgid "Title for custom attributes"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-general.php:200
 #: includes/functions.php:63 includes/hooks/yatra-list-table-hooks.php:19
 #: includes/taxonomy/class-yatra-taxonomy-attributes.php:140
 #: includes/taxonomy/class-yatra-taxonomy-attributes.php:141
@@ -791,39 +827,39 @@ msgstr ""
 msgid "Attributes"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:182
+#: includes/admin/settings/class-yatra-settings-general.php:204
 msgid "Update cart button text"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:183
+#: includes/admin/settings/class-yatra-settings-general.php:205
 msgid "Text for update cart button"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:185
+#: includes/admin/settings/class-yatra-settings-general.php:207
 msgid "Update Cart"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:189
+#: includes/admin/settings/class-yatra-settings-general.php:211
 msgid "Proceed to checkout text"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:190
+#: includes/admin/settings/class-yatra-settings-general.php:212
 msgid "Text for proceed to checkout button."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:192
+#: includes/admin/settings/class-yatra-settings-general.php:214
 msgid "Proceed to checkout"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:196
+#: includes/admin/settings/class-yatra-settings-general.php:218
 msgid "Order booking text"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:197
+#: includes/admin/settings/class-yatra-settings-general.php:219
 msgid "Text for order booking text."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-general.php:199
+#: includes/admin/settings/class-yatra-settings-general.php:221
 msgid "Order Booking"
 msgstr ""
 
@@ -1012,14 +1048,13 @@ msgstr ""
 #: includes/admin/templates/availability/availability-calendar.php:24
 #: includes/admin/templates/metabox/tour/pricing/group-pricing.php:52
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:69
-#: includes/template-tags.php:806
-#: templates/myaccount/tmpl-booking-details.php:22
+#: includes/template-tags.php:806 templates/myaccount/tmpl-pricing-header.php:7
 msgid "Price Per"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:32
 #: includes/admin/templates/metabox/tour/pricing/group-pricing.php:60
-#: includes/template-tags.php:811
+#: includes/template-tags.php:811 templates/myaccount/tmpl-pricing-header.php:6
 msgid "Person"
 msgstr ""
 
@@ -1033,7 +1068,7 @@ msgstr ""
 #: includes/admin/templates/metabox/tour/pricing/group-pricing.php:74
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:70
 #: includes/template-tags.php:817 includes/template-tags.php:821
-#: templates/myaccount/tmpl-booking-details.php:23
+#: templates/myaccount/tmpl-pricing-header.php:8
 msgid "Group Size"
 msgstr ""
 
@@ -1168,7 +1203,7 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-yatra-ajax.php:52 includes/class-yatra-ajax.php:503
+#: includes/class-yatra-ajax.php:52 includes/class-yatra-ajax.php:502
 msgid "Something wrong, please try again."
 msgstr ""
 
@@ -1180,7 +1215,7 @@ msgstr ""
 msgid "File upload failed. Please try again."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:505
+#: includes/class-yatra-ajax.php:504
 msgid "Thank you for your query. We will get back to you soon"
 msgstr ""
 
@@ -1287,11 +1322,11 @@ msgstr ""
 msgid "Confirm password  doesn't matched with password"
 msgstr ""
 
-#: includes/class-yatra-compatibility.php:52 includes/class-yatra.php:104
+#: includes/class-yatra-compatibility.php:52 includes/class-yatra.php:96
 msgid "Cloning is forbidden."
 msgstr ""
 
-#: includes/class-yatra-compatibility.php:62 includes/class-yatra.php:114
+#: includes/class-yatra-compatibility.php:62 includes/class-yatra.php:106
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
@@ -1310,30 +1345,30 @@ msgid "Please select at least one payment gateway"
 msgstr ""
 
 #: includes/class-yatra-form-handler.php:99
-msgid "Could not booked, please try again"
+msgid "Something went wrong! Booking could not complete. Please try again later"
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:151
+#: includes/class-yatra-form-handler.php:162
 msgid "User profile successfully updated."
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:190
+#: includes/class-yatra-form-handler.php:201
 msgid "Old Password doesn't match"
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:208
+#: includes/class-yatra-form-handler.php:219
 msgid "Password successfully changed."
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:235
+#: includes/class-yatra-form-handler.php:246
 msgid "Username is required."
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:299
+#: includes/class-yatra-form-handler.php:310
 msgid "Email or Usrename already exists, please try again.."
 msgstr ""
 
-#: includes/class-yatra-form-handler.php:332
+#: includes/class-yatra-form-handler.php:343
 msgid "Something wrong on registration, please check all form fields once."
 msgstr ""
 
@@ -1423,39 +1458,39 @@ msgstr ""
 msgid "Confirm password  not matched with old password"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:235
-#: includes/classes/yatra-core-tour-availability.php:276
+#: includes/classes/yatra-core-tour-availability.php:352
+#: includes/classes/yatra-core-tour-availability.php:394
 msgid "Booking Full"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:450
+#: includes/classes/yatra-core-tour-availability.php:563
 msgid "Search"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:510
+#: includes/classes/yatra-core-tour-availability.php:623
 #. translators: %s: Number of items.
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/classes/yatra-core-tour-availability.php:551
+#: includes/classes/yatra-core-tour-availability.php:664
 msgid "First page"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:562
+#: includes/classes/yatra-core-tour-availability.php:675
 msgid "Previous page"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:569
+#: includes/classes/yatra-core-tour-availability.php:682
 msgid "Current Page"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:585
+#: includes/classes/yatra-core-tour-availability.php:698
 msgid "Next page"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:596
+#: includes/classes/yatra-core-tour-availability.php:709
 msgid "Last page"
 msgstr ""
 
@@ -2352,15 +2387,16 @@ msgid "Number of person"
 msgstr ""
 
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:67
+#: templates/myaccount/tmpl-pricing-header.php:4
 msgid "Regular Price"
 msgstr ""
 
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:68
+#: templates/myaccount/tmpl-pricing-header.php:5
 msgid "Sales Price"
 msgstr ""
 
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:71
-#: templates/myaccount/tmpl-booking-details.php:24
 msgid "Toal Price"
 msgstr ""
 
@@ -2600,7 +2636,7 @@ msgstr ""
 
 #: includes/template-tags.php:340 includes/template-tags.php:387
 #: includes/template-tags.php:432 includes/template-tags.php:475
-#: includes/template-tags.php:502
+#: includes/template-tags.php:502 templates/myaccount/tmpl-pricing-header.php:3
 msgid "Label"
 msgstr ""
 
@@ -2893,7 +2929,7 @@ msgid "Taxonomy (%s) not found"
 msgstr ""
 
 #: includes/yatra-template-functions.php:9
-msgid "My Account"
+msgid "Account"
 msgstr ""
 
 #: includes/yatra-template-functions.php:12
@@ -2910,28 +2946,32 @@ msgstr ""
 msgid "Change Password"
 msgstr ""
 
-#: includes/yatra-template-functions.php:26
-msgid "Tour Bookings"
-msgstr ""
-
 #: includes/yatra-template-functions.php:29
 msgid "My Bookings"
 msgstr ""
 
-#: includes/yatra-template-functions.php:455
+#: includes/yatra-template-functions.php:478
 msgid "For Booking"
 msgstr ""
 
-#: includes/yatra-template-functions.php:456
+#: includes/yatra-template-functions.php:479
 msgid "For Enquiry Only"
 msgstr ""
 
-#: includes/yatra-template-functions.php:457
+#: includes/yatra-template-functions.php:480
 msgid "Not Available"
 msgstr ""
 
 #: templates/myaccount/tmpl-booking-details.php:16
 msgid "Booking Details"
+msgstr ""
+
+#: templates/myaccount/tmpl-booking-details.php:23
+msgid "Pricing Details"
+msgstr ""
+
+#: templates/myaccount/tmpl-booking-details.php:24
+msgid "Total Price"
 msgstr ""
 
 #: templates/myaccount/tmpl-booking.php:24
@@ -3009,7 +3049,7 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: templates/tmpl-cart-table.php:16
+#: templates/tmpl-cart-table.php:17
 msgid "Person - Per - Pricing"
 msgstr ""
 
@@ -3022,7 +3062,11 @@ msgstr ""
 msgid "Your booking"
 msgstr ""
 
-#: templates/tmpl-order-table.php:34
+#: templates/tmpl-order-table.php:8
+msgid "Number of people"
+msgstr ""
+
+#: templates/tmpl-order-table.php:47
 msgid "Subtotal"
 msgstr ""
 
@@ -3038,24 +3082,12 @@ msgstr ""
 msgid "Please pick the date"
 msgstr ""
 
-#: templates/tour/enquiry-button.php:2
-msgid "Get Enquiry"
-msgstr ""
-
-#: templates/tour/sidebar.php:5
-msgid "Please select date"
-msgstr ""
-
-#: templates/tour/sidebar.php:8
+#: templates/tour/sidebar.php:14
 msgid " from "
 msgstr ""
 
-#: templates/tour/sidebar.php:10
+#: templates/tour/sidebar.php:16
 msgid "Free"
-msgstr ""
-
-#: templates/tour/sidebar.php:30
-msgid "Enquiry Form"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
@@ -3098,7 +3130,7 @@ msgctxt "slug"
 msgid "attributes"
 msgstr ""
 
-#: includes/classes/yatra-core-tour-availability.php:574
+#: includes/classes/yatra-core-tour-availability.php:687
 #. translators: 1: Current page, 2: Total pages.
 msgctxt "paging"
 msgid "%1$s of %2$s"

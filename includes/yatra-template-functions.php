@@ -6,7 +6,7 @@ if (!function_exists('yatra_get_account_menu_items')) {
 
         $items = array(
             'my-account' => array(
-                'label' => __('My Account', 'yatra'),
+                'label' => __('Account', 'yatra'),
                 'items' => array(
                     'dashboard' => array(
                         'label' => __('Dashboard', 'yatra'),
@@ -23,7 +23,7 @@ if (!function_exists('yatra_get_account_menu_items')) {
                 )
             ),
             'booking' => array(
-                'label' => __('Tour Bookings', 'yatra'),
+                'label' => __('Bookings', 'yatra'),
                 'items' => array(
                     'bookings' => array(
                         'label' => __('My Bookings', 'yatra'),
@@ -108,6 +108,19 @@ if (!function_exists('yatra_account_navigation')) {
             $current_endpoint = $page_key;
 
         }
+        if ($current_endpoint === "bookings" && isset($_GET['booking_id'])) {
+
+            $current_user_id = get_current_user_id();
+            $booking_id = absint($_GET['booking_id']);
+
+            $user_id = get_post_meta($booking_id, 'yatra_user_id', true);
+
+
+            if (absint($user_id) === absint($current_user_id)) {
+
+                return;
+            }
+        }
 
 
         yatra_get_template('myaccount/tmpl-navigation.php', array('current_endpoint' => $current_endpoint));
@@ -169,7 +182,9 @@ if (!function_exists('yatra_account_bookings')) {
 
             $yatra_booking_meta = get_post_meta($booking_id, 'yatra_booking_meta', true);
 
-            yatra_get_template('myaccount/tmpl-booking-details.php', array('yatra_booking_meta' => $yatra_booking_meta));
+            yatra_get_template('myaccount/tmpl-booking-details.php',
+                array('yatra_booking_meta' => $yatra_booking_meta)
+            );
 
         } else {
             $booking_array = get_posts(apply_filters('yatra_my_account_my_booking_query', array(
@@ -436,7 +451,15 @@ if (!function_exists('yatra_get_price')) {
     {
         $currency_price_separator = apply_filters('yatra_currency_price_separator', '');
 
+        $currency_position = 'before';
+
         $price_string = ($currency . $currency_price_separator . $price);
+
+        if ($currency_position === "after") {
+
+            $price_string = ($price . $currency_price_separator . $currency);
+
+        }
 
         if (!$echo) {
             return $price_string;
@@ -464,4 +487,43 @@ if (!function_exists('yatra_tour_availability_status')) {
         }
         return $status;
     }
+}
+function yatra_tour_class($class = '', $tour_id = null)
+{
+    echo 'class="' . esc_attr(implode(' ', yatra_get_tour_class($class, $tour_id))) . '"';
+}
+
+function yatra_get_tour_class($class = '', $tour_id = null)
+{
+
+    if (is_null($tour_id)) {
+
+        $tour_id = get_the_ID();
+    }
+    if ($class) {
+        if (!is_array($class)) {
+            $class = preg_split('#\s+#', $class);
+        }
+    } else {
+        $class = array();
+    }
+
+    $post_classes = array_map('esc_attr', $class);
+
+    if ('tour' !== get_post_type($tour_id)) {
+        return $post_classes;
+    }
+
+    if (is_singular()) {
+
+        $classes[] = 'yatra-tour-single';
+
+    } else if (is_archive()) {
+
+        $classes[] = 'yatra-tour-archive';
+    }
+
+    $classes = apply_filters('yatra_post_class', $classes, $tour_id);
+
+    return array_map('esc_attr', array_unique(array_filter($classes)));
 }
