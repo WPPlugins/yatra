@@ -118,6 +118,7 @@ body.single {
       }
     }
 
+
   }
 
   .yatra-form-fields:last-child {
@@ -296,6 +297,7 @@ body.single {
       font-weight: 500;
       font-size: 25px;
       text-align: center;
+      margin: 0;
     }
   }
 
@@ -315,4 +317,12 @@ body.single {
 
 .yatra-single-meta-content {
   margin-top: 20px;
+}
+
+.yatra-tour-total-price {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+  margin-bottom: 10px;
 }

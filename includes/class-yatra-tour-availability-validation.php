@@ -60,7 +60,7 @@ class Yatra_Tour_Availability_Validation
 
         $max_travellers = $todayData->getMaxTravellers();
 
-        $availability = $todayData->getAvailabilityFor();
+        $availability = $todayData->getAvailabilityFor($this->id, $this->start_date);
 
         if (absint($booked_travellers) >= absint($max_travellers) && $max_travellers !== '' && !is_null($max_travellers)) {
 
@@ -104,6 +104,13 @@ class Yatra_Tour_Availability_Validation
                     break;
                 }
             }
+        }
+
+
+        $validation_status = apply_filters('yatra_tour_availability_validation', $pricing_status, $this->id, $todayData, $this->number_of_person);
+
+        if (!$validation_status) {
+            return false;
         }
 
         return $pricing_status;

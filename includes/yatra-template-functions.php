@@ -205,6 +205,7 @@ if (!function_exists('yatra_account_bookings')) {
                 $booking_detail = new stdClass();
                 $booking_detail->booking_id = $booking->ID;
                 $booking_detail->booking_status = yatra_get_booking_statuses($booking->post_status);
+                $booking_detail->booking_status_key = @substr($booking->post_status, 6);
                 $booking_detail->booking_code = $booking_meta_params['booking_code'];
                 $booking_detail->booking_date = $booking_meta_params['booking_date'];
                 $booking_detail->booking_total = $booking_meta_params['total_booking_price'];
@@ -215,6 +216,21 @@ if (!function_exists('yatra_account_bookings')) {
             }
 
             yatra_get_template('myaccount/tmpl-booking.php', array('booking_details' => $booking_details));
+        }
+    }
+}
+
+if (!function_exists('yatra_account_bookings_item')) {
+
+    /**
+     * My Account navigation template.
+     */
+    function yatra_account_bookings_item($bookings)
+    {
+        foreach ($bookings as $id => $booking) {
+
+            yatra_get_template('myaccount/tmpl-booking-item.php', array('booking' => $booking, 'id' => $id));
+
         }
     }
 }
@@ -417,6 +433,7 @@ if (!function_exists('yatra_cart_edit_person_pricing_details')) {
             )
         );
 
+        do_action('yatra_cart_person_pricing_section', $cart_id, $cart_items, $tour_id);
     }
 }
 

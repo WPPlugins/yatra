@@ -440,11 +440,12 @@ class Yatra_Ajax
             $todayData = $yatra_tour_options->getTourData();
         }
 
+
         $pricing_type = $todayData->getPricingType();
 
         ob_start();
 
-        Yatra_Template_Hooks::tour_booking_pricing_content($todayData, $pricing_type);
+        Yatra_Template_Hooks::tour_booking_pricing_content($todayData, $pricing_type, $tour_id, $selected_date);
 
         $content = ob_get_clean();
 
