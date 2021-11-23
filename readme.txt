@@ -2,8 +2,8 @@
 Contributors: Mantrabrain, ughimire1
 Tags: travel, travel-booking, tour-booking, tour-operator, travel-agency, package-booking, trip-booking, tours, packages
 Requires at least: 4.7
-Tested up to: 5.8.1
-Stable tag: 2.1.2
+Tested up to: 5.8.2
+Stable tag: 2.1.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -20,6 +20,14 @@ Feature [request](https://mantrabrain.com/request-new-feature/)
 
 1. Install the plugin either via the WordPress.org plugin directory, or by uploading the files to your server (in the /wp-content/plugins/ directory).
 2. Activate the Yatra plugin through the 'Plugins' menu in WordPress.
+
+
+== Video Tour ==
+
+[youtube https://www.youtube.com/watch?v=URdGixOz760]
+
+
+You can Join our [Facebook Community group](https://www.facebook.com/groups/yatrawordpressplugin)
 
 
 == Yatra - Features ==
@@ -134,7 +142,10 @@ Shortcode for Tour Listing:
 
 == Changelog ==
 
-= 2.1.2 | 2021/11/09 =
+= 2.1.3 | 2021/11/23 =
 * Fixed - My Account Page Design fixed
 * Fixed - Minor issue fixed
 * Fixed - Added filters for addons
+* Added - Sample Data Import Feature on setup wizard
+* Added - Currency settings
+* Fixed - PHP8 compatibility issue resolved

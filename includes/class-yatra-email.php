@@ -213,15 +213,14 @@ if (!class_exists('Yatra_Email')) {
         /**
          * Trigger the user email.
          *
-         * @param  array $emails List of email
-         * @param  string $subject Subject
-         * @param  string $message String.
-         * @param  array $smart_values Array
+         * @param array $emails List of email
+         * @param string $subject Subject
+         * @param string $message String.
+         * @param array $smart_values Array
          * @return void
          */
-        public function send($emails = array(), $subject, $message, $all_smart_tags = array(), $attachment = array(), $is_admin_email = false)
+        public function send($emails, $subject, $message, $all_smart_tags = array(), $attachment = array(), $is_admin_email = false)
         {
-
 
             foreach ($all_smart_tags as $tag => $tag_value) {
 
@@ -238,6 +237,18 @@ if (!class_exists('Yatra_Email')) {
             foreach ($emails as $email) {
 
                 $status = wp_mail($email, $subject, $message, $this->yatra_get_header($is_admin_email));
+
+                $logger = yatra_get_logger();
+
+                $message = sprintf(__('Yatra Email successfully sent to %s', 'yatra'), $email);
+
+                if (!$status) {
+
+                    $message = sprintf(__('Yatra Email could not sent to %s via WP_Mail function', 'yatra'), $email);
+
+                }
+
+                $logger->info($message, array('source' => 'email'));
 
             }
             do_action('yatra_email_send_after');

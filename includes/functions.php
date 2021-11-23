@@ -11,6 +11,7 @@ include_once YATRA_ABSPATH . 'includes/template-tags.php';
 include_once YATRA_ABSPATH . 'includes/yatra-destination-functions.php';
 include_once YATRA_ABSPATH . 'includes/yatra-activity-functions.php';
 include_once YATRA_ABSPATH . 'includes/yatra-misc-functions.php';
+include_once YATRA_ABSPATH . 'includes/yatra-formatting-functions.php';
 
 
 if (!function_exists('yatra_tour_tabs')) {
@@ -1180,7 +1181,7 @@ if (!function_exists('yatra_is_tour_page')) {
 }
 
 if (!function_exists('yatra_is_archive_page')) {
-    
+
     function yatra_is_archive_page()
     {
         if (is_tax('destination')) {
@@ -1190,5 +1191,66 @@ if (!function_exists('yatra_is_archive_page')) {
             return true;
         }
         return false;
+    }
+}
+function yatra_get_logger()
+{
+    static $logger = null;
+
+    $class = apply_filters('yatra_logging_class', 'Yatra_Logger');
+
+    if (null !== $logger && is_string($class) && is_a($logger, $class)) {
+        return $logger;
+    }
+
+    $implements = class_implements($class);
+
+    if (is_array($implements) && in_array('Yatra_Interface_Logger', $implements, true)) {
+        $logger = is_object($class) ? $class : new $class();
+    } else {
+        _doing_it_wrong(
+            __FUNCTION__,
+            sprintf(
+            /* translators: 1: class name 2: yatra_logging_class 3: Yatra_Interface_Logger */
+                __('The class %1$s provided by %2$s filter must implement %3$s.', 'yatra'),
+                '<code>' . esc_html(is_object($class) ? get_class($class) : $class) . '</code>',
+                '<code>yatra_logging_class</code>',
+                '<code>Yatra_Interface_Logger</code>'
+            ),
+            '3.0'
+        );
+
+        $logger = is_a($logger, 'Yatra_Logger') ? $logger : new Yatra_Logger();
+    }
+
+    return $logger;
+}
+
+function yatra_enqueue_js($code)
+{
+    global $yatra_queued_js;
+
+    if (empty($yatra_queued_js)) {
+        $yatra_queued_js = '';
+    }
+
+    $yatra_queued_js .= "\n" . $code . "\n";
+}
+
+function yatra_print_js()
+{
+    global $yatra_queued_js;
+
+    if (!empty($yatra_queued_js)) {
+        // Sanitize.
+        $yatra_queued_js = wp_check_invalid_utf8($yatra_queued_js);
+        $yatra_queued_js = preg_replace('/&#(x)?0*(?(1)27|39);?/i', "'", $yatra_queued_js);
+        $yatra_queued_js = str_replace("\r", '', $yatra_queued_js);
+
+        $js = "<!-- Yatra JavaScript -->\n<script type=\"text/javascript\">\njQuery(function($) { $yatra_queued_js });\n</script>\n";
+
+        echo apply_filters('yatra_queued_js', $js); //
+
+        unset($yatra_queued_js);
     }
 }

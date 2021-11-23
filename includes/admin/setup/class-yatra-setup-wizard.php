@@ -20,8 +20,10 @@ class Yatra_Setup_Wizard
         update_option('yatra_setup_wizard_ran', '1');
 
         if (apply_filters('yatra_enable_setup_wizard', true) && current_user_can('manage_options')) {
+
             add_action('admin_menu', array($this, 'admin_menus'));
             add_action('admin_init', array($this, 'setup_wizard'));
+
         }
     }
 
@@ -89,7 +91,21 @@ class Yatra_Setup_Wizard
             $this->step = $all_steps_key[0];
         }
 
-        wp_enqueue_style('yatra-setup', YATRA_PLUGIN_URI . '/assets/admin/css/setup.css', array('dashicons', 'install'));
+        wp_register_style('yatra-swal-css', YATRA_PLUGIN_URI . '/assets/lib/sweetalert2/css/sweetalert2.css', array(), YATRA_VERSION);
+
+        wp_register_script('yatra-swal-js', YATRA_PLUGIN_URI . '/assets/lib/sweetalert2/js/sweetalert2.js', array(), YATRA_VERSION);
+
+        wp_enqueue_style('yatra-setup', YATRA_PLUGIN_URI . '/assets/admin/css/setup.css', array('dashicons', 'install', 'yatra-swal-css'));
+        wp_enqueue_script('yatra-setup', YATRA_PLUGIN_URI . '/assets/admin/js/setup.js', array('jquery', 'yatra-swal-js'), YATRA_VERSION);
+        wp_localize_script('yatra-setup', 'yatraSetup',
+            array(
+                'ajax_url' => admin_url('admin-ajax.php'),
+                'import_action' => 'yatra_import_sample_data_on_setup',
+                'import_nonce' => wp_create_nonce('wp_yatra_import_sample_data_on_setup_nonce'),
+                'loading_image' => YATRA_PLUGIN_URI . '/assets/images/loading.gif',
+
+            )
+        );
 
         wp_register_script('yatra-select2', YATRA_PLUGIN_URI . '/assets/lib/select2/js/select2.min.js', false, false, true);
 
@@ -237,6 +253,62 @@ class Yatra_Setup_Wizard
                         ]); ?>
                     </td>
                 </tr>
+
+                <tr>
+                    <th scope="row"><label
+                                for="yatra_currency_position"><?php _e('Currency Position', 'yatra'); ?></label></th>
+
+                    <td>
+                        <?php yatra_html_form_input([
+                            'name' => 'yatra_currency_position',
+                            'type' => 'select',
+                            'value' => get_option('yatra_currency_position', 'left'),
+                            'options' => yatra_get_currency_positions(),
+                            'help' => __('Currency symbol position.', 'yatra'),
+                        ]); ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label
+                                for="yatra_thousand_separator"><?php _e('Thousand Separator', 'yatra'); ?></label></th>
+
+                    <td>
+                        <?php yatra_html_form_input([
+                            'name' => 'yatra_thousand_separator',
+                            'type' => 'text',
+                            'value' => get_option('yatra_thousand_separator', ','),
+                            'help' => __('Thousand separator for price.', 'yatra'),
+                        ]); ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label
+                                for="yatra_price_number_decimals"><?php _e('Number of decimals', 'yatra'); ?></label>
+                    </th>
+
+                    <td>
+                        <?php yatra_html_form_input([
+                            'name' => 'yatra_price_number_decimals',
+                            'type' => 'number',
+                            'value' => get_option('yatra_price_number_decimals', 2),
+                            'help' => __('Number of decimals shown in price.', 'yatra'),
+                        ]); ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label
+                                for="yatra_decimal_separator"><?php _e('Decimal Separator', 'yatra'); ?></label>
+                    </th>
+
+                    <td>
+                        <?php yatra_html_form_input([
+                            'name' => 'yatra_decimal_separator',
+                            'type' => 'text',
+                            'value' => get_option('yatra_decimal_separator', '.'),
+                            'help' => __('Decimal separator for price..', 'yatra'),
+                        ]); ?>
+                    </td>
+                </tr>
             </table>
 
             <?php $this->next_step_buttons(); ?>
@@ -249,6 +321,12 @@ class Yatra_Setup_Wizard
         check_admin_referer('yatra-setup');
 
         $yatra_currency = sanitize_text_field($_POST['yatra_currency']);
+        $currency_position = sanitize_text_field($_POST['yatra_currency_position']);
+        $all_currency_positions = yatra_get_currency_positions();
+        $currency_position = isset($all_currency_positions[$currency_position]) ? $currency_position : 'left';
+        $thousand_separator = sanitize_text_field($_POST['yatra_thousand_separator']);
+        $decimals = absint($_POST['yatra_price_number_decimals']);
+        $decimal_separator = sanitize_text_field($_POST['yatra_decimal_separator']);
 
         $all_currencies = array_keys(yatra_get_currencies());
 
@@ -256,6 +334,12 @@ class Yatra_Setup_Wizard
 
             update_option('yatra_currency', $yatra_currency);
         }
+        update_option('yatra_currency', $yatra_currency);
+        update_option('yatra_currency_position', $currency_position);
+        update_option('yatra_thousand_separator', $thousand_separator);
+        update_option('yatra_price_number_decimals', $decimals);
+        update_option('yatra_decimal_separator', $decimal_separator);
+
 
         wp_redirect(esc_url_raw($this->get_next_step_link()));
         exit;
@@ -555,7 +639,7 @@ class Yatra_Setup_Wizard
             <h1><?php _e('Your Site is Ready!', 'yatra'); ?></h1>
 
             <div class="yatra-setup-next-steps">
-                <div class="yatra-setup-next-steps-first">
+                <div class="yatra-setup-next-steps-last">
                     <h2><?php _e('Next Steps &rarr;', 'yatra'); ?></h2>
 
 
@@ -563,6 +647,10 @@ class Yatra_Setup_Wizard
                        href="<?php echo esc_url(admin_url('edit.php?post_type=tour')); ?>">
                         <?php _e('Go to Dashboard!', 'yatra'); ?>
                     </a>
+                    <button class="button button-primary button-large yatra-import-dummy-data"
+                            href="<?php echo esc_url(admin_url('edit.php?post_type=tour')); ?>">
+                        <?php _e('Import Sample Data', 'yatra'); ?>
+                    </button>
                 </div>
             </div>
         </div>
