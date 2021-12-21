@@ -286,6 +286,37 @@ if (!class_exists('Yatra_Tour_Booking')) {
             return $booking_details;
         }
 
+        public function get_total($net_price = true)
+        {
+            $booking_meta_params = get_post_meta($this->booking_id, 'yatra_booking_meta_params', true);
+
+            $gross = isset($booking_meta_params['total_booking_gross_price']) ? floatval($booking_meta_params['total_booking_gross_price']) : 0;
+
+            $net = isset($booking_meta_params['total_booking_net_price']) ? floatval($booking_meta_params['total_booking_net_price']) : 0;
+
+            return $net_price ? $net : $gross;
+
+        }
+
+        public function get_id()
+        {
+            return $this->booking_id;
+        }
+
+        public function get_title()
+        {
+            return get_the_title($this->booking_id);
+        }
+
+        public function get_currency_code()
+        {
+            $booking_details = $this->get_all_booking_details();
+
+            $meta = $booking_details->yatra_booking_meta ?? array();
+
+            return $meta['yatra_currency'] ?? yatra_get_current_currency();
+        }
+
 
     }
 

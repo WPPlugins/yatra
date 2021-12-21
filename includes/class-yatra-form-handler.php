@@ -22,14 +22,16 @@ class Yatra_Form_Handler
         add_action('template_redirect', array(__CLASS__, 'yatra_change_user_password'));
         add_action('template_redirect', array(__CLASS__, 'process_login'));
         add_action('template_redirect', array(__CLASS__, 'register_user'));
-        add_action('template_redirect', array(__CLASS__, 'book_selected_tour'));
+        add_action('template_redirect', array(__CLASS__, 'book_selected_tour'), 10, 2);
         //add_action('wp_loaded', array(__CLASS__, 'checkout_action'), 20);
 
 
     }
 
-    public static function book_selected_tour($redirect = true)
+    public static function book_selected_tour()
     {
+        $redirect = !wp_doing_ajax();
+
         $nonce_value = yatra_get_var($_REQUEST['yatra-book-selected-tour-nonce'], yatra_get_var($_REQUEST['_wpnonce'], '')); // @codingStandardsIgnoreLine.
 
         if (!wp_verify_nonce($nonce_value, 'yatra_book_selected_tour_nonce')) {
@@ -100,6 +102,8 @@ class Yatra_Form_Handler
 
         $booking_id = (int)$yatra_booking->book($valid_data);
 
+        update_post_meta($booking_id, 'yatra_selected_payment_gateway', $payment_gateway_id);
+
         if ($booking_id > 0) {
 
             yatra_clear_session('yatra_tour_cart');
@@ -109,6 +113,7 @@ class Yatra_Form_Handler
                 do_action('yatra_payment_checkout_payment_gateway_' . $payment_gateway_id, $booking_id);
 
             }
+
 
             if ($redirect) {
 

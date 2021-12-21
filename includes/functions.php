@@ -307,7 +307,8 @@ if (!function_exists('yatra_get_booking_statuses')) {
                 'yatra-processing' => __('Processing', 'yatra'),
                 'yatra-on-hold' => __('On Hold', 'yatra'),
                 'yatra-completed' => __('Completed', 'yatra'),
-                'yatra-cancelled' => __('Cancelled', 'yatra')
+                'yatra-cancelled' => __('Cancelled', 'yatra'),
+                'yatra-failed' => __('Failed', 'yatra')
             )
         );
 
@@ -748,7 +749,7 @@ if (!function_exists('yatra_payment_gateway_fields')) {
         $yatra_get_active_payment_gateways = (yatra_get_active_payment_gateways());
 
         $yatra_get_payment_gateways = yatra_get_payment_gateways();
-
+        
         if (count($yatra_get_active_payment_gateways) > 0) {
 
             echo '<h2 class="yatra-payment-gateway-title">' . __('Payment Gateways', 'yatra') . '</h2>';
@@ -771,7 +772,7 @@ if (!function_exists('yatra_payment_gateway_fields')) {
 
                     echo '</label>';
 
-                    echo '<div class="yatra-payment-gateway-field-wrap yatra-payment-gateway-field-' . $gateway_id . '">';
+                    echo '<div class="yatra-payment-gateway-field-wrap yatra-payment-gateway-field-' . $gateway_id . ' yatra-hide">';
 
                     do_action('yatra_payment_gateway_field_' . $gateway_id);
 

@@ -9,11 +9,12 @@ ul.yatra-payment-gateway {
   label {
     cursor: pointer;
     display: flex;
+    align-items: center;
   }
 
-  input {
-    height: 25px;
-    width: 25px;
+  input[type="radio"] {
+    height: 20px;
+    width: 20px;
     margin-right: 10px;
   }
 
