@@ -153,7 +153,7 @@ window.yatra_global_tour_additional_price = 0;
                     event.preventDefault();
 
                 });
-
+                
 
             },
             initLib: function () {
@@ -167,6 +167,7 @@ window.yatra_global_tour_additional_price = 0;
                 tippy('.yatra-tippy-tooltip', {
                     allowHTML: true,
                 });
+
             },
             toggleYatraList: function ($toggle_node, toggle_status) {
                 var $this = this;

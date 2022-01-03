@@ -3,6 +3,7 @@ defined('ABSPATH') || exit;
 
 // Load Helpers
 
+include_once YATRA_ABSPATH . 'includes/yatra-pricing-functions.php';
 include_once YATRA_ABSPATH . 'includes/yatra-deprecated-functions.php';
 include_once YATRA_ABSPATH . 'includes/yatra-html-functions.php';
 include_once YATRA_ABSPATH . 'includes/helpers/yatra-country-helper.php';
@@ -397,40 +398,6 @@ if (!function_exists('yatra_posted_on')) :
     }
 endif;
 
-if (!function_exists('yatra_entry_meta')) {
-
-    function yatra_entry_meta()
-    {
-        ?>
-        <div class="entry-meta">
-            <?php yatra_posted_by(); ?>
-            <?php yatra_posted_on(); ?>
-            <?php
-            // Edit post link.
-            edit_post_link(
-                sprintf(
-                    wp_kses(
-                    /* translators: %s: Name of current post. Only visible to screen readers. */
-                        __('Edit <span class="screen-reader-text">%s</span>', 'yatra'),
-                        array(
-                            'span' => array(
-                                'class' => array(),
-                            ),
-                        )
-                    ),
-                    get_the_title()
-                ),
-                '<span class="edit-link">',
-                '</span>'
-            );
-            ?>
-        </div><!-- .meta-info -->
-        <?php
-    }
-
-}
-
-
 /**
  * Get permalink settings
  *
@@ -749,7 +716,7 @@ if (!function_exists('yatra_payment_gateway_fields')) {
         $yatra_get_active_payment_gateways = (yatra_get_active_payment_gateways());
 
         $yatra_get_payment_gateways = yatra_get_payment_gateways();
-        
+
         if (count($yatra_get_active_payment_gateways) > 0) {
 
             echo '<h2 class="yatra-payment-gateway-title">' . __('Payment Gateways', 'yatra') . '</h2>';
@@ -1196,6 +1163,23 @@ if (!function_exists('yatra_is_archive_page')) {
             return true;
         }
         if (is_tax('activity')) {
+            return true;
+        }
+        if (is_post_type_archive('tour')) {
+            return true;
+        }
+        return false;
+    }
+}
+
+if (!function_exists('yatra_is_search_page')) {
+
+    function yatra_is_search_page()
+    {
+        global $wp_query;
+
+        if (is_post_type_archive('tour') && $wp_query->is_search) {
+
             return true;
         }
         return false;

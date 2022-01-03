@@ -2,32 +2,29 @@
 
 defined('ABSPATH') || exit;
 if (!function_exists('yatra_get_taxonomy_term_lists')) {
-    function yatra_get_taxonomy_term_lists($post_id, $taxonomy = '')
+    function yatra_get_taxonomy_term_lists($post_id, $taxonomy = '', $return = false, $icon = '')
     {
+        ob_start();
         /* translators: used between list items, there is a space after the comma. */
-        $terms = get_the_term_list($post_id, $taxonomy, '', __(', ', 'yatra'));
+        $terms = get_the_term_list($post_id, $taxonomy, '', __(',&nbsp;', 'yatra'));
+
+        $icon_html = $icon !== '' ? '<i class="icon ' . esc_attr($icon) . '"></i> ' : '';
 
         if ($terms) {
             printf(
             /* translators: 1: Taxonomy name 2: SVG icon. 3: posted in label, only visible to screen readers.*/
-                '<span class="cat-links %1$s-links"><span class="screen-reader-text">%2$s</span>%3$s</span>',
+                '<span class="yatra-cat-links %1$s-links"><span class="screen-reader-text">%2$s</span>%3$s%4$s</span>',
                 ($taxonomy),
                 ucwords($taxonomy),
+                $icon_html,
                 $terms
             ); // WPCS: XSS OK.
         }
-
-//        /* translators: used between list items, there is a space after the comma. */
-//        $tags_list = get_the_tag_list('', __(', ', 'yatra'));
-//        if ($tags_list) {
-//            printf(
-//            /* translators: 1: SVG icon. 2: posted in label, only visible to screen readers. 3: list of tags. */
-//                '<span class="tags-links">%1$s<span class="screen-reader-text">%2$s </span>%3$s</span>',
-//                yatra_get_icon_svg('tag', 16),
-//                __('Tags:', 'yatra'),
-//                $tags_list
-//            ); // WPCS: XSS OK.
-//        }
+        $content = ob_get_clean();
+        if ($return) {
+            return $content;
+        }
+        echo $content;
     }
 }
 
@@ -36,22 +33,18 @@ if (!function_exists('yatra_entry_header')) {
     function yatra_entry_header()
     {
         ?>
-        <header class="entry-header">
+        <header class="yatra-tour-header">
             <?php
             if (is_sticky() && is_home() && !is_paged()) {
                 printf('<span class="sticky-post">%s</span>', _x('Featured', 'post', 'yatra'));
             }
             if (is_singular()) :
-                the_title('<h1 class="entry-title">', '</h1>');
+                the_title('<h1 class="yatra-tour-title">', '</h1>');
             else :
-                the_title(sprintf('<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url(get_permalink())), '</a></h2>');
+                the_title(sprintf('<h2 class="yatra-tour-title"><a href="%s" rel="bookmark">', esc_url(get_permalink())), '</a></h2>');
             endif;
             ?>
-            <div class="entry-meta">
-                <?php
-                yatra_get_taxonomy_term_lists(get_the_ID(), 'destination');
-                ?></div>
-        </header><!-- .entry-header -->
+        </header><!-- .yatra-tour-header -->
         <?php
     }
 }
@@ -75,29 +68,15 @@ if (!function_exists('yatra_entry_post_content')) {
     function yatra_entry_post_content()
     {
         ?>
-        <div class="entry-content">
+        <div class="yatra-tour-content">
             <?php
             the_excerpt();
             ?>
-        </div><!-- .entry-content -->
+        </div><!-- .yatra-tour-content -->
         <?php
     }
 }
 
-if (!function_exists('yatra_entry_footer')) {
-
-    function yatra_entry_footer()
-    {
-        ?>
-        <div class="entry-footer">
-            <?php
-            yatra_posted_by();
-            yatra_posted_on();
-            yatra_get_taxonomy_term_lists(get_the_ID(), 'destination'); ?>
-        </div>
-        <?php
-    }
-}
 
 if (!function_exists('yatra_get_current_currency_symbol')) {
 
@@ -143,13 +122,11 @@ if (!function_exists('yatra_entry_meta_for_frontend_archive')) {
             array(
                 'icon' => 'fa fa-users',
                 'text' => '{{yatra_tour_maximum_number_of_traveller}}',
-                'title' => __('Maximum Traveller', 'yatra')
 
             ),
             array(
                 'icon' => 'fa fa-chair',
                 'text' => '{{yatra_tour_minimum_pax}}',
-                'title' => __('Minimum Pax', 'yatra')
 
             )
 
@@ -172,7 +149,6 @@ if (!function_exists('yatra_entry_meta_for_frontend_archive')) {
                 array(
                     'icon' => 'fa fa-globe',
                     'text' => $country_string,
-                    'title' => __('Country', 'yatra')
 
                 );
 
@@ -192,38 +168,37 @@ if (!function_exists('yatra_entry_meta_options')) {
     {
         $post_id = $post_id > 0 ? $post_id : get_the_id();
 
-        $meta_frontend = yatra_entry_meta_for_frontend_archive($post_id);
+        $yatra_tour_meta_tour_days = get_post_meta($post_id, 'yatra_tour_meta_tour_duration_days', true);
 
-        $list = '';
+        $yatra_tour_meta_tour_nights = get_post_meta($post_id, 'yatra_tour_meta_tour_duration_nights', true);
 
-        foreach ($meta_frontend as $value) {
+        $duration_string = '';
 
-            $icon = isset($value['icon']) ? $value['icon'] : '';
+        if ($yatra_tour_meta_tour_days != '') {
 
-            $text = isset($value['text']) ? $value['text'] : '';
+            $duration_string .= $yatra_tour_meta_tour_days . ' ' . __("Days", 'yatra') . ' ';
 
-            $title = isset($value['title']) ? $value['title'] : '';
-
-            preg_match_all("~\{\{\s*(.*?)\s*\}\}~", $text, $matches);
-
-            $matches = isset($matches[1]) ? $matches[1] : array();
-
-            foreach ($matches as $match) {
-
-                $text_id = sanitize_text_field($match);
-
-                $text_option = get_post_meta($post_id, $text_id, true);
-
-                $text = str_replace('{{' . $match . '}}', $text_option, $text);
-            }
-
-            $list .= '<li><i class="' . esc_attr($icon) . '"></i>&nbsp;<strong>' . esc_html($title) . ': </strong>' . ($text) . '</li>';
         }
-        echo '<ul class="yatra-tour-meta-options">';
+        if ($yatra_tour_meta_tour_nights != '') {
 
-        echo $list;
+            $duration_string .= $yatra_tour_meta_tour_nights . ' ' . __("Nights", 'yatra');
 
-        echo '</ul>';
+        }
+        if ($yatra_tour_meta_tour_nights == '' && $yatra_tour_meta_tour_days == '') {
+
+            $duration_string = __('N/A', 'yatra');
+
+        }
+
+        echo '<div class="yatra-tour-meta">';
+
+        yatra_get_taxonomy_term_lists($post_id, 'activity', false, 'fa fa-universal-access');
+
+        yatra_get_taxonomy_term_lists($post_id, 'destination', false, 'fa fa-map-marker-alt');
+
+        echo '<span class="yatra-tour-duration"><i class="icon fa fa-clock"></i>' . esc_html($duration_string) . '</span>';
+
+        echo '</div>';
 
     }
 }

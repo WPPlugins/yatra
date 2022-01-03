@@ -4,16 +4,25 @@ class Yatra_Template_Hooks
 {
     public function __construct()
     {
-        add_action('yatra_main_content', array($this, 'single_tour_info'), 15);
+
         add_action('single_tour_info', array($this, 'tour_info'), 10);
         add_action('yatra_single_tour_booking_form', array($this, 'single_tour_booking_form'), 10, 1);
         add_action('yatra_tour_booking_pricing_content', array(__class__, 'tour_booking_pricing_content'), 10, 3);
         add_action('yatra_single_tour_enquiry_form', array($this, 'single_tour_enquiry_form'), 10, 1);
+        add_filter('excerpt_more', array($this, 'post_link'), 11);
+        add_filter('yatra_page_wrapper_class', array($this, 'wrapper_class'), 11);
+        add_filter('yatra_tour_class', array($this, 'tour_class'), 10);
+        add_action('yatra_before_main_content_loop', array($this, 'wrapper_start'), 11);
+        add_action('yatra_after_main_content_loop', array($this, 'wrapper_end'), 20);
+
+        add_action('yatra_after_main_content_loop', array($this, 'single_tour_info'), 21);
+
+
     }
 
     public function single_tour_info()
     {
-        if (is_single()) {
+        if (is_singular('tour')) {
             do_action('single_tour_info');
         }
     }
@@ -24,48 +33,21 @@ class Yatra_Template_Hooks
 
         $tourData = $yatra_tour_options->getTourData();
 
-        $pricing = $tourData->getPricing();
 
-        $min_regular_price = 0;
-
-        $min_sales_price = 0;
-
-        if ($pricing instanceof Yatra_Tour_Pricing) {
-
-            $min_regular_price = $pricing->getRegularPrice();
-
-            $min_sales_price = $pricing->getSalesPrice();
-        } else {
-
-            /* @var $single Yatra_Tour_Pricing */
-            foreach ($pricing as $single) {
-
-                $regular_price = $single->getRegularPrice();
-
-                $sales_price = $single->getSalesPrice();
-                
-                $min_pax = $single->getMinimumPax();
-
-                if (absint($min_pax) > 0) {
-
-                    $min_sales_price += absint($sales_price);
-
-                    $min_regular_price += $regular_price;
+        $minimum_pricing = yatra_get_minimum_tour_pricing(get_the_ID());
 
 
-                }
-            }
-        }
-
+        echo '<div class="yatra-single-tour-sidebar yatra-col-md-4 yatra-col-xs-12">';
 
         yatra_get_template('tour/sidebar.php',
             array(
                 'data' => $tourData,
                 'currency' => yatra_get_current_currency_symbol(),
-                'min_regular' => $min_regular_price,
-                'min_sales' => $min_sales_price
+                'min_regular' => $minimum_pricing['regular_price'],
+                'min_sales' => $minimum_pricing['sales_price']
             )
         );
+        echo '</div>';
     }
 
     public function single_tour_booking_form($tourData)
@@ -145,6 +127,66 @@ class Yatra_Template_Hooks
     {
         yatra_get_template('tour/enquiry-form.php');
     }
+
+    function post_link($output_filter = '')
+    {
+        if ((is_admin() && !wp_doing_ajax()) || !yatra_is_archive_page()) {
+            return $output_filter;
+        }
+        $output = '...';
+
+        return apply_filters('yatra_post_link', $output, $output_filter);
+    }
+
+    public function wrapper_class($class)
+    {
+
+        $display_mode = yatra_get_archive_display_mode();
+
+        $class .= ' yatra-tour-archive-display-mode-' . esc_attr($display_mode);
+
+        return $class;
+    }
+
+    public function tour_class($class)
+    {
+        if (yatra_is_archive_page()) {
+
+            $display_mode = yatra_get_archive_display_mode();
+
+            $class[] = $display_mode === 'grid' ? 'yatra-col-md-6 yatra-col-sm-12' : '';
+
+        }
+        return $class;
+    }
+
+    public function wrapper_start()
+    {
+        if (!is_singular('tour')) {
+            return;
+        }
+
+        $display_class = 'yatra-single-main-content-area-inner';
+
+        echo '<div class="yatra-single-main-content-area yatra-col-md-8 yatra-col-xs-12">';
+
+        do_action('yatra_before_main_content_area_inner');
+
+        echo '<div class="' . esc_attr($display_class) . '">';
+
+    }
+
+    public function wrapper_end()
+    {
+        if (!is_singular('tour')) {
+            return;
+        }
+        echo '</div><!-- end of .yatra-single-main-content-area-inner-->';
+
+
+        echo '</div><!-- end of .yatra-single-main-content-area -->';
+    }
+
 
 }
 

@@ -19,7 +19,12 @@ if (!function_exists('yatra_get_discount_deals_lists')) {
         );
         $posts = get_posts($args);
 
-        echo '<div class="yatra-discount-deals-wrap yatra-col-3">';
+
+        $grid_class = 'yatra-col-sm-6 yatra-col-md-4';
+
+        echo '<div class="yatra-discount-deals-list-container">';
+
+        echo '<div class="yatra-row yatra-discount-deals-wrap">';
 
         foreach ($posts as $item) {
 
@@ -28,7 +33,8 @@ if (!function_exists('yatra_get_discount_deals_lists')) {
                 'title' => $item->post_title,
                 'excerpt' => $item->post_excerpt,
                 'permalink' => get_permalink($item->ID),
-                'image' => ''
+                'image' => '',
+                'class' => $grid_class
             );
 
             $attachment_id = (int)get_post_thumbnail_id($item);
@@ -43,6 +49,8 @@ if (!function_exists('yatra_get_discount_deals_lists')) {
             yatra_get_template('tmpl-deals-item.php', $data);
 
         }
+        echo '</div>';
+
         echo '</div>';
 
     }
@@ -101,13 +109,19 @@ if (!function_exists('yatra_get_tour_lists')) {
             'posts_per_page' => $posts_per_page
         );
 
+
         if (count($meta_query) > 0) {
+
             $args['meta_query'] = $meta_query;
         }
 
         $posts = get_posts($args);
 
-        echo '<div class="yatra-tour-list-wrap yatra-col-3">';
+        $grid_class = 'yatra-col-sm-6 yatra-col-md-4';
+
+        echo '<div class="yatra-tour-list-container">';
+
+        echo '<div class="yatra-row yatra-tour-list-wrap">';
 
         foreach ($posts as $item) {
 
@@ -116,7 +130,8 @@ if (!function_exists('yatra_get_tour_lists')) {
                 'title' => $item->post_title,
                 'excerpt' => $item->post_excerpt,
                 'permalink' => get_permalink($item->ID),
-                'image' => ''
+                'image' => '',
+                'class' => $grid_class,
             );
 
             $attachment_id = (int)get_post_thumbnail_id($item);
@@ -132,6 +147,9 @@ if (!function_exists('yatra_get_tour_lists')) {
 
         }
         echo '</div>';
+
+        echo '</div>';
+
 
     }
 
@@ -176,4 +194,11 @@ function yatra_export($args = array())
 
     exit;
 
+}
+
+if (!function_exists('yatra_get_tour_view_details_button_text')) {
+    function yatra_get_tour_view_details_button_text()
+    {
+        return get_option('yatra_tour_view_details_button_text', __('View Details', 'yatra'));
+    }
 }

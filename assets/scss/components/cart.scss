@@ -26,12 +26,13 @@
       .coupon {
         float: left;
         display: flex;
+
+        input, button {
+          flex: 1;
+        }
       }
     }
 
-    .button.yatra-proceed-to-checkout, .button.yatra_update_cart {
-      padding: 10px;
-    }
   }
 
   .yatra-proceed-to-checkout-wrap {
@@ -75,6 +76,7 @@
           margin: 0;
           border: none;
           padding: 0 10px;
+          background: #fff;
         }
       }
     }

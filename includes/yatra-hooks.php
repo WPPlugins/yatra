@@ -57,17 +57,23 @@ if (!function_exists('register_yatra_session')) {
 if (!function_exists('yatra_main_content_callback')) {
     function yatra_main_content_callback()
     {
-        ?>
-        <main id="yatra-main" class="site-main yatra-site-main">
+        $main_class = 'yatra-site-main yatra-row';
+
+        if (yatra_is_archive_page()) {
+            ?>
+            <header class="yatra-page-header">
+                <?php
+                the_archive_title('<h1 class="yatra-page-title">', '</h1>');
+                ?>
+            </header><!-- .page-header -->
 
             <?php
 
-            do_action('yatra_before_main_content_loop');
-
+        }
+        ?>
+        <main id="yatra-main" class="<?php echo esc_attr($main_class); ?>">
+            <?php
             Yatra_Content_Loop::loop();
-
-            do_action('yatra_after_main_content_loop');
-
             ?>
         </main><!-- #main -->
         <?php
@@ -83,7 +89,7 @@ function yatra_before_main_content_callback()
 {
 $class = '';
 
-$class .= is_post_type_archive('tour') ? 'yatra-archive-tour' : '';
+$class .= yatra_is_archive_page() ? 'yatra-archive-tour' : '';
 
 $class .= is_singular('tour') ? 'yatra-single-tour' : '';
 
@@ -105,17 +111,6 @@ $class .= is_singular('tour') ? 'yatra-single-tour' : '';
 add_action('yatra_after_main_content', 'yatra_after_main_content_callback');
 }
 
-if (!function_exists('yatra_after_main_content_loop_callback')) {
-    function yatra_after_main_content_loop_callback()
-    {
-        if (!is_single()) {
-            return;
-        }
-
-    }
-
-    add_action('yatra_after_main_content_loop', 'yatra_after_main_content_loop_callback');
-}
 
 if (!function_exists('yatra_enquiry_form_fields')) {
 
@@ -145,18 +140,9 @@ function yatra_book_now_button($availability)
 if (!function_exists('yatra_before_page_content_callback')) {
 function yatra_before_page_content_callback()
 {
-$class = 'yatra-page-wrapper';
-
-$class = $class . ' ' . get_option('yatra_page_container_class');
-
-if (!is_single()) {
-    $class = $class . ' ' . get_option('yatra_archive_template', 'template-default');
-}
-
-$class = apply_filters('yatra_page_wrapper_class', $class);
 
 ?>
-<div id="yatra-page-wrapper" class="<?php echo esc_attr($class); ?>">
+<div id="yatra-page-wrapper" class="<?php echo esc_attr(yatra_get_page_wrapper_class()); ?>">
     <?php
     }
 

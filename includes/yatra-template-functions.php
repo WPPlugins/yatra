@@ -483,6 +483,10 @@ if (!function_exists('yatra_get_price')) {
 
         );
 
+        if (floatval($price) < 1) {
+            $price = 0;
+        }
+
         $price = apply_filters('formatted_yatra_price',
             number_format($price, $args['decimals'], $args['decimal_separator'], $args['thousand_separator']), $price, $args['decimals'], $args['decimal_separator'], $args['thousand_separator'], $price);
 
@@ -558,16 +562,61 @@ function yatra_get_tour_class($class = '', $tour_id = null)
         return $post_classes;
     }
 
-    if (is_singular()) {
+    $classes[] = 'yatra-tour-single-item';
 
-        $classes[] = 'yatra-tour-single';
-
-    } else if (is_archive()) {
-
-        $classes[] = 'yatra-tour-archive';
-    }
-
-    $classes = apply_filters('yatra_post_class', $classes, $tour_id);
+    $classes = apply_filters('yatra_tour_class', $classes, $tour_id);
 
     return array_map('esc_attr', array_unique(array_filter($classes)));
+}
+
+if (!function_exists('yatra_get_page_wrapper_class')) {
+
+    function yatra_get_page_wrapper_class()
+    {
+        $class = 'yatra-page-wrapper';
+
+        $container_class = get_option('yatra_page_container_class');
+
+        $container_class = $container_class == '' || !$container_class ? 'yatra-container' : $container_class;
+
+        $class = $class . ' ' . $container_class;
+
+        return apply_filters('yatra_page_wrapper_class', $class);
+
+    }
+}
+if (!function_exists('yatra_get_archive_display_mode')) {
+
+    function yatra_get_archive_display_mode()
+    {
+        $filter_params = yatra_get_filter_params();
+
+        $display_mode = $filter_params->display_mode ?? 'list';
+
+        $display_mode = $display_mode === 'grid' || $display_mode === 'list' ? $display_mode : 'list';
+
+        return $display_mode;
+    }
+}
+if (!function_exists('yatra_is_featured_tour')) {
+
+    function yatra_is_featured_tour($tour_id = null)
+    {
+        $tour_id = is_null($tour_id) ? get_the_ID() : $tour_id;
+
+        return (boolean)get_post_meta($tour_id, 'yatra_tour_meta_tour_featured', true);
+
+
+    }
+}
+if (!function_exists('yatra_get_price_html')) {
+    function yatra_get_price_html($tour_id = null)
+    {
+        $tour_id = is_null($tour_id) ? get_the_ID() : $tour_id;
+
+        yatra_get_template('parts/price.php',
+            array('yatra_tour_id' => $tour_id)
+        );
+
+    }
 }
