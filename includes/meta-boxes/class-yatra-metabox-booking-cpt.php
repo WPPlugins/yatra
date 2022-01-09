@@ -11,76 +11,53 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
 
             add_action('save_post', array($this, 'save'));
 
-
         }
 
         function booking_status()
         {
             global $post;
 
-            if (get_post_type($post) == $this->screen_id) {
-
-                $current_status = $post->post_status;
-
-                $booking = new Yatra_Tour_Booking($post->ID);
-
-                $coupon = $booking->get_coupon();
-
-                $currency = yatra_get_current_currency_symbol($booking->get_currency_code());
-
-                $discount_amount = $coupon['calculated_value'] ?? 0;
-
-                $discount_code = $coupon['code'] ?? '';
-
-                $total_gross_price = $booking->get_total(false);
-
-                $total_net_price = $booking->get_total();
-
-
-                ?>
-                <div class="yatra-booking-status-meta-content">
-                    <?php
-                    $booking_statuses = yatra_get_booking_statuses();
-                    ?>
-
-                    <p class="flex">
-                        <label for="yatra_booking_status"><strong><?php esc_html_e('Booking Status', 'yatra'); ?>
-                                : </strong></label>
-                        <select id="yatra_booking_status" name="yatra_booking_status">
-                            <?php foreach ($booking_statuses as $status_key => $status_label) : ?>
-                                <option value="<?php echo esc_attr($status_key); ?>" <?php selected($status_key, $current_status); ?>>
-                                    <?php echo esc_html($status_label); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </p>
-                    <p class="flex">
-                        <label for="yatra_gross_price"><strong>Gross Booking Price: </strong></label>
-                        <span><?php echo esc_html(yatra_get_price($currency, $total_gross_price)); ?></span>
-                    </p>
-                    <p class="flex">
-                        <label for="yatra_coupon_code"><strong>Coupon Code: </strong></label>
-                        <span><strong><?php echo esc_html($discount_code); ?></strong></span>
-                    </p>
-                    <p class="flex">
-                        <label for="yatra_coupon_amount"><strong>Coupon Amount: </strong></label>
-                        <span><?php echo esc_html(yatra_get_price($currency, $discount_amount)); ?></span>
-                    </p>
-                    <p class="flex">
-                        <label for="yatra_gross_price"><strong>Net Booking Price: </strong></label>
-                        <span><?php echo esc_html(yatra_get_price($currency, $total_net_price)); ?></span>
-                    </p>
-                </div>
-                <div id="major-publishing-actions">
-                    <div id="publishing-action">
-                        <input type="submit" name="save" id="publish" class="button button-primary button-large"
-                               value="<?php echo esc_attr__('Update', 'yatra') ?>"></div>
-                    <input type="hidden" value="<?php echo wp_create_nonce('yatra_booking_post_type_metabox_nonce') ?>"
-                           name="yatra_booking_post_type_metabox_nonce"/>
-                    <div class="clear"></div>
-                </div>
-                <?php
+            if (get_post_type($post) !== $this->screen_id) {
+                return;
             }
+
+            $current_status = $post->post_status;
+
+            $booking = new Yatra_Tour_Booking($post->ID);
+
+            $coupon = $booking->get_coupon();
+
+            $currency = yatra_get_current_currency_symbol($booking->get_currency_code());
+
+            $discount_amount = $coupon['calculated_value'] ?? 0;
+
+            $discount_code = $coupon['code'] ?? '';
+
+            $total_gross_price = $booking->get_total(false);
+
+            $total_net_price = $booking->get_total();
+
+            yatra_load_admin_template('metabox.booking.status', array(
+                'currency' => $currency,
+                'discount_amount' => $discount_amount,
+                'discount_code' => $discount_code,
+                'total_gross_price' => $total_gross_price,
+                'total_net_price' => $total_net_price,
+                'current_status' => $current_status
+            ));
+
+        }
+
+        public function payment_information()
+        {
+            global $post;
+
+            if (get_post_type($post) !== $this->screen_id) {
+                return;
+            }
+
+            yatra_load_admin_template('metabox.booking.payment-status', array());
+
         }
 
         public function metabox_config($key = null, $get_merge_all_field = false)
@@ -101,7 +78,7 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
             $current_screen = get_current_screen();
 
             if (isset($current_screen)) {
-                
+
                 if (isset($current_screen->action)) {
 
                     if ($current_screen->action === "add") {
@@ -115,6 +92,8 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
 
             add_meta_box('yatra_booking_status_metabox', __('Booking Status', 'yatra'), array($this, 'booking_status'), $this->screen_id, 'side');
 
+            add_meta_box('yatra_payment_information_metabox', __('Payment Information', 'yatra'), array($this, 'payment_information'), $this->screen_id, 'side');
+
             add_meta_box('yatra_booking_details_metabox', __('Booking Details', 'yatra'), array($this, 'booking_details'), $this->screen_id, 'normal', 'high');
 
         }
@@ -122,6 +101,7 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
         // Tab for notice listing and settings
         public function booking_details($args)
         {
+
             $booking_id = $args->ID;
 
             $yatra_booking_meta_params = get_post_meta($booking_id, 'yatra_booking_meta_params', true);
@@ -192,8 +172,8 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
             <table class="yatra-booking-meta-info">
             <thead>
             <tr>
-                <th><?php echo __('Number of person', 'yatra'); ?></th>
                 <th><?php echo __('Pricing Label', 'yatra'); ?></th>
+                <th><?php echo __('Number Of Person', 'yatra'); ?></th>
                 <th><?php echo __('Regular Price', 'yatra'); ?></th>
                 <th><?php echo __('Sales Price', 'yatra'); ?></th>
                 <th><?php echo __('Price Per', 'yatra'); ?></th>
@@ -411,8 +391,8 @@ if (!class_exists('Yatra_Metabox_Booking_CPT')) {
             $row_class = $index == 0 || $index == '' ? 'new-item' : '';
             ?>
             <tr class="<?php echo esc_attr($row_class); ?>">
-                <td><span><?php echo esc_html($number_of_person) ?></span></td>
                 <td><span><?php echo esc_html($pricing_label) ?></span></td>
+                <td><span><?php echo esc_html($number_of_person) ?></span></td>
                 <td><span><?php echo esc_html($regular_price) ?></span></td>
                 <td><span><?php echo esc_html($sales_price) ?></span></td>
                 <td><span><?php echo esc_html($price_per) ?></span></td>

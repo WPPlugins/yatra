@@ -55,9 +55,14 @@ if (!function_exists('yatra_tour_thumbnail')) {
     {
         ?>
         <figure class="tour-thumbnail">
+            <?php if (!is_singular('tour')){ ?>
             <a class="tour-thumbnail-inner" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
-                <?php the_post_thumbnail($size); ?>
+                <?php }
+                the_post_thumbnail($size);
+                if (!is_singular('tour')){
+                ?>
             </a>
+        <?php } ?>
         </figure>
         <?php
     }
@@ -194,7 +199,7 @@ if (!function_exists('yatra_entry_meta_options')) {
 
         yatra_get_taxonomy_term_lists($post_id, 'activity', false, 'fa fa-universal-access');
 
-        yatra_get_taxonomy_term_lists($post_id, 'destination', false, 'fa fa-map-marker-alt');
+        yatra_get_taxonomy_term_lists($post_id, 'destination', false, 'fas fa-map-marker-alt');
 
         echo '<span class="yatra-tour-duration"><i class="icon fa fa-clock"></i>' . esc_html($duration_string) . '</span>';
 
@@ -291,7 +296,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
         $tab_config = array(
             'overview' => array(
                 'label' => __('Overview', 'yatra'),
-                'icon' => 'fa fa-atom',
+                'icon' => 'fas fa-atom',
                 'options' =>
                     array(
                         'overview_visibility' => array(
@@ -317,7 +322,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
             ),
             'itinerary' => array(
                 'label' => __('Itinerary', 'yatra'),
-                'icon' => 'fa fa-gopuram',
+                'icon' => 'fas fa-gopuram',
                 'options' =>
                     array(
                         'itinerary_visibility' => array(
@@ -409,7 +414,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
             ),
             'faq' => array(
                 'label' => __('FAQ', 'yatra'),
-                'icon' => 'fa fa-comment-dots',
+                'icon' => 'fas fa-comment-dots',
                 'options' =>
                     array(
                         'faq_visibility' => array(
@@ -452,7 +457,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
             ),
             'map' => array(
                 'label' => __('Map', 'yatra'),
-                'icon' => 'fa fa-directions',
+                'icon' => 'fas fa-directions',
                 'options' =>
                     array(
                         'map_visibility' => array(
@@ -479,7 +484,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
             ),
             'gallery' => array(
                 'label' => __('Gallery', 'yatra'),
-                'icon' => 'fa fa-images',
+                'icon' => 'fas fa-images',
                 'options' =>
                     array(
                         'gallery_visibility' => array(

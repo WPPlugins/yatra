@@ -35,7 +35,6 @@ class Yatra_Checkout_Form extends Yatra_Form
                     'title' => __('Your full name', 'yatra'),
                     'type' => 'text',
                     'value' => '',
-                    'wrap_class' => 'yatra-left',
                     'extra_attributes' => array(
                         'placeholder' => __('Your full name', 'yatra'),
                         'required' => 'required'
@@ -55,7 +54,6 @@ class Yatra_Checkout_Form extends Yatra_Form
                     'type' => 'email',
                     'value' => '',
                     'group_id' => 'yatra_tour_customer_info',
-                    'wrap_class' => 'yatra-left',
                     'extra_attributes' => array(
                         'placeholder' => __('Email address', 'yatra'),
                         'required' => 'required'
@@ -77,7 +75,6 @@ class Yatra_Checkout_Form extends Yatra_Form
                     'type' => 'select',
                     'group_id' => 'yatra_tour_customer_info',
                     'options' => $countries,
-                    'wrap_class' => 'yatra-left',
                     'row_start' => true,
                     'select2' => true
                 ),
@@ -87,7 +84,6 @@ class Yatra_Checkout_Form extends Yatra_Form
                     'type' => 'text',
                     'group_id' => 'yatra_tour_customer_info',
                     'value' => '',
-                    'wrap_class' => 'yatra-left',
                     'extra_attributes' => array(
                         'placeholder' => __('Your contact number', 'yatra'),
                     ),
@@ -112,7 +108,7 @@ class Yatra_Checkout_Form extends Yatra_Form
 
     public function valid_tour_checkout_form($data = array())
     {
-        return $this->valid_data($data, $this->checkout_form_fields());
+        return $this->valid_data($data, $this->checkout_form_fields(), 'yatra_checkout_error_message');
 
     }
 
@@ -205,7 +201,6 @@ class Yatra_Checkout_Form extends Yatra_Form
     {
         $all_form_fields = $this->create_account_checkout_fields();
 
-
         foreach ($all_form_fields as $field) {
 
             $this->form_html($field);
@@ -216,7 +211,7 @@ class Yatra_Checkout_Form extends Yatra_Form
 
     public function create_account_valid_form_data($data = array())
     {
-        return $this->valid_data($data, $this->create_account_checkout_fields());
+        return $this->valid_data($data, $this->create_account_checkout_fields(), 'yatra_registration_error_message');
 
     }
 
