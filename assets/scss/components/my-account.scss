@@ -3,7 +3,7 @@
   float: left;
 
   ul {
-    list-style: none;
+    list-style: none !important;
     margin: 0 !important;
     padding: 0 !important;
 
@@ -56,6 +56,31 @@
       width: 100%;
     }
   }
+
+  .yatra-account-payment-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    p {
+      margin: 0;
+      padding: 0;
+    }
+
+    .yatra-booking-payment-action {
+      line-height: 27px;
+      margin-top: -5px;
+      margin-bottom: -5px;
+      text-align: center;
+      display: inline-block;
+      width: 27px;
+      cursor: pointer;
+      margin-right: 4px;
+      background: #485da1;
+      color: #fff;
+    }
+  }
 }
 
 
@@ -73,6 +98,7 @@
   border-collapse: collapse;
   width: 100%;
   margin: 0 !important;
+  text-align: center;
 }
 
 .yatra-booking-table table th,
@@ -85,13 +111,21 @@
 }
 
 .yatra-booking-table .yatra-account-booking-item-row-wrap {
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 
 }
 
-.yatra-booking-table .yatra-account-booking-item-row-wrap .tour-title {
+.yatra-booking-table .yatra-account-booking-item-row-wrap .tour-title,
+.yatra-booking-table .yatra-account-booking-item-row-wrap h3 {
   font-weight: bold;
   font-size: 20px;
+  margin: 0;
+  padding: 0;
+
+  a {
+    font-size: 16px;
+    font-weight: normal;
+  }
 
 }
 
@@ -109,6 +143,10 @@
     &.processing {
       background: #033503;
 
+      &:before, &:after {
+        content: none !important;
+      }
+
     }
 
     &.on-hold {
@@ -125,9 +163,28 @@
       background: #6b6767;
 
     }
+
     &.failed {
       background: #ff0000;
 
     }
   }
+}
+
+.yatra-account-booking-details-header {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 25px;
+    font-weight: 600;
+
+
+  }
+
 }

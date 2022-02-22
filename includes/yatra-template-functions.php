@@ -29,6 +29,11 @@ if (!function_exists('yatra_get_account_menu_items')) {
                         'label' => __('My Bookings', 'yatra'),
                         'icon' => 'fa fa-file-alt',
 
+                    ),
+                    'payment' => array(
+                        'label' => __('Payment History', 'yatra'),
+                        'icon' => 'fas fa-dollar-sign',
+
                     ))
             ),
         );
@@ -110,16 +115,12 @@ if (!function_exists('yatra_account_navigation')) {
         }
         if ($current_endpoint === "bookings" && isset($_GET['booking_id'])) {
 
-            $current_user_id = get_current_user_id();
             $booking_id = absint($_GET['booking_id']);
 
-            $user_id = get_post_meta($booking_id, 'yatra_user_id', true);
-
-
-            if (absint($user_id) === absint($current_user_id)) {
-
+            if (yatra_user_can_modify_booking($booking_id)) {
                 return;
             }
+
         }
 
 
@@ -174,46 +175,58 @@ if (!function_exists('yatra_account_bookings')) {
 
         $booking_id = absint($booking_id);
 
-        $current_user_id = get_current_user_id();
+        $booking = new Yatra_Tour_Booking();
 
-        $user_id = get_post_meta($booking_id, 'yatra_user_id', true);
+        if (yatra_user_can_modify_booking($booking_id)) {
 
-        if ($booking_id > 0 && $user_id == $current_user_id) {
+            $yatra_booking_meta = $booking->get_all_booking_details($booking_id);
 
-            $yatra_booking_meta = get_post_meta($booking_id, 'yatra_booking_meta', true);
+            $yatra_booking_meta = isset($yatra_booking_meta->yatra_booking_meta) ? $yatra_booking_meta->yatra_booking_meta : array();
 
             yatra_get_template('myaccount/tmpl-booking-details.php',
                 array('yatra_booking_meta' => $yatra_booking_meta)
             );
 
         } else {
-            $booking_array = get_posts(apply_filters('yatra_my_account_my_booking_query', array(
-                'numberposts' => 10,
-                'meta_key' => 'yatra_user_id', // need to replace with customer_id_meta_key
-                'meta_value' => get_current_user_id(), /// need to replace with current user id
-                'post_type' => 'yatra-booking',
-                'post_status' => 'any'
-            )));
+
+            $all_booking_data = $booking->get_all_booking_by_user_id();
 
             $booking_details = array();
 
-            foreach ($booking_array as $booking) {
+            foreach ($all_booking_data as $booking) {
 
-                $booking_meta_params = get_post_meta($booking->ID, 'yatra_booking_meta_params', true);
+                $yatra_booking = new Yatra_Tour_Booking($booking->ID);
 
-                $yatra_booking_meta = get_post_meta($booking->ID, 'yatra_booking_meta', true);
+                $all_booking_details = $yatra_booking->get_all_booking_details($booking->ID);
+
+                $booking_meta_params = $all_booking_details->yatra_booking_meta_params;
+
+                $yatra_booking_meta = $all_booking_details->yatra_booking_meta;
+
+                $payment = new Yatra_Payment();
+
+                $total_paid_amount = $payment->get_total_paid_amount($booking->ID);
+
+                $net_total_booking_price = $yatra_booking->get_total(true);
+                $remaining_payment = absint($net_total_booking_price) > absint($total_paid_amount) ? $net_total_booking_price - $total_paid_amount : 0;
+                $payment_status_key = $total_paid_amount === $net_total_booking_price ? 'paid' : 'pending';
+                $payment_status = $total_paid_amount === $net_total_booking_price ? __('Paid', 'yatra') : __('Pending', 'yatra');
                 $booking_detail = new stdClass();
                 $booking_detail->booking_id = $booking->ID;
                 $booking_detail->booking_status = yatra_get_booking_statuses($booking->post_status);
                 $booking_detail->booking_status_key = @substr($booking->post_status, 6);
                 $booking_detail->booking_code = $booking_meta_params['booking_code'];
                 $booking_detail->booking_date = $booking_meta_params['booking_date'];
-                $booking_detail->booking_total = $booking_meta_params['total_booking_net_price'];
+                $booking_detail->booking_total = $net_total_booking_price;
                 $currency = $booking_meta_params['currency'] ?? '';
                 $currency = $booking_meta_params['yatra_currency'] ?? $currency;
                 $booking_detail->booking_currency_symbol = yatra_get_current_currency_symbol($currency);
                 $booking_detail->number_of_tours = count($yatra_booking_meta);
-                $booking_detail->coupon = isset($booking_meta_params['coupon']) ? $booking_meta_params['coupon'] : array();
+                $booking_detail->coupon = $booking_meta_params['coupon'] ?? array();
+                $booking_detail->payment_status = $payment_status;
+                $booking_detail->payment_status_key = $payment_status_key;
+                $booking_detail->remaining_payment = $remaining_payment;
+                $booking_detail->make_payment_text = $remaining_payment > 0 ? __('Make payment of ', 'yatra') . yatra_get_price($booking_detail->booking_currency_symbol, $remaining_payment) : '';
 
                 array_push($booking_details, $booking_detail);
             }
@@ -221,6 +234,40 @@ if (!function_exists('yatra_account_bookings')) {
             yatra_get_template('myaccount/tmpl-booking.php', array('booking_details' => $booking_details));
         }
     }
+}
+
+if (!function_exists('yatra_account_payment_history')) {
+
+    /**
+     * My Account navigation template.
+     */
+    function yatra_account_payment_history()
+    {
+
+        $booking = new Yatra_Tour_Booking();
+
+        $all_bookings = $booking->get_all_booking_by_user_id();
+
+        $payment_details = array();
+
+        foreach ($all_bookings as $booking) {
+
+            $booking_id = $booking->ID;
+
+            $payment = new Yatra_Payment();
+
+            $all_info = $payment->get_all_info($booking_id, 'any', false);
+
+            foreach ($all_info as $payment_id => $info) {
+                $payment_details[$payment_id] = $info;
+            }
+
+        }
+
+
+        yatra_get_template('myaccount/tmpl-payment-history.php', array('payment_details' => $payment_details));
+    }
+
 }
 
 if (!function_exists('yatra_account_bookings_item')) {
@@ -237,6 +284,35 @@ if (!function_exists('yatra_account_bookings_item')) {
         }
     }
 }
+
+if (!function_exists('yatra_account_booking_payment_history')) {
+
+    /**
+     * My Account navigation template.
+     */
+    function yatra_account_booking_payment_history($bookings)
+    {
+
+        $booking_id = yatra_get_var($_GET['booking_id'], 0);
+
+        $booking_id = absint($booking_id);
+        
+        if (!yatra_user_can_modify_booking($booking_id)) {
+
+            return;
+        }
+
+        $payment = new Yatra_Payment();
+
+        $all_info = $payment->get_all_info($booking_id, 'any', false);
+
+
+        yatra_get_template('myaccount/tmpl-payment-history.php', array('payment_details' => $all_info));
+
+
+    }
+}
+
 
 if (!function_exists('yatra_account_edit_profile')) {
 
@@ -257,9 +333,7 @@ if (!function_exists('yatra_my_account_edit_profile_form_fields')) {
     function yatra_my_account_edit_profile_form_fields()
     {
 
-        $yatra_user = new Yatra_User_Form();
-
-        $yatra_user->edit_profile_form_fields();
+        Yatra_User_Form::get_instance()->render();
     }
 }
 if (!function_exists('yatra_account_notices')) {
@@ -388,9 +462,8 @@ if (!function_exists('yatra_my_account_change_password_form_fields')) {
     function yatra_my_account_change_password_form_fields()
     {
 
-        $yatra_user = new Yatra_User_Form();
+        Yatra_Change_Password_Form::get_instance()->render();
 
-        $yatra_user->change_password_form_fields();
     }
 }
 

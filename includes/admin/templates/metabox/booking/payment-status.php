@@ -7,15 +7,21 @@
 
     foreach ($all_payment_info as $payment_id => $info) {
 
+        $due_amount = $payment->get_net_due_amount($payment_id);
+
         $currency = $info['currency_code'];
 
         $currency_symbol = yatra_get_current_currency_symbol($currency);
         ?>
         <div class="yatra-payment-item">
-            <h2><?php echo esc_html__('Payment - #') . absint($payment_id) ?></h2>
+            <h2><?php echo esc_html__('Payment - #', 'yatra') . absint($payment_id) ?></h2>
             <p class="flex">
                 <label for="yatra_payment_gateway"><strong>Payment Gateway: </strong></label>
                 <span><?php echo esc_html($info['payment_gateway']) ?></span>
+            </p>
+            <p class="flex">
+                <label for="yatra_payment_gateway"><strong>Transaction ID: </strong></label>
+                <span><?php echo esc_html($info['transaction_id']) ?></span>
             </p>
             <p class="flex">
                 <label for="yatra_payment_gateway"><strong>Paid Amount: </strong></label>

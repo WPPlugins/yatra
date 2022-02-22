@@ -41,6 +41,7 @@ class Yatra_Settings_Design extends Yatra_Admin_Settings_Base
         $sections = array(
             '' => __('CSS Classes', 'yatra'),
             'layouts' => __('Layouts', 'yatra'),
+            'colors' => __('Colors', 'yatra'),
         );
 
         return apply_filters('yatra_get_sections_' . $this->id, $sections);
@@ -104,6 +105,53 @@ class Yatra_Settings_Design extends Yatra_Admin_Settings_Base
                 array(
                     'type' => 'sectionend',
                     'id' => 'yatra_templates_options',
+                ),
+
+            );
+
+        } else if ('colors' === $current_section) {
+            $settings = array(
+                array(
+                    'title' => __('Color Settings', 'yatra'),
+                    'type' => 'title',
+                    'desc' => '',
+                    'id' => 'yatra_design_color_options',
+                ),
+                array(
+                    'title' => __('Primary Color', 'yatra'),
+                    'desc' => __('Primary Color of Yatra Plugin', 'yatra'),
+                    'desc_tip' => true,
+                    'id' => 'yatra_design_primary_color',
+                    'type' => 'color',
+                    'default' => ''
+                ),
+                array(
+                    'title' => __('Available For Booking Color', 'yatra'),
+                    'desc' => __('Background Color for Available for Booking', 'yatra'),
+                    'desc_tip' => true,
+                    'id' => 'yatra_available_for_booking_color',
+                    'type' => 'color',
+                    'default' => '#2f582b'
+                ),
+                array(
+                    'title' => __('Available For Enquiry Color', 'yatra'),
+                    'desc' => __('Background Color for Available for Enquiry Only', 'yatra'),
+                    'desc_tip' => true,
+                    'id' => 'yatra_available_for_enquiry_only_color',
+                    'type' => 'color',
+                    'default' => '#008bb5'
+                ),
+                array(
+                    'title' => __('Not Available Color', 'yatra'),
+                    'desc' => __('Background Color for Not available for booking & enquiry', 'yatra'),
+                    'desc_tip' => true,
+                    'id' => 'yatra_not_available_for_booking_enquiry_color',
+                    'type' => 'color',
+                    'default' => '#aaa'
+                ),
+                array(
+                    'type' => 'sectionend',
+                    'id' => 'yatra_design_color_options',
                 ),
 
             );

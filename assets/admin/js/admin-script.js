@@ -231,6 +231,10 @@
                 allowHTML: true,
             });
 
+            if ($.isFunction($.fn.wpColorPicker)) {
+                $('.yatra-color-picker-container').remove();
+                $('.yatra-colorpicker').wpColorPicker().removeClass('yatra-hide');
+            }
 
         },
         conditionalVisibility: function () {
@@ -324,7 +328,8 @@
                     var attachment_url = attachment.sizes.full.url;
                     if ($.inArray(attachment_id, previous_selection_array) !== "-1") {
                         previous_selection_array.push(attachment_id);
-                        selected_list_html += ('<li data-id="' + attachment_id + '"><a class="remove dashicons dashicons-trash"></a><img src="' + attachment_url + '"/></li>');
+                        var template = '<div class="image-wrapper"><div class="image-content"><img src="' + attachment_url + '"/><div class="image-overlay"><a class="remove dashicons dashicons-trash"></a></div></div></div>';
+                        selected_list_html += ('<li data-id="' + attachment_id + '">'+template+'</li>');
                     }
 
 
@@ -468,14 +473,13 @@
             var end_date = el.closest('li').attr('data-end-date');
             var selectedDateRanges = this.getSelectedDateRanges(el.closest('.yatra-field-wrap').find('input'));
             var updatedRanges = [];
-            selectedDateRanges.every(function (arr_obj, number) {
+            for (const arr_obj of selectedDateRanges) {
                 var arrStartDate = arr_obj.start;
                 var arrEndDate = arr_obj.end;
                 if (start_date !== arrStartDate && end_date !== arrEndDate) {
                     updatedRanges.push(arr_obj);
                 }
-
-            });
+            }
             var rangesString = JSON.stringify(updatedRanges);
             el.closest('.yatra-field-wrap').find('input').val(rangesString);
         },

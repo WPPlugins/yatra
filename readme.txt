@@ -2,8 +2,8 @@
 Contributors: Mantrabrain, ughimire1
 Tags: travel-agency, travel, tour-booking, travel-booking, tour-operator
 Requires at least: 4.7
-Tested up to: 5.8.3
-Stable tag: 2.1.7
+Tested up to: 5.9
+Stable tag: 2.1.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,14 +24,11 @@ Feature [request](https://mantrabrain.com/request-new-feature/)
 1. Install the plugin either via the WordPress.org plugin directory, or by uploading the files to your server (in the /wp-content/plugins/ directory).
 2. Activate the Yatra plugin through the 'Plugins' menu in WordPress.
 
+You can Join our [Facebook Community group](https://www.facebook.com/groups/yatrawordpressplugin)
 
 == Video Tour ==
 
 [youtube https://www.youtube.com/watch?v=URdGixOz760]
-
-
-You can Join our [Facebook Community group](https://www.facebook.com/groups/yatrawordpressplugin)
-
 
 == Yatra - Features ==
 
@@ -77,9 +74,10 @@ You can Join our [Facebook Community group](https://www.facebook.com/groups/yatr
 
 == Other Premium Extensions/Addons ==
 
-* [Yatra Downloads](https://mantrabrain.com/downloads/yatra-downloads/)
-* [Yatra Services](https://mantrabrain.com/downloads/yatra-services/)
-* [Yatra Availability Conditions](https://mantrabrain.com/downloads/yatra-availability-conditions/)
+* [Yatra Downloads](https://mantrabrain.com/downloads/yatra-downloads?ref=wordpress.org)
+* [Yatra Services](https://mantrabrain.com/downloads/yatra-services?ref=wordpress.org)
+* [Yatra Availability Conditions](https://mantrabrain.com/downloads/yatra-availability-conditions?ref=wordpress.org)
+* [Yatra Partial Payment](https://mantrabrain.com/downloads/yatra-partial-payment?ref=wordpress.org)
 
 
 [View all Yatra Extensions/Addons](https://mantrabrain.com/yatra-premium-extensions/?utm_source=addons&utm_medium=viewall&utm_campaign=wporg)
@@ -155,13 +153,19 @@ Shortcode for Tour Listing:
 
 == Changelog ==
 
-= 2.1.7 | 2022/01/09 =
-* Added - Number of columns on activity/destination/tour widgets/shortcodes and gutenberg blocks too
-* Added - Enable/Disable payment log for admin
-* Added - Discount & deals widgets number of column feature
-* Fixed - Font awesome icon conflict on different themes
-* Fixed - Minor design issue on archive page
-* Fixed - Issue of cart table on responsive design
-* Update - Error notice structure modify
-* Update - Other some code structural level enhancement
-* Update - Payment option show on booking details ( eg, gateway, due amount etc )
+= 2.1.8 | 2022/02/21 =
+* Added - Payment History on My account & Booking Section
+* Added - Border radius on gallery
+* Added - Admin Gallery Design Updated
+* Added - Date listing feature added
+* Added - Primary color for yatra plugin
+* Added - Indicator option added
+* Fixed - Date range issue fixed on admin
+* Fixed - Single Tour Page Header Icon issue fixed
+* Fixed - P tag added on overview and other descriptive sections
+* Fixed - Nice button design fixed
+* Fixed - PayPal issue with coupon code
+* Update - Removed unused  metabox on booking page
+* Update - Enquiry form design fixed and minor updates
+* Update - Terms and condition alignment issue fixed on checkout and enquiry form
+* Update - Made checkout page form left/right alignment

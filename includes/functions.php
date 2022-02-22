@@ -607,12 +607,16 @@ if (!function_exists('yatra_customer_smart_tags')) {
 }
 if (!function_exists('yatra_get_date')) {
 
-    function yatra_get_date($date_only = false)
+    function yatra_get_date($date_only = false, $datetime = '')
     {
+        $date_format = 'Y-m-d';
+
+        $time_format = 'Y-m-d H:i:s';
+
         if ($date_only) {
-            return date('Y-m-d');
+            return $datetime == '' ? date($date_format) : date($date_format, strtotime($datetime));
         }
-        return date('Y-m-d H:i:s');
+        return $datetime == '' ? date($time_format) : date($time_format, strtotime($datetime));
     }
 }
 

@@ -62,17 +62,12 @@ class Yatra_Core_Tour_Availability
         $this->calendar();
     }
 
-    private
-    function calendar()
+    private function calendar()
     {
         echo '<div  id="yatra-availability-calendar-container">';
         echo '<div class="yatra-availability-calendar-header">';
         echo '<input type="hidden" value="" id="yatra-availability-calendar-tour-id"/>';
-        echo '<ul class="symbol">';
-        echo '<li class="yatra-tippy-tooltip booking" data-tippy-content="Available for booking">For Booking</li>';
-        echo '<li class="yatra-tippy-tooltip enquery" data-tippy-content="Available for enquiry only">For Enquiry Only</li>';
-        echo '<li class="yatra-tippy-tooltip not-available" data-tippy-content="Booking & enquiry not available">Not Available for Booking & Enquiry</li>';
-        echo '</ul>';
+        echo yatra_calendar_booking_indicators();
         echo '</div>';
 
         echo '<div class="yatra-availability-calendar-content-body">';
@@ -222,11 +217,9 @@ class Yatra_Core_Tour_Availability
     public static function get_availability($tour_id, $start_date, $end_date, $filter_condition = array(), $date_index = false)
     {
 
-        $fixed_departure = (boolean)get_post_meta($tour_id, 'yatra_tour_meta_tour_fixed_departure', true);
-
         $yatra_tour_availability = yatra_tour_meta_availability_date_ranges($tour_id);
 
-        if (!$fixed_departure || (count($yatra_tour_availability) < 1)) {
+        if (!yatra_is_tour_fixed_departure($tour_id)) {
             $start_date = new DateTime($start_date);
             $end_date = new DateTime($end_date);
             $end_date->modify('-1 day');
@@ -239,7 +232,6 @@ class Yatra_Core_Tour_Availability
         }
 
         $all_responses = array();
-
 
         foreach ($yatra_tour_availability as $availability) {
 
@@ -320,17 +312,41 @@ class Yatra_Core_Tour_Availability
 
         $booked_travellers = $todayData->getBookedTravellers($start_date);
 
-        $availability_label = yatra_tour_availability_status($availability);
+        $availability_label = '';
+
+        switch ($availability) {
+            case "booking":
+                $availability_label = get_option('yatra_available_for_booking_text', __('Available For Booking', 'yatra'));
+                break;
+            case "enquiry":
+                $availability_label = get_option('yatra_available_for_enquiry_text', __('Available For Enquiry Only', 'yatra'));
+                break;
+            case "none":
+                $availability_label = get_option('yatra_not_available_for_booking_enquiry_text', __('Not Available For Booking & Enquiry', 'yatra'));
+                break;
+            default:
+                break;
+
+        }
+
+        $availability_label = $availability_label == '' ? esc_html(yatra_tour_availability_status($availability)) : esc_html($availability_label);
 
         $pricing = $todayData->getPricing();
 
         $is_full = ((absint($max_travellers) <= absint($booked_travellers) && $booked_travellers != '' & $max_travellers != '') || ($max_travellers != '' && $max_travellers == 0));
 
+        if ($is_full) {
+            $availability_label = __('Booking Full', 'yatra');
+        }
         $remaining_travellers = $max_travellers == '' && absint($max_travellers) == 0 ? '' : $max_travellers - absint($booked_travellers);
 
         $is_expired = (strtotime($start_date) < strtotime($current_date));
 
-        $available_seat_string = $remaining_travellers === '' ? '' : "<hr/>Available Travellers: " . $remaining_travellers;
+        $available_traveller_text = get_option('yatra_available_travellers_text', __('Available Travellers :', 'yatra'));
+
+        $available_traveller_text = $available_traveller_text == '' ? __('Available Travellers :', 'yatra') : $available_traveller_text;
+
+        $available_seat_string = $remaining_travellers === '' ? '' : "<hr style='border-color:#fff;margin:5px 0;padding:0;'/>" . $available_traveller_text . ' ' . $remaining_travellers;
 
         $currency_symbol = yatra_get_current_currency_symbol();
 
@@ -361,7 +377,7 @@ class Yatra_Core_Tour_Availability
                 $response = array(
                     "title" => $title,
                     "start" => $start_date,
-                    "description" => "<strong>{$availability_label}</strong><hr/>{$pricing_label}: {$pricing_string}{$available_seat_string}",
+                    "description" => $availability === 'none' ? $availability_label : "<strong>{$availability_label}</strong><hr style='border-color:#fff;margin:5px 0;padding:0;'/>{$pricing_label}: {$pricing_string}{$available_seat_string}",
                     "is_active" => $is_active,
                     "availability" => $availability,
                     'is_full' => $is_full,
@@ -374,7 +390,7 @@ class Yatra_Core_Tour_Availability
 
                 $title = '';
 
-                $description = "<strong>{$availability_label}</strong><hr/>";
+                $description = "<strong>{$availability_label}</strong><hr style='border-color:#fff;margin:5px 0;padding:0;'/>";
 
                 /* @var $single_pricing Yatra_Tour_Pricing */
                 foreach ($pricing as $single_pricing) {
@@ -402,7 +418,7 @@ class Yatra_Core_Tour_Availability
                     "title" => $title,
                     //"event" => $title,
                     "start" => $start_date,
-                    "description" => $description . $available_seat_string,
+                    "description" => $availability === 'none' ? $availability_label : ($description . $available_seat_string),
                     "is_active" => $is_active,
                     "availability" => $availability,
                     'is_full' => $is_full,

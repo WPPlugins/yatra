@@ -40,6 +40,12 @@ class Yatra_Payment
 
         $due_amount = ($total_amount - $paid_amount) > 0 ? ($total_amount - $paid_amount) : 0;
 
+        $all_payment_info = $this->get_all_info($booking_id);
+
+        $installment = is_array($all_payment_info) ? (count($all_payment_info) + 1) : 1;
+
+        $payment_type = floatval($paid_amount) > 0 ? 'partial' : 'full';
+
         $post_array = apply_filters('yatra_before_payment_created', array(
             'post_title' => $title,
             'post_content' => '',
@@ -52,11 +58,12 @@ class Yatra_Payment
                 'total_amount' => $total_amount,
                 'currency_code' => $booking_details->get_currency_code(),
                 'paid_amount' => $paid_amount,
-                'payable_amount' => $total_amount,
+                'payable_amount' => $due_amount,
                 'due_amount' => $due_amount,
-                'payment_type' => 'full',
+                'payment_type' => $payment_type,
                 'booking_id' => $booking_id,
-                'installment' => 1
+                'installment' => $installment,
+                'transaction_id' => '',
             )
         ));
 
@@ -65,14 +72,15 @@ class Yatra_Payment
 
     }
 
-    public function get_all_info($booking_id)
+    public function get_all_info($booking_id, $payment_type = 'any', $include_booking_details = true)
     {
         $posts = get_posts(array(
             'numberposts' => -1,
             'meta_key' => 'booking_id',
             'meta_value' => $booking_id,
             'post_type' => 'yatra-payment',
-            'post_status' => 'any'
+            'post_status' => sanitize_text_field($payment_type),
+            'order' => 'ASC',
 
         ));
         $payment_info = array();
@@ -84,7 +92,6 @@ class Yatra_Payment
             $status = $all_status[$status] ?? __('Pending', 'yatra');
             $payment_info[$payment_id] = [
                 'title' => $post->post_title . '[' . $payment_id . ']',
-                'booking_details' => get_post_meta($payment_id, 'booking_details', true),
                 'payment_gateway' => get_post_meta($payment_id, 'payment_gateway', true),
                 'total_amount' => get_post_meta($payment_id, 'total_amount', true),
                 'currency_code' => get_post_meta($payment_id, 'currency_code', true),
@@ -94,8 +101,14 @@ class Yatra_Payment
                 'payment_type' => get_post_meta($payment_id, 'payment_type', true),
                 'booking_id' => get_post_meta($payment_id, 'booking_id', true),
                 'installment' => get_post_meta($payment_id, 'installment', true),
-                'status' => $status
+                'transaction_id' => get_post_meta($payment_id, 'transaction_id', true),
+                'status' => $status,
+                'payment_date' => $post->post_date
             ];
+
+            if ($include_booking_details) {
+                $payment_info[$payment_id]['booking_details'] = get_post_meta($payment_id, 'booking_details', true);
+            }
         }
         return $payment_info;
     }
@@ -194,6 +207,11 @@ class Yatra_Payment
         return get_post_status($payment_id);
     }
 
+    public function transaction_id($payment_id)
+    {
+        return get_post_meta($payment_id, 'transaction_id', true);
+    }
+
     public function update_status($payment_id, $status)
     {
         $all_status = $this->payment_statuses();
@@ -205,6 +223,15 @@ class Yatra_Payment
             $arg['post_status'] = $status;
 
             wp_update_post($arg);
+        }
+
+    }
+
+    public function update_transaction_id($payment_id, $transaction_id = '')
+    {
+        if ($transaction_id != '') {
+
+            update_post_meta($payment_id, 'transaction_id', sanitize_text_field($transaction_id));
         }
 
     }
