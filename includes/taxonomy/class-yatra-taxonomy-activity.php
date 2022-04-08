@@ -3,10 +3,8 @@ if (!class_exists('Yatra_Taxonomy_Activity')) {
 
     class Yatra_Taxonomy_Activity
     {
-
-        public function init()
+        public function __construct()
         {
-            add_action('init', array($this, 'register'));
             add_action('activity_add_form_fields', array($this, 'form'), 10, 2);
             add_action('activity_edit_form_fields', array($this, 'edit'), 10, 2);
             add_action('edited_activity', array($this, 'update'), 10, 2);
@@ -63,7 +61,7 @@ if (!class_exists('Yatra_Taxonomy_Activity')) {
         }
 
 
-        public function register()
+        public static function register()
         {
             $permalinks = yatra_get_permalink_structure();
             // Add new taxonomy, make it hierarchical (like categories)
@@ -89,7 +87,13 @@ if (!class_exists('Yatra_Taxonomy_Activity')) {
                 'rewrite' => array(
                     'slug' => $permalinks['yatra_activity_base'],
                     'with_front' => true
-                )
+                ),
+                'capabilities' => array(
+                    'manage_terms' => 'manage_tour_terms',
+                    'edit_terms' => 'edit_tour_terms',
+                    'delete_terms' => 'delete_tour_terms',
+                    'assign_terms' => 'assign_tour_terms',
+                ),
             );
             register_taxonomy('activity', array('tour'), $args);
 

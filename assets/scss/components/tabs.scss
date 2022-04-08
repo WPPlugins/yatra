@@ -1,7 +1,3 @@
-.yatra-tabs {
-
-}
-
 .yatra-tabs section.yatra-tab-content {
   .tab-inner {
     background: #fff;
@@ -84,7 +80,7 @@
   ul.yatra-tab-wrap {
     li.item {
       & > a {
-        .fa, svg, .icon {
+        .fa, svg, .yatra-icon {
           margin-right: 10px;
         }
       }
@@ -183,7 +179,7 @@
         .tab-title {
           padding: 5px 5px 10px 5px;
 
-          .icon {
+          .yatra-icon {
             float: right;
             cursor: pointer;
           }
@@ -192,6 +188,16 @@
         .cost-info-half li {
           line-height: unset;
         }
+      }
+    }
+  }
+}
+
+.single {
+  .yatra-tour-single-item {
+    .yatra-tabs {
+      &.heading-and-content {
+        background: none;
       }
     }
   }

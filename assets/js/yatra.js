@@ -105,10 +105,10 @@ window.yatra_global_tour_additional_price = 0;
                 $('body').on('click',
                     '.yatra-itinerary-list-item .itinerary-heading, .yatra-itinerary-list-item .itinerary-heading, .yatra-faq-list-item .faq-heading, .yatra-faq-list-item .faq-heading', function () {
 
-                        if ($(this).find('.icon').length === 0 && $(this).find('svg').length === 0) {
+                        if ($(this).find('.yatra-icon').length === 0 && $(this).find('svg').length === 0) {
                             return;
                         }
-                        var toggle_node = $(this).find('.icon').length !== 0 ? $(this).find('.icon') : $(this).find('svg');
+                        var toggle_node = $(this).find('.yatra-icon').length !== 0 ? $(this).find('.yatra-icon') : $(this).find('svg');
 
                         if (toggle_node.hasClass('fa-minus')) {
 
@@ -119,25 +119,25 @@ window.yatra_global_tour_additional_price = 0;
                     });
                 $('body').on('click', '.yatra-tab-content .tab-title, .yatra-tab-content .tab-title', function () {
 
-                    if ($(this).find('.icon').length === 0 && $(this).find('svg').length === 0) {
+                    if ($(this).find('.yatra-icon').length === 0 && $(this).find('svg').length === 0) {
                         return;
                     }
-                    var toggle_node = $(this).find('.icon').length !== 0 ? $(this).find('.icon') : $(this).find('svg');
+                    var toggle_node = $(this).find('.yatra-icon').length !== 0 ? $(this).find('.yatra-icon') : $(this).find('svg');
                     var span = $('<span class=""/>');
                     var heading = toggle_node.closest('h3');
                     toggle_node.hide();
                     var toggle_status = 'close';
                     if (toggle_node.hasClass('fa-minus')) {
                         toggle_status = 'close';
-                        span.addClass('icon fa fa-plus');
+                        span.addClass('yatra-icon fa fa-plus');
                     } else {
                         toggle_status = 'open';
-                        span.addClass('icon fa fa-minus');
+                        span.addClass('yatra-icon fa fa-minus');
                     }
 
                     $.each(toggle_node.closest('.yatra-tab-content').find('ul.yatra-list li.yatra-list-item .yatra-heading'), function () {
 
-                        var icon = $(this).find('.icon');
+                        var icon = $(this).find('.yatra-icon');
                         if (icon.length > 0) {
                             $this.toggleYatraList(icon, toggle_status);
                         }
@@ -197,7 +197,7 @@ window.yatra_global_tour_additional_price = 0;
             },
             listToggleOpen: function ($toggle_node) {
                 $toggle_node.closest('li.yatra-list-item').find('.yatra-content').slideDown('slow');
-                var span = $('<span class="icon fa fa-minus"/>');
+                var span = $('<span class="yatra-icon fa fa-minus"/>');
                 var heading = $toggle_node.closest('h4');
                 $toggle_node.hide();
                 heading.append(span);
@@ -206,7 +206,7 @@ window.yatra_global_tour_additional_price = 0;
             },
             listToggleClose: function ($toggle_node) {
                 $toggle_node.closest('li.yatra-list-item').find('.yatra-content').slideUp('slow');
-                var span = $('<span class="icon fa fa-plus"/>');
+                var span = $('<span class="yatra-icon fa fa-plus"/>');
                 var heading = $toggle_node.closest('h4');
                 $toggle_node.hide();
                 heading.append(span);
@@ -520,7 +520,6 @@ window.yatra_global_tour_additional_price = 0;
 
                     bindEvents: function () {
                         this.$tabLink.on('click', function (e) {
-
                             this.changeTab(e);
                         }.bind(this));
                         this.$tabLink.on('keydown', function (e) {

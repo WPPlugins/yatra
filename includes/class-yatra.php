@@ -216,14 +216,13 @@ final class Yatra
 
 
         /**
-         * Classes.
+         * Core Class.
          */
         include_once YATRA_ABSPATH . 'includes/class-yatra-modules.php';
 
-        include_once YATRA_ABSPATH . 'includes/class-yatra-install.php';
+
         include_once YATRA_ABSPATH . 'includes/classes/class-yatra-core-db.php';
         include_once YATRA_ABSPATH . 'includes/classes/class-yatra-core-coupon.php';
-
         include_once YATRA_ABSPATH . 'includes/class-yatra-tour-availability-validation.php';
         include_once YATRA_ABSPATH . 'includes/settings/class-yatra-tour-settings.php';
         include_once YATRA_ABSPATH . 'includes/payment-gateways/class-yatra-gateways-core.php';
@@ -233,11 +232,11 @@ final class Yatra
         include_once YATRA_ABSPATH . 'includes/yatra-template-hooks.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-page-templater.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-email.php';
-        include_once YATRA_ABSPATH . 'includes/class-yatra-custom-post-type.php';
-        include_once YATRA_ABSPATH . 'includes/class-yatra-taxonomy.php';
+        include_once YATRA_ABSPATH . 'includes/class-yatra-post-types.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-metabox.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-widgets.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-shortcodes.php';
+        include_once YATRA_ABSPATH . 'includes/class-yatra-install.php';
         include_once YATRA_ABSPATH . 'includes/class-yatra-ajax.php';
         include_once YATRA_ABSPATH . 'includes/classes/class-yatra-core-tour-availability.php';
 

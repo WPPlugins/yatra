@@ -72,11 +72,6 @@ class Yatra_Setup_Wizard
                 'view' => array($this, 'setup_step_miscellaneous'),
                 'handler' => array($this, 'setup_step_miscellaneous_save'),
             ),
-            'themes' => array(
-                'name' => __('Themes', 'yatra'),
-                'view' => array($this, 'setup_step_themes'),
-                'handler' => array($this, 'setup_step_themes_save'),
-            ),
             'final' => array(
                 'name' => __('Final!', 'yatra'),
                 'view' => array($this, 'setup_final_ready'),
@@ -141,11 +136,12 @@ class Yatra_Setup_Wizard
             <title><?php _e('Yatra &rsaquo; Setup Wizard', 'yatra'); ?></title>
             <?php wp_print_scripts('yatra-setup'); ?>
             <?php do_action('admin_print_styles'); ?>
-            <?php //do_action('admin_head'); ?>
+            <?php //do_action('admin_head');
+            ?>
         </head>
         <body class="yatra-setup wp-core-ui">
         <h1 class="yatra-logo"><a
-                    href="https://mantrabrain.com/downloads/yatra-wordpress-travel-booking-system/?utm_source=setup_wizard&utm_medium=logo&utm_campaign=plugin">Complete
+                    href="https://wpyatra.com/?utm_source=setup_wizard&utm_medium=logo&utm_campaign=plugin">Complete
                 Travel & Tour Booking System – Yatra</a></h1>
         <?php
     }
@@ -521,7 +517,7 @@ class Yatra_Setup_Wizard
                         </label>
                         <span class="description">
                             This option allows you to checkout without login. User will not created if you tick this option. <a
-                                    href="https://docs.mantrabrain.com/yatra-wordpress-plugin/yatra-settings/"
+                                    href="https://wpyatra.com/docs/yatra/yatra-settings/checkout/"
                                     target="_blank">Read Documentation</a>
                         </span>
 

@@ -26,7 +26,7 @@ class Yatra_Settings_Payment_Gateways extends Yatra_Admin_Settings_Base
     public function __construct()
     {
         $this->id = 'payment-gateways';
-        $this->label = __('Payment Gateways', 'yatra');
+        $this->label = __('Payment', 'yatra');
 
         parent::__construct();
     }
@@ -112,7 +112,13 @@ class Yatra_Settings_Payment_Gateways extends Yatra_Admin_Settings_Base
                     'options' => yatra_get_payment_gateways()
 
                 ),
-
+                array(
+                    'title' => __('Tax percentage', 'yatra'),
+                    'desc' => __('Add tax percentage only if you want to add tax on tour package. If you do not want to add tax then just leave it to 0.', 'yatra'),
+                    'id' => 'yatra_payment_tax_rate',
+                    'type' => 'number',
+                    'default' => '0'
+                ),
                 array(
                     'type' => 'sectionend',
                     'id' => 'yatra_payment_gateways_general_options',

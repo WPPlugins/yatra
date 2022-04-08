@@ -1,9 +1,10 @@
-=== Best Travel Booking Plugin, Tour Booking System, Trip Booking WordPress Plugin - Yatra ===
+=== Best WordPress Travel Booking Plugin, Tour Booking System, Trip Booking WordPress Plugin - Yatra ===
 Contributors: Mantrabrain, ughimire1
 Tags: travel-agency, travel, tour-booking, travel-booking, tour-operator
 Requires at least: 4.7
 Tested up to: 5.9
-Stable tag: 2.1.8
+Requires PHP: 7.0
+Stable tag: 2.1.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -11,76 +12,60 @@ Yatra is a free travel & tour booking WordPress plugin to create travel and tour
 
 == Description ==
 
-**#Best Travel Booking Plugin for WordPress - Yatra**
+### Best Free WordPress Travel Booking Plugin - Yatra
 
-[Yatra]( https://mantrabrain.com/downloads/yatra-wordpress-travel-booking-system/?utm_source=wordpress&utm_medium=wppage&utm_campaign=wporg) is a free travel & tour booking WordPress plugin to create travel and tour packages for tour operators and travel agencies.
+↪️ [View Demo](https://demo.wpyatra.com) ↪️ [Documentation](https://wpyatra.com/docs/) ↪️ [Join Facebook Community](https://www.facebook.com/groups/yatrawordpressplugin)
 
-Get [free support](https://mantrabrain.com/support-forum/)
+[Yatra]( https://wpyatra.com/?utm_source=wordpress&utm_medium=wppage&utm_campaign=wporg) is a free, SEO friendly & scalable WordPress travel booking plugin to create travel and tour packages for tour operators and travel agencies.
 
-Feature [request](https://mantrabrain.com/request-new-feature/)
+It's really simple & easy to create trip, itinerary & trekking packages with the Yatra WordPress travel management plugin and supports different types of payment gateways so that it's easy to accept payments. You can even modify your pricing as per trip date from the availability calendar.
 
-== Installation ==
+↪️ [Yatra Main Site](https://wpyatra.com?ref=wordpress.org) ↪️ [Premium Extensions](https://wpyatra.com/yatra-premium-extensions/?ref=wporg) ↪️ [Feature Request](https://wpyatra.com/yatra-plugin-roadmap/?ref=wporg)
 
-1. Install the plugin either via the WordPress.org plugin directory, or by uploading the files to your server (in the /wp-content/plugins/ directory).
-2. Activate the Yatra plugin through the 'Plugins' menu in WordPress.
+⭐    [Create FREE live demo testing site to test Yatra WordPress plugin  ](https://demo.tastewp.com/yatra-wordpress-plugin) ⭐
 
-You can Join our [Facebook Community group](https://www.facebook.com/groups/yatrawordpressplugin)
-
-== Video Tour ==
+== Travel Booking plugin for WordPress - Yatra Video Tour ==
 
 [youtube https://www.youtube.com/watch?v=URdGixOz760]
 
-== Yatra - Features ==
-
-1. Unlimited Travel & Tour Package with Activity & Destination pages
-
-2. Easy & Smart booking process
-
-3. Flexible/Dynamic Pricing with pricing label
-
-4. Dynamic frontend tabs
-
-5. Availability calendar with dynamic day wise pricing
-
-6. Frontend Booking Calendar
-
-7. Enquiry form
-
-8. Unlimited Travel and Tour Categories
-
-9. Translation Ready: The plugin is fully translation ready. So feel free to your website in any language.
-
-10. Email notification
-
-11. Smart Tags for email message
-
-12. PayPal Payment gateway
-
-13. My account section
-
-14. Seperated customer section
-
-15. Discount Coupon
-
-16. Import/Export
-
-16. We are going to make Yatra as a complete package for Travel & Tour related any kind of WordPress site. So if you have any suggestion or feature request please send us at mantrabrain@gmail.com or directly via this [link](https://mantrabrain.com/request-new-feature/).
+== Yatra WordPress travel booking plugin features ==
+* Unlimited Travel & Tour Package with Activity & Destination pages
+* Easy & Smart booking process
+* Flexible/Dynamic Pricing with pricing label
+* Dynamic frontend tabs
+* Availability calendar with dynamic day-wise pricing
+* Booking Calendar
+* Enquiry form
+* Unlimited Travel and Tour Categories
+* Translation Ready: The plugin is fully translation ready. So feel free to your website in any language.
+* Email notification
+* Smart Tags for the email message
+* PayPal Payment gateway
+* My account section
+* Separate customer section
+* Discount Coupon
+* Tax Option
+* Import/Export
+* Unlimited itineraries
+* Booking & Enquiry notification email
 
 
 == Premium Payment Gateway Extensions/Addons ==
 
-* [Yatra Stripe](https://mantrabrain.com/downloads/yatra-stripe/)
-* [Yatra Authorize.Net](https://mantrabrain.com/downloads/yatra-authorizenet/)
+* [Yatra Stripe](https://wpyatra.com/yatra-premium-extensions/yatra-stripe/?ref=wordpress.org)
+* [Yatra Authorize.Net](https://wpyatra.com/yatra-premium-extensions/yatra-authorize-net/?ref=wordpress.org)
+* [Yatra Razorpay](https://wpyatra.com/yatra-premium-extensions/yatra-razorpay/?ref=wordpress.org)
 
 == Other Premium Extensions/Addons ==
 
-* [Yatra Downloads](https://mantrabrain.com/downloads/yatra-downloads?ref=wordpress.org)
-* [Yatra Services](https://mantrabrain.com/downloads/yatra-services?ref=wordpress.org)
-* [Yatra Availability Conditions](https://mantrabrain.com/downloads/yatra-availability-conditions?ref=wordpress.org)
-* [Yatra Partial Payment](https://mantrabrain.com/downloads/yatra-partial-payment?ref=wordpress.org)
+* [Yatra Downloads](https://wpyatra.com/yatra-premium-extensions/yatra-downloads/?ref=wordpress.org)
+* [Yatra Services](https://wpyatra.com/yatra-premium-extensions/yatra-services/?ref=wordpress.org)
+* [Yatra Availability Conditions](https://wpyatra.com/yatra-premium-extensions/yatra-availability-conditions/?ref=wordpress.org)
+* [Yatra Partial Payment](https://wpyatra.com/yatra-premium-extensions/yatra-partial-payment/?ref=wordpress.org)
+* [Yatra Review and Rating](https://wpyatra.com/yatra-premium-extensions/yatra-review-and-rating/?ref=wordpress.org)
 
 
-[View all Yatra Extensions/Addons](https://mantrabrain.com/yatra-premium-extensions/?utm_source=addons&utm_medium=viewall&utm_campaign=wporg)
+[View all Yatra Premium Extensions/Addons](https://wpyatra.com/yatra-premium-extensions/?utm_source=addons&utm_medium=viewall&utm_campaign=wporg)
 
 
 == Shortcodes ==
@@ -106,7 +91,7 @@ Shortcode for Tour Listing:
 <pre>[yatra_tour order="asc" featured="1" posts_per_page="5"]</pre>
 
 
-== Smart Tags ==
+== Smart Tags For Booking Notification Email ==
 * {{home_url}} : Get home page url
 * {{blog_info}} : Get blog info of a website
 * {{booking_code}} : Get booking code of specific booking
@@ -115,27 +100,52 @@ Shortcode for Tour Listing:
 * {{customer_name}} : Get customer name of specific booking
 * {{customer_email}} : Get customer email of specific booking
 
+== Smart Tags For Enquiry Notification Email ==
+* {{home_url}} : Get home page url
+* {{blog_info}} : Get blog info of a website
+* {{enquiry_fullname}} : Get Full name from enquiry form
+* {{enquiry_tour_name}} : Get selected tour name from enquiry form
+* {{enquiry_email}} :  Get email used to submit enquiry form
+* {{enquiry_country}} : Get selected country from enquiry form
+* {{enquiry_phone_number}} : Phone number from enquiry form
+* {{enquiry_number_of_adults}} :  Number of adults from enquiry form
+* {{enquiry_number_of_childs}} :  Number of childs from enquiry form
+* {{enquiry_message}} : Enquiry message
+* {{enquiry_subject}} : Enquiry subject
+* {{enquiry_date}} :  Date of enquiry form submission
+
 
 == COMPATIBLE THEMES ==
-* [Yatri](https://wpyatri.com/?ref=yatrapluginorg) by MantraBrain
-* [MagazineNP](https://wordpress.org/themes/magazinenp/) by MantraBrain
-* [Zakra](https://wordpress.org/themes/zakra/) by ThemeGrill
-* [Astra](https://wordpress.org/themes/astra/) by Brainstorm Force
-* [OceanWP](https://wordpress.org/themes/oceanwp/) by OceanWP
+* [Blocksy](https://wordpress.org/themes/blocksy/?ref=yatrapluginorg) by creativethemeshq
 * [Kadence](https://wordpress.org/themes/kadence/) by Ben Ritner - Kadence WP
 
+## 💙 LOVED YATRA TRAVEL BOOKING PLUGIN? 💙 ##
 
-== IMPORTANT LINKS ==
+- Join our [Facebook Community Group](https://www.facebook.com/groups/yatrawordpressplugin)
+- Rate us on [WordPress](https://wordpress.org/support/plugin/yatrawordpressplugin/reviews/?rate=5#new-post)
 
-* Plugin page: [Click here](https://mantrabrain.com/downloads/yatra-wordpress-travel-booking-system/?utm_source=wordpress&utm_medium=wppage&utm_campaign=wporg)
-* Plugin review/feedback: [Click here](https://wordpress.org/support/plugin/yatra/reviews/)
-* Plugin support/bug report: [Click here](https://mantrabrain.com/support-forum/)
+== Frequently Asked Questions ==
 
+= Does the plugin work with any WordPress themes?
+
+Yes, Yatra WordPress Travel plugin is designed to work with any themes that have been coded following WordPress guidelines.
+
+= Do you have any written documentation about the Yatra WordPress plugin?
+
+Yes, we have. Check out this [documentation](https://wpyatra.com/docs/?ref=wporg)
+
+= Where can I report bugs? =
+
+You can Report bugs on the [Yatra GitHub repository](https://github.com/mantrabrain/yatra). You can also notify us via our email at mantrabrain@gmail.com directly.
+
+= Do I need to have coding skills to use the Yatra WordPress plugin? =
+
+No, you don't need any coding skills. You can create unlimited tour packages with availability option & sell those packages easily.
 
 == Screenshots ==
-1. Add new tour option - Backend
+1. Add a new tour option - Backend
 2. Add new tour with custom attributes - Backend
-3. Add new tour and manage frontend tabs while creating new tour - Backend
+3. Add a new tour and manage frontend tabs while creating a new tour - Backend
 4. Custom destination create option - Backend
 5. Custom activity create option - Backend
 6. Customer enquiries - Backend
@@ -151,21 +161,19 @@ Shortcode for Tour Listing:
 16. Yatra Cart Page
 17. Yatra Checkout Page
 
+
 == Changelog ==
 
-= 2.1.8 | 2022/02/21 =
-* Added - Payment History on My account & Booking Section
-* Added - Border radius on gallery
-* Added - Admin Gallery Design Updated
-* Added - Date listing feature added
-* Added - Primary color for yatra plugin
-* Added - Indicator option added
-* Fixed - Date range issue fixed on admin
-* Fixed - Single Tour Page Header Icon issue fixed
-* Fixed - P tag added on overview and other descriptive sections
-* Fixed - Nice button design fixed
-* Fixed - PayPal issue with coupon code
-* Update - Removed unused  metabox on booking page
-* Update - Enquiry form design fixed and minor updates
-* Update - Terms and condition alignment issue fixed on checkout and enquiry form
-* Update - Made checkout page form left/right alignment
+= 2.1.9 | 2022/04/08 =
+* Update - Availability menu position change on admin dashboard
+* Update - WP version compatibility checked
+* Fixed - Cart with issue
+* Fixed - Multiselect & select2 placeholder updated
+* Fixed - Minor design issue fixed
+* Fixed - Updated Sanitization filter issue
+* Fixed - Optimized admin scripts
+* Fixed - Elementor conflict with class
+* Fixed - Responsive view of tab layout of single tour page
+* Added - Enquiry notification email
+* Added - optimized email templates and email settings
+* Added - Tax feature added
