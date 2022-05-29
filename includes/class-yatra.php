@@ -45,6 +45,10 @@ final class Yatra
      */
     public $yatra_messages = null;
 
+    /**
+     * @var Yatra\Core\Admin\Notices
+     */
+    public $admin_notice = null;
 
     /**
      * Yatra_Core_Exporter instance.
@@ -74,8 +78,6 @@ final class Yatra
      * Ensures only one instance of Yatra is loaded or can be loaded.
      *
      * @return Yatra - Main instance.
-     * @see mb_aec_addons()
-     * @since 1.0.0
      * @static
      */
     public static function instance()
@@ -255,6 +257,7 @@ final class Yatra
 
         $this->yatra_error = new WP_Error;
         $this->yatra_messages = new Yatra_Messages;
+        $this->admin_notice = new \Yatra\Core\Admin\Notices();
 
 
     }
@@ -302,8 +305,9 @@ final class Yatra
         $locale = is_admin() && function_exists('get_user_locale') ? get_user_locale() : get_locale();
         $locale = apply_filters('plugin_locale', $locale, 'yatra');
         unload_textdomain('yatra');
+
         load_textdomain('yatra', WP_LANG_DIR . '/yatra/yatra-' . $locale . '.mo');
-        load_plugin_textdomain('yatra', false, plugin_basename(dirname(YATRA_FILE)) . '/i18n/languages');
+        load_plugin_textdomain('yatra', false, plugin_basename(dirname(YATRA_FILE)) . '/languages');
     }
 
     /**

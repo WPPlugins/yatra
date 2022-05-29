@@ -179,6 +179,10 @@ if (!class_exists('Yatra_Tour_Booking')) {
 
                     update_post_meta($booking_id, 'yatra_user_id', $current_user_id);
 
+                    $role = new Yatra_User_Role();
+
+                    $role->add_customer_role($current_user_id);
+
                 }
                 update_post_meta($booking_id, 'yatra_customer_id', $customer_id);
 
@@ -360,6 +364,23 @@ if (!class_exists('Yatra_Tour_Booking')) {
                 'meta_value' => $user_id, /// need to replace with current user id
                 'post_type' => 'yatra-booking',
                 'post_status' => 'any'
+            ));
+            if (is_wp_error($all_bookings)) {
+
+                return $updated_bookings;
+            }
+            return $all_bookings;
+        }
+
+        public function get_all_bookings($booking_status = 'any', $number_of_bookings = 10)
+        {
+
+            $updated_bookings = array();
+
+            $all_bookings = get_posts(array(
+                'numberposts' => absint($number_of_bookings),
+                'post_type' => 'yatra-booking',
+                'post_status' => sanitize_text_field($booking_status)
             ));
             if (is_wp_error($all_bookings)) {
 

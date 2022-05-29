@@ -65,9 +65,11 @@ final class Yatra_Admin
         add_action('admin_init', array($this, 'admin_redirects'));
         add_action('admin_menu', array($this, 'admin_menu'));
         add_action('admin_notices', array($this, 'promotional_offer'));
+        add_filter('plugin_action_links_' . plugin_basename(YATRA_PLUGIN_DIR . 'yatra.php'), [$this, 'settings_link'], 10, 4);
 
 
     }
+
 
     public function promotional_offer()
     {
@@ -144,7 +146,8 @@ final class Yatra_Admin
             'Settings',
             'manage_yatra',
             'yatra-settings',
-            array($this, 'settings')
+            array($this, 'settings'),
+            997
         );
 
         add_action('load-' . $settings_page, array($this, 'settings_page_init'));
@@ -161,6 +164,28 @@ final class Yatra_Admin
             3
         );
         add_action('load-' . $settings_page, array($this, 'availability_page_init'));
+
+        add_submenu_page(
+            'edit.php?post_type=tour',
+            esc_html__('Yatra Addons', 'yatra'),
+            '<span style="color:#28d01d">' . esc_html__('Addons', 'yatra') . '</span>',
+            'manage_yatra',
+            'yatra-addons',
+            array($this, 'addon_page'), 999
+        );
+
+        if (count(yatra_get_premium_addons()) < 1) {
+
+            add_submenu_page(
+                'edit.php?post_type=tour',
+                esc_html__('Upgrade to Pro', 'yatra'),
+                '<span style="color:#e27730">' . esc_html__('Upgrade to Pro', 'yatra') . '</span>',
+                'manage_yatra',
+                esc_url('https://wpyatra.com/pricing/?utm_campaign=freeplugin&utm_medium=admin-menu&utm_source=WordPress&utm_content=Upgrade+to+Pro'),
+                '',
+                1000
+            );
+        }
     }
 
     public function settings()
@@ -209,6 +234,11 @@ final class Yatra_Admin
 
     }
 
+    public function addon_page()
+    {
+        do_action('yatra_admin_addon_page_output');
+    }
+
     public function availability_page_init()
     {
 
@@ -234,8 +264,69 @@ final class Yatra_Admin
         include_once YATRA_ABSPATH . 'includes/admin/class-yatra-admin-assets.php';
         include_once YATRA_ABSPATH . 'includes/admin/class-yatra-admin-post-types.php';
         include_once YATRA_ABSPATH . 'includes/admin/class-yatra-admin-permalinks.php';
+        include_once YATRA_ABSPATH . 'includes/admin/class-yatra-admin-review.php';
+        include_once YATRA_ABSPATH . 'includes/admin/class-yatra-admin-addons.php';
 
 
+    }
+
+    public function settings_link($links, $plugin_file, $plugin_data, $context)
+    {
+
+        $custom['pro'] = sprintf(
+            '<a href="%1$s" aria-label="%2$s" target="_blank" rel="noopener noreferrer" 
+				style="color: #00a32a; font-weight: 700;" 
+				onmouseover="this.style.color=\'#008a20\';" 
+				onmouseout="this.style.color=\'#00a32a\';"
+				>%3$s</a>',
+            esc_url(
+                add_query_arg(
+                    [
+                        'utm_content' => 'Get+Yatra+Premium',
+                        'utm_campaign' => 'freeplugin',
+                        'utm_medium' => 'all-plugins',
+                        'utm_source' => 'WordPress',
+                    ],
+                    'https://wpyatra.com/pricing/'
+                )
+            ),
+            esc_attr__('Get Yatra Pro', 'yatra'),
+            esc_html__('Get Yatra Pro', 'yatra')
+        );
+
+        $custom['settings'] = sprintf(
+            '<a href="%s" aria-label="%s">%s</a>',
+            esc_url(
+                add_query_arg(
+                    ['page' => 'yatra-settings'],
+                    admin_url('edit.php?post_type=tour')
+                )
+            ),
+            esc_attr__('Go to Yatra Settings page', 'yatra'),
+            esc_html__('Settings', 'yatra')
+        );
+
+        $custom['docs'] = sprintf(
+            '<a href="%1$s" aria-label="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a>',
+            esc_url(
+                add_query_arg(
+                    [
+                        'utm_content' => 'Documentation',
+                        'utm_campaign' => 'freeplugin',
+                        'utm_medium' => 'all-plugins',
+                        'utm_source' => 'WordPress',
+                    ],
+                    'https://wpyatra.com/docs/'
+                )
+            ),
+            esc_attr__('Read the documentation', 'yatra'),
+            esc_html__('Docs', 'yatra')
+        );
+        if (count(yatra_get_premium_addons()) > 0) {
+            unset($custom['pro']);
+        }
+
+        return array_merge($custom, (array)$links);
     }
 
 

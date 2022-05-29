@@ -2,9 +2,9 @@
 Contributors: Mantrabrain, ughimire1
 Tags: travel-agency, travel, tour-booking, travel-booking, tour-operator
 Requires at least: 4.7
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -52,17 +52,17 @@ It's really simple & easy to create trip, itinerary & trekking packages with the
 
 == Premium Payment Gateway Extensions/Addons ==
 
-* [Yatra Stripe](https://wpyatra.com/yatra-premium-extensions/yatra-stripe/?ref=wordpress.org)
-* [Yatra Authorize.Net](https://wpyatra.com/yatra-premium-extensions/yatra-authorize-net/?ref=wordpress.org)
-* [Yatra Razorpay](https://wpyatra.com/yatra-premium-extensions/yatra-razorpay/?ref=wordpress.org)
+* [Yatra Stripe](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-stripe)
+* [Yatra Authorize.Net](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-authorizenet)
+* [Yatra Razorpay](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-razorpay)
 
 == Other Premium Extensions/Addons ==
 
-* [Yatra Downloads](https://wpyatra.com/yatra-premium-extensions/yatra-downloads/?ref=wordpress.org)
-* [Yatra Services](https://wpyatra.com/yatra-premium-extensions/yatra-services/?ref=wordpress.org)
-* [Yatra Availability Conditions](https://wpyatra.com/yatra-premium-extensions/yatra-availability-conditions/?ref=wordpress.org)
-* [Yatra Partial Payment](https://wpyatra.com/yatra-premium-extensions/yatra-partial-payment/?ref=wordpress.org)
-* [Yatra Review and Rating](https://wpyatra.com/yatra-premium-extensions/yatra-review-and-rating/?ref=wordpress.org)
+* [Yatra Downloads](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-downloads)
+* [Yatra Services](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-services)
+* [Yatra Availability Conditions](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-availability-conditions)
+* [Yatra Partial Payment](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-partial-payment)
+* [Yatra Review and Rating](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-review-rating)
 
 
 [View all Yatra Premium Extensions/Addons](https://wpyatra.com/yatra-premium-extensions/?utm_source=addons&utm_medium=viewall&utm_campaign=wporg)
@@ -96,9 +96,12 @@ Shortcode for Tour Listing:
 * {{blog_info}} : Get blog info of a website
 * {{booking_code}} : Get booking code of specific booking
 * {{booking_status}} : Get current booking status of specific booking
+* {{net_booking_price}} : Get current booking net price of specific booking
 * {{tour_lists}} : Get booked tour lists of specific booking
 * {{customer_name}} : Get customer name of specific booking
 * {{customer_email}} : Get customer email of specific booking
+* {{customer_phone_number}} : Get customer phone number of specific booking
+* {{customer_country}} : Get customer country of specific booking
 
 == Smart Tags For Enquiry Notification Email ==
 * {{home_url}} : Get home page url
@@ -122,7 +125,7 @@ Shortcode for Tour Listing:
 ## 💙 LOVED YATRA TRAVEL BOOKING PLUGIN? 💙 ##
 
 - Join our [Facebook Community Group](https://www.facebook.com/groups/yatrawordpressplugin)
-- Rate us on [WordPress](https://wordpress.org/support/plugin/yatrawordpressplugin/reviews/?rate=5#new-post)
+- Rate us on [WordPress](https://wordpress.org/support/plugin/yatra/reviews/?rate=5#new-post)
 
 == Frequently Asked Questions ==
 
@@ -164,16 +167,12 @@ No, you don't need any coding skills. You can create unlimited tour packages wit
 
 == Changelog ==
 
-= 2.1.9 | 2022/04/08 =
-* Update - Availability menu position change on admin dashboard
-* Update - WP version compatibility checked
-* Fixed - Cart with issue
-* Fixed - Multiselect & select2 placeholder updated
-* Fixed - Minor design issue fixed
-* Fixed - Updated Sanitization filter issue
-* Fixed - Optimized admin scripts
-* Fixed - Elementor conflict with class
-* Fixed - Responsive view of tab layout of single tour page
-* Added - Enquiry notification email
-* Added - optimized email templates and email settings
-* Added - Tax feature added
+= 2.1.10 | 2022/05/29 =
+* Fixed - is_tax called before wp_query init issue resolved
+* Added - Multiple email option for admin notifications
+* Fixed - Enquiry email notification
+* Fixed - WordPress 6.0 Compatibility issue
+* Fixed - Payment Gateway selection issue ( javascript issue fixed)
+* Added - Addon/Upgrade to pro with review notification
+* Fixed - Other minor issue fixed & enhancement
+
