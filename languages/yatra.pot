@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yatra - Best Travel & Tour Booking Plugin 2.1.10\n"
+"Project-Id-Version: Yatra - Best Travel & Tour Booking Plugin 2.1.11\n"
 "Report-Msgid-Bugs-To: mantrabrain@gmail.com\n"
-"POT-Creation-Date: 2022-05-29 11:21:27+00:00\n"
+"POT-Creation-Date: 2022-08-07 11:42:29+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,6 +12,246 @@ msgstr ""
 "Last-Translator: Mantrabrain <mantrabrain@gmail.com>\n"
 "Language-Team: Mantrabrain <mantrabrain@gmail.com>\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
+
+#: core/Admin/Emails/DefaultEmailMessages.php:9
+msgid "Your tour booking has been confirmed"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:18
+msgid ""
+"Hi {{customer_name}},\n"
+"                \n"
+"                <br/>\n"
+"\n"
+" \t\t\t\tYour booking  on <a href=\"{{home_url}}\">{{blog_info}}</a> has "
+"been confirmed and waiting for admin moderation.\n"
+" \t\t\t\t\n"
+" \t\t\t\t<br/>\n"
+" \t\t\t\tBooking code: <b>{{booking_code}}</b> and here is the tour lists:\n"
+" \t\t\t\t\n"
+" \t\t\t\t<br/>\n"
+"                <table style=\"width: 100%;\">\n"
+"                    <thead>\n"
+"                        <tr>\n"
+"                            <th style=\"text-align: left\">Tour Name</th>\n"
+"                            <th style=\"text-align: left\">Tour Date</th>\n"
+"                            <th style=\"text-align: left\">Number of "
+"Person</th>\n"
+"                        </tr>\n"
+"                    </thead>\n"
+"                <tbody>\n"
+"                    {{tour_lists_loop_start}}\n"
+"                    <tr>\n"
+"                        <td style=\"text-align: left\">{{tour_name}}</td>\n"
+"                        <td style=\"text-align: left\">{{tour_date}}</td>\n"
+"                        <td style=\"text-align: "
+"left\">{{number_of_person}}</td>\n"
+"                    </tr>\n"
+"                    {{tour_lists_loop_end}}\n"
+"                </tbody>\n"
+"                </table>\n"
+"\n"
+" \t\t\t\t<br/>\n"
+"              \tYou will get an email after your booking approved or "
+"cancelled.\n"
+" \t\t\t\t\n"
+" \t\t\t\t<br/>\n"
+"\n"
+" \t\t\t\tThank You!"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:60
+msgid "{{customer_name}} booked tour package."
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:68
+msgid ""
+"Hi Admin,\n"
+"            \n"
+"            <br/>\n"
+"\n"
+"\t\t\t{{customer_name}} ( {{customer_email}} ) has successfully booked your "
+"tour package to your site <a href=\"{{home_url}}\">{{blog_info}}</a>.\n"
+"\t\t\t\n"
+"\t\t\t<br/>\n"
+"\t\t\t\n"
+"\t\t    Booking code: <b>{{booking_code}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \n"
+"\t\t    Tour Lists:\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"            <table style=\"width: 100%;\">\n"
+"                <thead>\n"
+"                    <tr>\n"
+"                        <th style=\"text-align: left\">Tour Name</th>\n"
+"                        <th style=\"text-align: left\">Tour Date</th>\n"
+"                        <th style=\"text-align: left\">Number of "
+"Person</th>\n"
+"                    </tr>\n"
+"                </thead>\n"
+"            <tbody>\n"
+"                {{tour_lists_loop_start}}\n"
+"                <tr>\n"
+"                    <td style=\"text-align: left\">{{tour_name}}</td>\n"
+"                    <td style=\"text-align: left\">{{tour_date}}</td>\n"
+"                    <td style=\"text-align: "
+"left\">{{number_of_person}}</td>\n"
+"                </tr>\n"
+"                {{tour_lists_loop_end}}\n"
+"            </tbody>\n"
+"            </table>\n"
+"            <br/>\n"
+"\t\t    \n"
+"\t\t\tPlease review the booking details at '<b>Yatra</b>' menu in your "
+"dashboard.\n"
+"\n"
+"            <br/>\n"
+"\t\t\tThank You!"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:115
+msgid "Your tour booking has been {{booking_status}}"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:125
+msgid ""
+"Hi {{customer_name}},\n"
+"                \n"
+"                <br/>\n"
+"\n"
+" \t\t\t\tYour booking on <a href=\"{{home_url}}\">{{blog_info}}</a> has "
+"been <b>{{booking_status}}</b>.\n"
+" \t\t\t\t\n"
+" \t\t\t\t<br/>\n"
+" \t\t\t\tBooking code: <b>{{booking_code}}</b> and here is the tour lists:\n"
+" \t\t\t\t<br/>\n"
+" \t\t\t\t<table style=\"width: 100%;\">\n"
+"                    <thead>\n"
+"                        <tr>\n"
+"                            <th style=\"text-align: left\">Tour Name</th>\n"
+"                            <th style=\"text-align: left\">Tour Date</th>\n"
+"                            <th style=\"text-align: left\">Number of "
+"Person</th>\n"
+"                        </tr>\n"
+"                    </thead>\n"
+"                <tbody>\n"
+"                    {{tour_lists_loop_start}}\n"
+"                    <tr>\n"
+"                        <td style=\"text-align: left\">{{tour_name}}</td>\n"
+"                        <td style=\"text-align: left\">{{tour_date}}</td>\n"
+"                        <td style=\"text-align: "
+"left\">{{number_of_person}}</td>\n"
+"                    </tr>\n"
+"                    {{tour_lists_loop_end}}\n"
+"                </tbody>\n"
+"                </table>\n"
+" \t\t\t\t<br/>\n"
+"\n"
+" \t\t\t\tThank You!"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:162
+msgid ""
+"{{customer_name}}'s  tour booking({{booking_code}}) has been "
+"{{booking_status}}."
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:172
+msgid ""
+"Hi Admin,\n"
+"            \n"
+"            <br/>\n"
+"\n"
+"\t\t\t{{customer_name}} ( {{customer_email}} )'s tour booking has been "
+"{{booking_status}} on your site <a href=\"{{home_url}}\">{{blog_info}}</a>.\n"
+"\t\t\t\n"
+"\t\t\t<br/>\n"
+"\t\t\t\n"
+"\t\t    Booking code: <b>{{booking_code}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \n"
+"\t\t    Tour Lists:\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"            <table style=\"width: 100%;\">\n"
+"                <thead>\n"
+"                    <tr>\n"
+"                        <th style=\"text-align: left\">Tour Name</th>\n"
+"                        <th style=\"text-align: left\">Tour Date</th>\n"
+"                        <th style=\"text-align: left\">Number of "
+"Person</th>\n"
+"                    </tr>\n"
+"                </thead>\n"
+"            <tbody>\n"
+"                {{tour_lists_loop_start}}\n"
+"                <tr>\n"
+"                    <td style=\"text-align: left\">{{tour_name}}</td>\n"
+"                    <td style=\"text-align: left\">{{tour_date}}</td>\n"
+"                    <td style=\"text-align: "
+"left\">{{number_of_person}}</td>\n"
+"                </tr>\n"
+"                {{tour_lists_loop_end}}\n"
+"            </tbody>\n"
+"            </table>\n"
+"            <br/>\n"
+"\t\t\tThank You!"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:214
+msgid "{{enquiry_fullname}} send enquiry about {{enquiry_tour_name}}"
+msgstr ""
+
+#: core/Admin/Emails/DefaultEmailMessages.php:222
+msgid ""
+"Hi Admin,\n"
+"            \n"
+"            <br/>\n"
+"\n"
+"\t\t\t{{enquiry_fullname}} send you an enquiry about  {{enquiry_tour_name}} "
+"on<a target=\"_blank\" href=\"{{home_url}}\">{{blog_info}}</a> with "
+"following details.\n"
+"\t\t\t\n"
+"\t\t\t<br/>\n"
+"\t\t\t\n"
+"\t\t    Email: <b>{{enquiry_email}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t\t\t    \n"
+"\t\t\tCountry: <b>{{enquiry_country}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \t\t\t\n"
+"\t\t    Phone Number: <b>{{enquiry_phone_number}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \t\t    \t\t\t\n"
+"\t\t    Number of adults: <b>{{enquiry_number_of_adults}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \t\t    \t\t    \t\t\t\n"
+"\t\t    Number of childs: <b>{{enquiry_number_of_childs}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t     \n"
+"\t\t    Subject: <b>{{enquiry_subject}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \n"
+"\t\t    Date: <b>{{enquiry_date}}</b>\n"
+"\t\t    \n"
+"\t\t    <br/>\n"
+"\t\t    \n"
+"\t\t    <b>Message</b>\n"
+"\t\t    <br/>\n"
+"\t\t\t\t    \n"
+"\t\t\t{{enquiry_message}}\n"
+"\n"
+"            <br/>\n"
+"\t\t\t"
+msgstr ""
 
 #: includes/abstracts/abstract-yatra-form.php:62
 msgid "Validation error for %s field"
@@ -303,171 +543,6 @@ msgstr ""
 
 #: includes/admin/dashboard/class-mantrabrain-admin-dashboard.php:89
 msgid "Main Site"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:15
-msgid ""
-"Hi Admin,\n"
-"            \n"
-"            <br/>\n"
-"\n"
-"\t\t\t{{customer_name}} ( {{customer_email}} ) has successfully booked your "
-"tour package to your site <a href=\"{{home_url}}\">{{blog_info}}</a>.\n"
-"\t\t\t\n"
-"\t\t\t<br/>\n"
-"\t\t\t\n"
-"\t\t    Booking code: <b>{{booking_code}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    Tour Lists:\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    {{tour_lists}}\n"
-"\t\t    \n"
-"\t\t\tPlease review the booking details at '<b>Tours</b>' menu in your WP "
-"dashboard.\n"
-"\n"
-"            <br/>\n"
-"\t\t\tThank You!"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:52
-msgid "{{customer_name}} booked tour package."
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:65
-msgid ""
-"Hi Admin,\n"
-"            \n"
-"            <br/>\n"
-"\n"
-"\t\t\t{{customer_name}} ( {{customer_email}} )'s tour booking has been "
-"{{booking_status}} on your site <a href=\"{{home_url}}\">{{blog_info}}</a>.\n"
-"\t\t\t\n"
-"\t\t\t<br/>\n"
-"\t\t\t\n"
-"\t\t    Booking code: <b>{{booking_code}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    Tour Lists:\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    {{tour_lists}}\n"
-"\n"
-"\t\t\tThank You!"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:97
-msgid ""
-"{{customer_name}}'s  tour booking({{booking_code}}) has been "
-"{{booking_status}}."
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:111
-msgid ""
-"Hi Admin,\n"
-"            \n"
-"            <br/>\n"
-"\n"
-"\t\t\t{{enquiry_fullname}} send you an enquiry about  {{enquiry_tour_name}} "
-"on<a target=\"_blank\" href=\"{{home_url}}\">{{blog_info}}</a> with "
-"following details.\n"
-"\t\t\t\n"
-"\t\t\t<br/>\n"
-"\t\t\t\n"
-"\t\t    Email: <b>{{enquiry_email}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t\t\t    \n"
-"\t\t\tCountry: <b>{{enquiry_country}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \t\t\t\n"
-"\t\t    Phone Number: <b>{{enquiry_phone_number}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \t\t    \t\t\t\n"
-"\t\t    Number of adults: <b>{{enquiry_number_of_adults}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \t\t    \t\t    \t\t\t\n"
-"\t\t    Number of childs: <b>{{enquiry_number_of_childs}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t     \n"
-"\t\t    Subject: <b>{{enquiry_subject}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    Date: <b>{{enquiry_date}}</b>\n"
-"\t\t    \n"
-"\t\t    <br/>\n"
-"\t\t    \n"
-"\t\t    <b>Message</b>\n"
-"\t\t    <br/>\n"
-"\t\t\t\t    \n"
-"\t\t\t{{enquiry_message}}\n"
-"\n"
-"            <br/>\n"
-"\t\t\t"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-admin.php:168
-msgid "{{enquiry_fullname}} send enquiry about {{enquiry_tour_name}}"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-user.php:16
-msgid ""
-"Hi {{customer_name}},\n"
-"                \n"
-"                <br/>\n"
-"\n"
-" \t\t\t\tYour booking  on <a href=\"{{home_url}}\">{{blog_info}}</a> has "
-"been confirmed and waiting for admin moderation.\n"
-" \t\t\t\t\n"
-" \t\t\t\t<br/>\n"
-" \t\t\t\tBooking code: <b>{{booking_code}}</b> and here is the tour lists:\n"
-" \t\t\t\t\n"
-" \t\t\t\t<br/>\n"
-" \t\t\t\t{{tour_lists}}\n"
-"             \n"
-" \t\t\t\tYou will get an email after your booking approved or cancelled.\n"
-" \t\t\t\t\n"
-" \t\t\t\t<br/>\n"
-"\n"
-" \t\t\t\tThank You!"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-user.php:47
-msgid "Your tour booking has been confirmed"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-user.php:61
-msgid ""
-"Hi {{customer_name}},\n"
-"                \n"
-"                <br/>\n"
-"\n"
-" \t\t\t\tYour booking on <a href=\"{{home_url}}\">{{blog_info}}</a> has "
-"been <b>{{booking_status}}</b>.\n"
-" \t\t\t\t\n"
-" \t\t\t\t<br/>\n"
-" \t\t\t\tBooking code: <b>{{booking_code}}</b> and here is the tour lists:\n"
-" \t\t\t\t<br/>\n"
-" \t\t\t\t{{tour_lists}}\n"
-"             \n"
-" \t\t\t\t\t\t\n"
-" \t\t\t\t<br/>\n"
-"\n"
-" \t\t\t\tThank You!"
-msgstr ""
-
-#: includes/admin/emails/class-yatra-admin-emails-to-user.php:89
-msgid "Your tour booking has been {{booking_status}}"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-bookings.php:58
@@ -765,11 +840,11 @@ msgstr ""
 msgid "Container class for all page templates for yatra plugin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:29
+#: includes/admin/settings/class-yatra-settings-emails.php:32
 msgid "Emails"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:42
+#: includes/admin/settings/class-yatra-settings-emails.php:45
 #: includes/admin/settings/class-yatra-settings-general.php:29
 #: includes/admin/settings/class-yatra-settings-general.php:42
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:42
@@ -778,206 +853,206 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:43
+#: includes/admin/settings/class-yatra-settings-emails.php:46
 msgid "Booking Notification"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:44
+#: includes/admin/settings/class-yatra-settings-emails.php:47
 msgid "Booking Status Change Notification"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:45
+#: includes/admin/settings/class-yatra-settings-emails.php:48
 msgid "Enquiry Notification"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:89
+#: includes/admin/settings/class-yatra-settings-emails.php:92
 msgid "Booking notification email: To Customer"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:95
-#: includes/admin/settings/class-yatra-settings-emails.php:182
+#: includes/admin/settings/class-yatra-settings-emails.php:98
+#: includes/admin/settings/class-yatra-settings-emails.php:185
 msgid "Enable/Disable Customer Email"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:96
+#: includes/admin/settings/class-yatra-settings-emails.php:99
 msgid ""
 "This option allows you to enable/disable booking notification email for "
 "customer."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:102
-#: includes/admin/settings/class-yatra-settings-emails.php:189
+#: includes/admin/settings/class-yatra-settings-emails.php:105
+#: includes/admin/settings/class-yatra-settings-emails.php:192
 msgid "Email Subject for customer"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:103
+#: includes/admin/settings/class-yatra-settings-emails.php:106
 msgid ""
 "This option allows you to change booking notification email subject for "
 "customer."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:113
-#: includes/admin/settings/class-yatra-settings-emails.php:200
+#: includes/admin/settings/class-yatra-settings-emails.php:116
+#: includes/admin/settings/class-yatra-settings-emails.php:203
 msgid "Email Content for customer"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:114
+#: includes/admin/settings/class-yatra-settings-emails.php:117
 msgid ""
 "This option allows you to change booking notification email content for "
 "customer. View all available %sBooking Smart Tags%s"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:130
+#: includes/admin/settings/class-yatra-settings-emails.php:133
 msgid "Booking notification email: To Admin"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:136
-#: includes/admin/settings/class-yatra-settings-emails.php:224
-#: includes/admin/settings/class-yatra-settings-emails.php:269
+#: includes/admin/settings/class-yatra-settings-emails.php:139
+#: includes/admin/settings/class-yatra-settings-emails.php:227
+#: includes/admin/settings/class-yatra-settings-emails.php:272
 msgid "Enable/Disable Admin Email"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:137
+#: includes/admin/settings/class-yatra-settings-emails.php:140
 msgid ""
 "This option allows you to enable/disable booking notification email for "
 "admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:143
-#: includes/admin/settings/class-yatra-settings-emails.php:231
-#: includes/admin/settings/class-yatra-settings-emails.php:276
+#: includes/admin/settings/class-yatra-settings-emails.php:146
+#: includes/admin/settings/class-yatra-settings-emails.php:234
+#: includes/admin/settings/class-yatra-settings-emails.php:279
 msgid "Email Subject for admin"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:144
+#: includes/admin/settings/class-yatra-settings-emails.php:147
 msgid ""
 "This option allows you to change booking notification email subject for "
 "admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:154
-#: includes/admin/settings/class-yatra-settings-emails.php:242
-#: includes/admin/settings/class-yatra-settings-emails.php:287
+#: includes/admin/settings/class-yatra-settings-emails.php:157
+#: includes/admin/settings/class-yatra-settings-emails.php:245
+#: includes/admin/settings/class-yatra-settings-emails.php:290
 msgid "Email Content for admin"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:155
+#: includes/admin/settings/class-yatra-settings-emails.php:158
 msgid ""
 "This option allows you to change booking notification email content for "
 "admin. View all available %sBooking Smart Tags%s"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:176
+#: includes/admin/settings/class-yatra-settings-emails.php:179
 msgid "Booking status change notification email: To Customer"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:183
+#: includes/admin/settings/class-yatra-settings-emails.php:186
 msgid ""
 "This option allows you to enable/disable booking status changed "
 "notification email for customer."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:190
+#: includes/admin/settings/class-yatra-settings-emails.php:193
 msgid ""
 "This option allows you to change booking status change notification email "
 "subject for customer."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:202
+#: includes/admin/settings/class-yatra-settings-emails.php:205
 msgid ""
 "This option allows you to change booking status change notification email "
 "content for customer. View all available %sBooking Smart Tags%s"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:218
+#: includes/admin/settings/class-yatra-settings-emails.php:221
 msgid "Booking status change notification email: To Admin"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:225
+#: includes/admin/settings/class-yatra-settings-emails.php:228
 msgid ""
 "This option allows you to enable/disable booking status change notification "
 "email for admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:232
+#: includes/admin/settings/class-yatra-settings-emails.php:235
 msgid ""
 "This option allows you to change booking status change notification email "
 "subject for admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:243
+#: includes/admin/settings/class-yatra-settings-emails.php:246
 msgid ""
 "This option allows you to change booking status change notification email "
 "content for admin. View all available %sBooking Smart Tags%s"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:263
+#: includes/admin/settings/class-yatra-settings-emails.php:266
 msgid "Enquiry notification email: To Admin"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:270
+#: includes/admin/settings/class-yatra-settings-emails.php:273
 msgid ""
 "This option allows you to enable/disable enquiry form notification email "
 "for admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:277
+#: includes/admin/settings/class-yatra-settings-emails.php:280
 msgid ""
 "This option allows you to change enquiry notification email subject for "
 "admin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:288
+#: includes/admin/settings/class-yatra-settings-emails.php:291
 msgid ""
 "This option allows you to change enquiry notification email content for "
 "admin. View all available %sEnquiry Form Smart Tags%s"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:308
+#: includes/admin/settings/class-yatra-settings-emails.php:311
 msgid "General Email Settings"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:314
+#: includes/admin/settings/class-yatra-settings-emails.php:317
 msgid "Disable all  emails"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:315
+#: includes/admin/settings/class-yatra-settings-emails.php:318
 msgid ""
 "This option disable all email ( admin and user email )  related to yatra "
 "plugin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:326
+#: includes/admin/settings/class-yatra-settings-emails.php:329
 msgid "Admin Email Recipient Options"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:332
+#: includes/admin/settings/class-yatra-settings-emails.php:335
 msgid "Admin Email Recipient Lists"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:333
+#: includes/admin/settings/class-yatra-settings-emails.php:336
 msgid ""
 "Recipient email list of all admin email messages. Enter the email "
 "address(es) that should receive a yatra notification, one per line."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:346
+#: includes/admin/settings/class-yatra-settings-emails.php:349
 msgid "Email Sender Options"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:352
+#: includes/admin/settings/class-yatra-settings-emails.php:355
 msgid "\"From\" name"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:353
+#: includes/admin/settings/class-yatra-settings-emails.php:356
 msgid "From name for outgoing email address from yatra plugin."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:363
+#: includes/admin/settings/class-yatra-settings-emails.php:366
 msgid "\"From\" email address"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-emails.php:364
+#: includes/admin/settings/class-yatra-settings-emails.php:367
 msgid "From email address for outgoing email address from yatra plugin."
 msgstr ""
 
@@ -1370,7 +1445,7 @@ msgstr ""
 #: includes/admin/settings/class-yatra-settings-miscellaneous.php:106
 msgid ""
 "Show/hide enquiry form. You can override this option by enabling enquiry "
-"only option from availability menu for specific date or date ranges.."
+"only option from availability menu for specific date or date ranges."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-miscellaneous.php:112
@@ -1459,7 +1534,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:109
-#: includes/functions.php:790
+#: includes/functions.php:897
 msgid "Payment Gateways"
 msgstr ""
 
@@ -2122,11 +2197,11 @@ msgstr ""
 msgid "Confirm password  doesn't matched with password"
 msgstr ""
 
-#: includes/class-yatra-email.php:274
+#: includes/class-yatra-email.php:282
 msgid "Yatra Email successfully sent to %s"
 msgstr ""
 
-#: includes/class-yatra-email.php:278
+#: includes/class-yatra-email.php:286
 msgid "Yatra Email could not sent to %s via WP_Mail function"
 msgstr ""
 
@@ -2619,11 +2694,11 @@ msgstr ""
 msgid "Posted by"
 msgstr ""
 
-#: includes/functions.php:1135 includes/template-tags.php:850
+#: includes/functions.php:1242 includes/template-tags.php:850
 msgid "Guest"
 msgstr ""
 
-#: includes/functions.php:1275
+#: includes/functions.php:1382
 #. translators: 1: class name 2: yatra_logging_class 3: Yatra_Interface_Logger
 msgid "The class %1$s provided by %2$s filter must implement %3$s."
 msgstr ""
@@ -3681,31 +3756,31 @@ msgstr ""
 msgid "Action failed. Please refresh the page and retry."
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:581
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:580
 msgid "cURL installed but unable to retrieve version."
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:684
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:683
 #: includes/modules/status/templates/html-admin-page-status-report.php:735
 msgid "Visit plugin homepage"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:693
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:692
 #: includes/modules/status/templates/html-admin-page-status-report.php:878
 #. translators: 1: current version. 2: latest version
 msgid "%1$s (update to version %2$s is available)"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:697
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:696
 msgid "Network enabled"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:705
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:704
 #. translators: %s: version
 msgid "Installed version not tested with active version of Yatra %s"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:716
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:715
 #: includes/modules/status/templates/html-admin-page-status-report.php:744
 #. translators: %s: plugin author
 msgid "by %s"
@@ -5311,22 +5386,22 @@ msgctxt "yatra"
 msgid "Add New"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:468
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:467
 msgctxt "Page setting"
 msgid "Cart"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:473
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:472
 msgctxt "Page setting"
 msgid "Checkout"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:478
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:477
 msgctxt "Page setting"
 msgid "My account"
 msgstr ""
 
-#: includes/modules/status/sections/class-yatra-module-section-system-status.php:483
+#: includes/modules/status/sections/class-yatra-module-section-system-status.php:482
 msgctxt "Page setting"
 msgid "Terms and conditions"
 msgstr ""

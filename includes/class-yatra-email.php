@@ -1,6 +1,9 @@
 <?php
 defined('ABSPATH') || exit;
 
+use Yatra\Core\Admin\Emails\AdminEmail;
+use Yatra\Core\Admin\Emails\CustomerEmail;
+
 if (!class_exists('Yatra_Email')) {
 
     class Yatra_Email
@@ -43,10 +46,21 @@ if (!class_exists('Yatra_Email')) {
             add_action('yatra_enquiry_response_after_saved', array($this, 'enquiry_mail'), 10, 2);
 
             // Testing Hook - Please delete after testing finished
-            //add_action('init', array($this, 'booking_completed_email'), 10);
+            //add_action('init', array($this, 'init'), 10);
             //add_action('init', array($this, 'booking_status_change'), 10);
         }
 
+        public function init()
+        {
+            $this->booking_completed_email(array(
+
+                'tour_ids' => [30, 34],
+
+                'booking_id' => 49,
+
+
+            ));
+        }
 
         public function booking_completed_email($params = array())
         {
@@ -54,9 +68,9 @@ if (!class_exists('Yatra_Email')) {
                 return;
             }
 
-            $tour_ids = isset($params['tour_ids']) ? $params['tour_ids'] : array();
+            $tour_ids = $params['tour_ids'] ?? array();
 
-            $booking_id = isset($params['booking_id']) ? $params['booking_id'] : 0;
+            $booking_id = $params['booking_id'] ?? 0;
 
             if ($booking_id < 1 || count($tour_ids) < 1) {
 
@@ -65,7 +79,7 @@ if (!class_exists('Yatra_Email')) {
 
             $customer_detail = $this->get_customer_details($booking_id);
 
-            $customer_email = isset($customer_detail['email']) ? $customer_detail['email'] : '';
+            $customer_email = $customer_detail['email'] ?? '';
 
             // end of User Parameters
 
@@ -73,18 +87,18 @@ if (!class_exists('Yatra_Email')) {
 
             if (!empty($customer_email) && yatra_is_enable_email_notification("booking", "customer")) {
 
-                $user_message = Yatra_Admin_Emails_To_User::get_booking_completed_message();
+                $user_message = CustomerEmail::get_booking_completed_message();
 
-                $user_subject = Yatra_Admin_Emails_To_User::get_booking_completed_subject();
+                $user_subject = CustomerEmail::get_booking_completed_subject();
 
                 $this->send(array($customer_email), $user_subject, $user_message, $yatra_all_smart_tags, array());
             }
 
             if (yatra_is_enable_email_notification("booking", "admin")) {
 
-                $admin_message = Yatra_Admin_Emails_To_Admin::get_booking_completed_message();
+                $admin_message = AdminEmail::get_booking_completed_message();
 
-                $admin_subject = Yatra_Admin_Emails_To_Admin::get_booking_completed_subject();
+                $admin_subject = AdminEmail::get_booking_completed_subject();
 
                 $admin_emails = $this->get_admin_emails();
 
@@ -120,9 +134,9 @@ if (!class_exists('Yatra_Email')) {
             if (!empty($customer_email) && yatra_is_enable_email_notification("status_change", "customer")) {
 
                 // User Parameters
-                $user_message = Yatra_Admin_Emails_To_User::get_booking_status_change_message();
+                $user_message = CustomerEmail::get_booking_status_change_message();
 
-                $user_subject = Yatra_Admin_Emails_To_User::get_booking_status_change_subject();
+                $user_subject = CustomerEmail::get_booking_status_change_subject();
 
                 $this->send(array($customer_email), $user_subject, $user_message, $yatra_all_smart_tags, array());
 
@@ -130,9 +144,9 @@ if (!class_exists('Yatra_Email')) {
 
             if (yatra_is_enable_email_notification("status_change", "admin")) {
 
-                $admin_message = Yatra_Admin_Emails_To_Admin::get_booking_status_change_message();
+                $admin_message = AdminEmail::get_booking_status_change_message();
 
-                $admin_subject = Yatra_Admin_Emails_To_Admin::get_booking_status_change_subject();
+                $admin_subject = AdminEmail::get_booking_status_change_subject();
 
                 $admin_emails = $this->get_admin_emails();
 
@@ -152,9 +166,9 @@ if (!class_exists('Yatra_Email')) {
 
             if (yatra_is_enable_email_notification("enquiry_form", "admin")) {
 
-                $admin_message = Yatra_Admin_Emails_To_Admin::get_enquiry_form_saved_message();
+                $admin_message = AdminEmail::get_enquiry_form_saved_message();
 
-                $admin_subject = Yatra_Admin_Emails_To_Admin::get_enquiry_form_saved_subject();
+                $admin_subject = AdminEmail::get_enquiry_form_saved_subject();
 
                 $admin_emails = $this->get_admin_emails();
 
@@ -166,7 +180,7 @@ if (!class_exists('Yatra_Email')) {
 
         private function get_admin_emails()
         {
-            $admin_emails = get_option('yatra_admin_email_recipient_lists', '');
+            $admin_emails = get_option('yatra_admin_email_recipient_lists', get_option('admin_email'));
 
             $admin_emails = str_replace(',', PHP_EOL, $admin_emails);
 
@@ -253,15 +267,9 @@ if (!class_exists('Yatra_Email')) {
         public function send($emails, $subject, $message, $all_smart_tags = array(), $attachment = array(), $is_admin_email = false)
         {
 
-            foreach ($all_smart_tags as $tag => $tag_value) {
+            $message = yatra_maybe_parse_smart_tags($all_smart_tags, $message);
 
-                $smart_tag = "{{" . $tag . "}}";
-
-                $subject = str_replace($smart_tag, $tag_value, $subject);
-
-                $message = str_replace($smart_tag, $tag_value, $message);
-
-            }
+            $subject = yatra_maybe_parse_smart_tags($all_smart_tags, $subject);
 
             do_action('yatra_email_send_before');
 
@@ -271,15 +279,15 @@ if (!class_exists('Yatra_Email')) {
 
                 $logger = yatra_get_logger();
 
-                $message = sprintf(__('Yatra Email successfully sent to %s', 'yatra'), $email);
+                $log_message = sprintf(__('Yatra Email successfully sent to %s', 'yatra'), $email);
 
                 if (!$status) {
 
-                    $message = sprintf(__('Yatra Email could not sent to %s via WP_Mail function', 'yatra'), $email);
+                    $log_message = sprintf(__('Yatra Email could not sent to %s via WP_Mail function', 'yatra'), $email);
 
                 }
 
-                $logger->info($message, array('source' => 'email'));
+                $logger->info($log_message, array('source' => 'email'));
 
             }
             do_action('yatra_email_send_after');

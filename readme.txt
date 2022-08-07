@@ -1,10 +1,10 @@
-=== Best WordPress Travel Booking Plugin, Tour Booking System, Trip Booking WordPress Plugin - Yatra ===
+=== Best Travel Booking WordPress Plugin, Tour Booking System, Trip Booking WordPress Plugin - Yatra ===
 Contributors: Mantrabrain, ughimire1
 Tags: travel-agency, travel, tour-booking, travel-booking, tour-operator
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.1.10
+Stable tag: 2.1.11
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -96,7 +96,14 @@ Shortcode for Tour Listing:
 * {{blog_info}} : Get blog info of a website
 * {{booking_code}} : Get booking code of specific booking
 * {{booking_status}} : Get current booking status of specific booking
-* {{net_booking_price}} : Get current booking net price of specific booking
+* {{net_booking_price}} : Get current booking net price of specific booking.
+To show the tour list, You need to wrap as follows.
+You have to start and end tour_list_loop by using **{{tour_lists_loop_start}}** and **{{tour_lists_loop_end}}** to use the **{{tour_name}}**, **{{tour_date}}** and **{{number_of_person}}**.
+* **{{tour_lists_loop_start}}**
+    * **{{tour_name}}** - Name of the particular tour
+    * **{{tour_date}}**  - Tour Date ( which was selected by user while booking the tour package )
+    * **{{number_of_person}}** - Number of person ( which was enter by user while booking the tour package )
+* **{{tour_lists_loop_end}}**
 * {{tour_lists}} : Get booked tour lists of specific booking
 * {{customer_name}} : Get customer name of specific booking
 * {{customer_email}} : Get customer email of specific booking
@@ -167,12 +174,11 @@ No, you don't need any coding skills. You can create unlimited tour packages wit
 
 == Changelog ==
 
-= 2.1.10 | 2022/05/29 =
-* Fixed - is_tax called before wp_query init issue resolved
-* Added - Multiple email option for admin notifications
-* Fixed - Enquiry email notification
-* Fixed - WordPress 6.0 Compatibility issue
-* Fixed - Payment Gateway selection issue ( javascript issue fixed)
-* Added - Addon/Upgrade to pro with review notification
-* Fixed - Other minor issue fixed & enhancement
-
+= 2.1.11 | 2022/08/07 =
+* Fixed - Label update and setup wizard design update
+* Fixed - admin email feature restructured and fixed
+* Fixed - SSL issue fixed
+* Fixed - Filter issue fixed - For Duration days and number gap added
+* Fixed - Undefined issue solve on yatra addon page
+* Fixed - long pricing name issue on availability conditions calendar popup fixed
+* Added - More email smart tags
