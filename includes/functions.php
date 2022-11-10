@@ -53,9 +53,13 @@ if (!function_exists('yatra_tour_metabox_tabs')) {
         $metabox_tabs = array(
 
             'general' => array(
-                'title' => esc_html__('General & Dates', 'yatra'),
+                'title' => esc_html__('General', 'yatra'),
                 'is_active' => true,
                 'settings' => yatra_tour_general_configurations()
+            ),
+            'duration' => array(
+                'title' => esc_html__('Date & Durations', 'yatra'),
+                'settings' => yatra_tour_duration_configurations()
             ),
             'pricing' => array(
                 'title' => esc_html__('Pricing', 'yatra'),
@@ -81,19 +85,9 @@ if (!function_exists('yatra_set_session')) {
 
     function yatra_set_session($key = '', $value = '')
     {
-        if (!session_id()) {
-            session_start();
-        }
+        yatra()->session->set($key, $value);
 
-        $yatra_session_id = "yatra_session";
-
-        if (!empty($key) && !empty($value)) {
-
-            $_SESSION[$yatra_session_id][$key] = $value;
-
-            return true;
-        }
-        return false;
+        return true;
 
     }
 }
@@ -102,24 +96,13 @@ if (!function_exists('yatra_get_session')) {
 
     function yatra_get_session($key = '')
     {
+        $session = yatra()->session->get($key);
 
-        $yatra_session_id = "yatra_session";
+        if (is_array($session)) {
 
-        if (!empty($key)) {
-
-            if (isset($_SESSION[$yatra_session_id][$key])) {
-
-                return $_SESSION[$yatra_session_id][$key];
-            }
-
+            return $session;
         }
-        if (isset($_SESSION[$yatra_session_id])) {
-
-            return $_SESSION[$yatra_session_id];
-        }
-
-        return array();
-
+        return [];
     }
 }
 
@@ -127,31 +110,9 @@ if (!function_exists('yatra_clear_session')) {
 
     function yatra_clear_session($key = '')
     {
-        if (!session_id()) {
-            session_start();
-        }
+        yatra()->session->set($key, '');
 
-
-        $yatra_session_id = "yatra_session";
-
-        if (!empty($key)) {
-
-            if (isset($_SESSION[$yatra_session_id][$key])) {
-
-                unset($_SESSION[$yatra_session_id][$key]);
-
-                return true;
-            }
-
-        }
-        if (isset($_SESSION[$yatra_session_id])) {
-
-            unset($_SESSION[$yatra_session_id]);
-
-            return true;
-        }
-
-        return false;
+        return true;
 
     }
 }
@@ -898,6 +859,12 @@ if (!function_exists('yatra_payment_gateway_fields')) {
 
             echo '<ul class="yatra-payment-gateway">';
 
+            $selected_gateway_id = $yatra_get_payment_gateways[0]['id'] ?? '';
+
+            $selected_gateway = yatra()->helper->input('yatra-payment-gateway');
+
+            $selected_gateway = $selected_gateway === '' ? $selected_gateway_id : $selected_gateway;
+
             foreach ($yatra_get_payment_gateways as $gateway) {
 
                 $gateway_id = isset($gateway['id']) ? $gateway['id'] : '';
@@ -908,7 +875,7 @@ if (!function_exists('yatra_payment_gateway_fields')) {
 
                     echo '<label for="yatra-payment-gateway-' . esc_attr($gateway_id) . '">';
 
-                    echo '<input type="radio" id="yatra-payment-gateway-' . esc_attr($gateway_id) . '" name="yatra-payment-gateway" value="' . esc_attr($gateway_id) . '"/>';
+                    echo '<input type="radio" id="yatra-payment-gateway-' . esc_attr($gateway_id) . '" name="yatra-payment-gateway" value="' . esc_attr($gateway_id) . '" ' . checked($gateway_id, $selected_gateway, false) . '/>';
 
                     echo '&nbsp;<span>' . $gateway['frontend_title'] . '</span>';
 

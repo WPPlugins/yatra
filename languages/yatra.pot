@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yatra - Best Travel & Tour Booking Plugin 2.1.11\n"
+"Project-Id-Version: Yatra - Best Travel & Tour Booking Plugin 2.1.12\n"
 "Report-Msgid-Bugs-To: mantrabrain@gmail.com\n"
-"POT-Creation-Date: 2022-08-07 11:42:29+00:00\n"
+"POT-Creation-Date: 2022-11-10 16:43:52+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -253,54 +253,101 @@ msgid ""
 "\t\t\t"
 msgstr ""
 
-#: includes/abstracts/abstract-yatra-form.php:62
+#: core/Cron.php:34
+msgid "Once Weekly"
+msgstr ""
+
+#: core/functions/tour.php:16
+#. translators: 1: yatra_loaded
+msgid "%1$s should not be called before the %2$s actions have finished."
+msgstr ""
+
+#: core/functions/tour.php:47
+msgid "Regular tour"
+msgstr ""
+
+#: core/functions/tour.php:48
+msgid "External/Affiliate tour"
+msgstr ""
+
+#: includes/abstracts/abstract-yatra-form.php:63
 msgid "Validation error for %s field"
 msgstr ""
 
-#: includes/abstracts/abstract-yatra-form.php:369
+#: includes/abstracts/abstract-yatra-form.php:382
 #: includes/meta-boxes/class-yatra-metabox-base.php:534
 #: includes/widgets/class-yatra-widget-base.php:266
 msgid "Choose an image"
 msgstr ""
 
-#: includes/abstracts/abstract-yatra-form.php:370
+#: includes/abstracts/abstract-yatra-form.php:383
 #: includes/meta-boxes/class-yatra-metabox-base.php:535
 #: includes/widgets/class-yatra-widget-base.php:267
 msgid "Use image"
 msgstr ""
 
-#: includes/abstracts/abstract-yatra-form.php:371
+#: includes/abstracts/abstract-yatra-form.php:384
 #: includes/meta-boxes/class-yatra-metabox-base.php:536
 #: includes/widgets/class-yatra-widget-base.php:268
 msgid "Select an Image"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:143
-#: includes/admin/class-yatra-admin-assets.php:205
+#: includes/admin/admin-bar.php:34
+#: includes/custom-post-type/class-yatra-custom-post-type-tour.php:19
+msgid "All Tours"
+msgstr ""
+
+#: includes/admin/admin-bar.php:41 includes/admin/class-yatra-admin.php:199
+#: includes/admin/class-yatra-admin.php:200
+#: includes/admin/class-yatra-admin.php:402
+#: includes/modules/status/templates/html-admin-page-status-report.php:738
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/admin-bar.php:47
+msgid "Live"
+msgstr ""
+
+#: includes/admin/admin-bar.php:48
+#: includes/admin/settings/class-yatra-settings-payment-gateways.php:103
+msgid "Test Mode"
+msgstr ""
+
+#: includes/admin/admin-bar.php:58
+msgid "Site Status: &nbsp; %s"
+msgstr ""
+
+#: includes/admin/admin-bar.php:67 includes/admin/class-yatra-admin.php:223
+#: includes/admin/class-yatra-admin.php:224
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/admin/class-yatra-admin-assets.php:145
+#: includes/admin/class-yatra-admin-assets.php:208
 msgid "Font Awesome"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:146
+#: includes/admin/class-yatra-admin-assets.php:148
 msgid "Are you sure want to remove this item?"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:148
+#: includes/admin/class-yatra-admin-assets.php:150
 msgid ""
 "%1sWarning%2s: If you remove this tab, all of your contents associated with "
 "this tab will be deleted"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:150
-#: includes/admin/class-yatra-admin-assets.php:166
+#: includes/admin/class-yatra-admin-assets.php:152
+#: includes/admin/class-yatra-admin-assets.php:169
 msgid "Yes, Confirm"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:152
-#: includes/admin/class-yatra-admin-assets.php:167
+#: includes/admin/class-yatra-admin-assets.php:154
+#: includes/admin/class-yatra-admin-assets.php:170
 msgid "Cancel this process"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-assets.php:165
+#: includes/admin/class-yatra-admin-assets.php:168
 msgid "Are you sure want to delete attribute?"
 msgstr ""
 
@@ -314,7 +361,7 @@ msgstr ""
 msgid "Licenses"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-license-manager.php:120
+#: includes/admin/class-yatra-admin-license-manager.php:123
 msgid "License updated. Please check license status and notice for more details."
 msgstr ""
 
@@ -431,30 +478,30 @@ msgstr ""
 msgid "Yatra My Account Page"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:92
+#: includes/admin/class-yatra-admin-review.php:88
 msgid ""
 "Hey, I noticed you just get new tour booking from Yatra - that’s awesome! "
 "Could you please do me a BIG favor and give it a 5-star rating on WordPress "
 "to help us spread the word and boost our motivation?"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:95
+#: includes/admin/class-yatra-admin-review.php:91
 msgid "Umesh Ghimire<br>Co-Founder of Yatra"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:100
+#: includes/admin/class-yatra-admin-review.php:96
 msgid "Ok, sure. You deserve it"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:102
+#: includes/admin/class-yatra-admin-review.php:98
 msgid "Nope, maybe later"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:104
+#: includes/admin/class-yatra-admin-review.php:100
 msgid "I already did"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-review.php:141
+#: includes/admin/class-yatra-admin-review.php:136
 #. translators: $1$s - Yatra plugin name; $2$s - WP.org review link; $3$s -
 #. WP.org review link.
 msgid ""
@@ -472,7 +519,7 @@ msgstr ""
 msgid "Select a page&hellip;"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-settings.php:711
+#: includes/admin/class-yatra-admin-settings.php:714
 #: includes/custom-post-type/class-yatra-custom-post-type-tour.php:15
 #: includes/template-tags.php:647
 msgid "Add New"
@@ -484,42 +531,65 @@ msgstr ""
 msgid "Enquiries"
 msgstr ""
 
-#: includes/admin/class-yatra-admin-tour-enquiries.php:49
+#: includes/admin/class-yatra-admin-tour-enquiries.php:50
 msgid "All Enquiries"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:170
+#: includes/admin/class-yatra-admin.php:168
+#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:94
+msgid "All Bookings"
+msgstr ""
+
+#: includes/admin/class-yatra-admin.php:169
+#: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:125
+#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:91
+#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:100
+#: includes/modules/dashboard/templates/html-admin-dashboard.php:107
+#: includes/yatra-template-functions.php:26
+msgid "Bookings"
+msgstr ""
+
+#: includes/admin/class-yatra-admin.php:178
+#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:14
+msgid "All Customers"
+msgstr ""
+
+#: includes/admin/class-yatra-admin.php:179
+#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:11
+#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:20
+#: includes/modules/dashboard/templates/html-admin-dashboard.php:83
+msgid "Customers"
+msgstr ""
+
+#: includes/admin/class-yatra-admin.php:189
+#: includes/admin/class-yatra-admin.php:190
+#: includes/custom-post-type/class-yatra-custom-post-type-coupons.php:29
+#: includes/modules/dashboard/templates/html-admin-dashboard.php:95
+msgid "Coupons"
+msgstr ""
+
+#: includes/admin/class-yatra-admin.php:210
 msgid "Yatra Addons"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:171
+#: includes/admin/class-yatra-admin.php:211
 msgid "Addons"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:181
-#: includes/admin/class-yatra-admin.php:182
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: includes/admin/class-yatra-admin.php:293
-#: includes/admin/class-yatra-admin.php:294
+#: includes/admin/class-yatra-admin.php:389
+#: includes/admin/class-yatra-admin.php:390
 msgid "Get Yatra Pro"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:305
+#: includes/admin/class-yatra-admin.php:401
 msgid "Go to Yatra Settings page"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:306
-#: includes/modules/status/templates/html-admin-page-status-report.php:757
-msgid "Settings"
-msgstr ""
-
-#: includes/admin/class-yatra-admin.php:322
+#: includes/admin/class-yatra-admin.php:418
 msgid "Read the documentation"
 msgstr ""
 
-#: includes/admin/class-yatra-admin.php:323
+#: includes/admin/class-yatra-admin.php:419
 msgid "Docs"
 msgstr ""
 
@@ -559,6 +629,7 @@ msgstr ""
 #: includes/custom-post-type/class-yatra-custom-post-type-tour.php:14
 #: templates/myaccount/tmpl-user-checkout.php:35
 #: templates/tmpl-cart-table.php:16 templates/tmpl-cart-table.php:56
+#: templates/tmpl-mini-cart-table.php:15 templates/tmpl-mini-cart-table.php:45
 #: templates/tmpl-order-table.php:6
 msgid "Tour"
 msgstr ""
@@ -574,13 +645,15 @@ msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-bookings.php:128
 #: includes/admin/templates/license/license.php:16
+#: includes/modules/status/class-yatra-module-status.php:18
+#: includes/modules/status/class-yatra-module-status.php:19
 #: templates/myaccount/tmpl-booking.php:9
 msgid "Status"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-bookings.php:129
 #: includes/admin/list-tables/class-yatra-admin-list-table-enquiries.php:75
-#: includes/class-yatra-checkout-form.php:52
+#: includes/class-yatra-checkout-form.php:53
 #: includes/class-yatra-create-account-form.php:40
 #: includes/class-yatra-enquiry-form.php:78
 #: includes/class-yatra-user-form.php:41 includes/class-yatra-user-form.php:42
@@ -598,6 +671,7 @@ msgstr ""
 #: templates/myaccount/tmpl-user-checkout.php:100
 #: templates/tmpl-cart-table.php:19 templates/tmpl-cart-table.php:76
 #: templates/tmpl-cart-table.php:163 templates/tmpl-cart-table.php:165
+#: templates/tmpl-mini-cart-table.php:17 templates/tmpl-mini-cart-table.php:63
 #: templates/tmpl-order-table.php:9 templates/tmpl-order-table.php:83
 msgid "Total"
 msgstr ""
@@ -631,21 +705,13 @@ msgid "When you get new customer, it will appear here."
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:123
-#: includes/modules/status/templates/html-admin-page-status-report.php:867
+#: includes/modules/status/templates/html-admin-page-status-report.php:848
 #: templates/myaccount/tmpl-dashboard.php:23
 msgid "Name"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:124
 msgid "Primary Email"
-msgstr ""
-
-#: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:125
-#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:91
-#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:100
-#: includes/modules/dashboard/templates/html-admin-dashboard.php:107
-#: includes/yatra-template-functions.php:26
-msgid "Bookings"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-customers.php:126
@@ -670,20 +736,20 @@ msgid "Full Name"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-enquiries.php:76
-#: includes/class-yatra-checkout-form.php:72
+#: includes/class-yatra-checkout-form.php:73
 #: includes/class-yatra-enquiry-form.php:97
-#: includes/class-yatra-user-form.php:85 includes/class-yatra-user-form.php:86
-#: includes/class-yatra-user-form.php:94 includes/class-yatra-user-form.php:100
-#: includes/template-tags.php:712 includes/template-tags.php:716
-#: includes/template-tags.php:1168 templates/myaccount/tmpl-dashboard.php:47
+#: includes/class-yatra-user-form.php:84 includes/class-yatra-user-form.php:85
+#: includes/class-yatra-user-form.php:92 includes/class-yatra-user-form.php:98
+#: includes/template-tags.php:702 includes/template-tags.php:706
+#: includes/template-tags.php:1211 templates/myaccount/tmpl-dashboard.php:47
 #: templates/tour/additional.php:16
 msgid "Country"
 msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-enquiries.php:77
-#: includes/class-yatra-checkout-form.php:80
-#: includes/class-yatra-enquiry-form.php:104
-#: includes/class-yatra-user-form.php:93
+#: includes/class-yatra-checkout-form.php:81
+#: includes/class-yatra-enquiry-form.php:103
+#: includes/class-yatra-user-form.php:91
 msgid "Phone Number"
 msgstr ""
 
@@ -701,8 +767,8 @@ msgstr ""
 
 #: includes/admin/list-tables/class-yatra-admin-list-table-enquiries.php:81
 #: includes/admin/templates/license/license.php:17
-#: includes/class-yatra-enquiry-form.php:131
-#: includes/class-yatra-enquiry-form.php:135
+#: includes/class-yatra-enquiry-form.php:130
+#: includes/class-yatra-enquiry-form.php:134
 #: includes/modules/status/list-tables/class-yatra-admin-log-list-table.php:109
 msgid "Message"
 msgstr ""
@@ -721,7 +787,7 @@ msgid "Checkout Settings"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-checkout.php:95
-#: includes/admin/setup/class-yatra-setup-wizard.php:507
+#: includes/admin/setup/class-yatra-setup-wizard.php:523
 msgid "Enable Guest Checkout"
 msgstr ""
 
@@ -753,7 +819,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-design.php:29
-#: includes/admin/setup/class-yatra-setup-wizard.php:66
+#: includes/admin/setup/class-yatra-setup-wizard.php:70
 msgid "Design"
 msgstr ""
 
@@ -782,12 +848,12 @@ msgid "Tab layout for single tour page"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-design.php:100
-#: includes/admin/setup/class-yatra-setup-wizard.php:465
+#: includes/admin/setup/class-yatra-setup-wizard.php:481
 msgid "Tab Style Layout"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-design.php:101
-#: includes/admin/setup/class-yatra-setup-wizard.php:466
+#: includes/admin/setup/class-yatra-setup-wizard.php:482
 msgid "Heading & Content Style Tab"
 msgstr ""
 
@@ -836,7 +902,7 @@ msgid "Page Container Class"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-design.php:169
-#: includes/admin/setup/class-yatra-setup-wizard.php:449
+#: includes/admin/setup/class-yatra-setup-wizard.php:465
 msgid "Container class for all page templates for yatra plugin."
 msgstr ""
 
@@ -848,7 +914,8 @@ msgstr ""
 #: includes/admin/settings/class-yatra-settings-general.php:29
 #: includes/admin/settings/class-yatra-settings-general.php:42
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:42
-#: includes/admin/setup/class-yatra-setup-wizard.php:56
+#: includes/admin/setup/class-yatra-setup-wizard.php:60
+#: includes/functions.php:56
 #: includes/meta-boxes/class-yatra-metabox-coupons-cpt.php:73
 msgid "General"
 msgstr ""
@@ -1073,7 +1140,7 @@ msgid "Available Tabs"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:43
-#: includes/admin/setup/class-yatra-setup-wizard.php:61
+#: includes/admin/setup/class-yatra-setup-wizard.php:65
 msgid "Pages"
 msgstr ""
 
@@ -1082,7 +1149,7 @@ msgid "Page Settings"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:94
-#: includes/admin/setup/class-yatra-setup-wizard.php:355
+#: includes/admin/setup/class-yatra-setup-wizard.php:371
 msgid "Cart Page"
 msgstr ""
 
@@ -1091,7 +1158,7 @@ msgid "Cart page for tour booking"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:101
-#: includes/admin/setup/class-yatra-setup-wizard.php:367
+#: includes/admin/setup/class-yatra-setup-wizard.php:383
 msgid "Checkout Page"
 msgstr ""
 
@@ -1101,7 +1168,7 @@ msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:108
 #: includes/admin/settings/class-yatra-settings-general.php:109
-#: includes/admin/setup/class-yatra-setup-wizard.php:379
+#: includes/admin/setup/class-yatra-setup-wizard.php:395
 msgid "My Account Page"
 msgstr ""
 
@@ -1132,7 +1199,7 @@ msgid "Page for your terms and condition."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:146
-#: includes/admin/setup/class-yatra-setup-wizard.php:234
+#: includes/admin/setup/class-yatra-setup-wizard.php:250
 #: includes/meta-boxes/class-yatra-metabox-coupons-cpt.php:74
 msgid "General Settings"
 msgstr ""
@@ -1158,7 +1225,7 @@ msgid "Text for loading book now button."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:165
-#: templates/tour/book-now-button.php:5
+#: templates/tour/book-now-button.php:23
 msgid "Loading...."
 msgstr ""
 
@@ -1171,7 +1238,7 @@ msgid "Title for booking form"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:173
-#: templates/tour/sidebar.php:34
+#: templates/tour/sidebar.php:39
 msgid "Booking Form"
 msgstr ""
 
@@ -1184,7 +1251,7 @@ msgid "Title for enquiry form"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:181
-#: templates/tour/sidebar.php:41
+#: templates/tour/sidebar.php:47
 msgid "Enquiry Form"
 msgstr ""
 
@@ -1204,7 +1271,7 @@ msgid "Select Date Title"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:198
-#: templates/tour/sidebar.php:10
+#: templates/tour/sidebar.php:14
 msgid "Please select date"
 msgstr ""
 
@@ -1232,7 +1299,7 @@ msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:214
 #: includes/classes/class-yatra-core-tour-availability.php:319
-#: includes/yatra-html-functions.php:441
+#: includes/yatra-html-functions.php:448
 msgid "Available For Booking"
 msgstr ""
 
@@ -1246,7 +1313,7 @@ msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:222
 #: includes/classes/class-yatra-core-tour-availability.php:322
-#: includes/yatra-html-functions.php:442
+#: includes/yatra-html-functions.php:449
 msgid "Available For Enquiry Only"
 msgstr ""
 
@@ -1260,7 +1327,7 @@ msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:230
 #: includes/classes/class-yatra-core-tour-availability.php:325
-#: includes/yatra-html-functions.php:443
+#: includes/yatra-html-functions.php:450
 msgid "Not Available For Booking & Enquiry"
 msgstr ""
 
@@ -1273,7 +1340,7 @@ msgid "Title for custom attributes"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:238
-#: includes/functions.php:66 includes/hooks/yatra-list-table-hooks.php:20
+#: includes/functions.php:70 includes/hooks/yatra-list-table-hooks.php:20
 #: includes/modules/dashboard/templates/html-admin-dashboard.php:57
 #: includes/taxonomy/class-yatra-taxonomy-attributes.php:178
 #: includes/taxonomy/class-yatra-taxonomy-attributes.php:179
@@ -1326,6 +1393,7 @@ msgid "This text will show on terms and conditions agreement label."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:270
+#: includes/yatra-html-functions.php:406
 msgid "Agree to Terms and conditions?"
 msgstr ""
 
@@ -1338,7 +1406,7 @@ msgid "This text will show on privacy policy agreement label."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:278
-#: includes/yatra-html-functions.php:359 includes/yatra-html-functions.php:403
+#: includes/yatra-html-functions.php:359
 msgid "Agree to Privacy Policy?"
 msgstr ""
 
@@ -1347,8 +1415,8 @@ msgid "Currency Options"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:295
-#: includes/admin/setup/class-yatra-setup-wizard.php:240
-#: includes/modules/status/templates/html-admin-page-status-report.php:762
+#: includes/admin/setup/class-yatra-setup-wizard.php:256
+#: includes/modules/status/templates/html-admin-page-status-report.php:743
 msgid "Currency"
 msgstr ""
 
@@ -1377,17 +1445,17 @@ msgid "Currency symbol/code position"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:317
-#: includes/admin/setup/class-yatra-setup-wizard.php:263
+#: includes/admin/setup/class-yatra-setup-wizard.php:279
 msgid "Currency symbol position."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:325
-#: includes/admin/setup/class-yatra-setup-wizard.php:269
+#: includes/admin/setup/class-yatra-setup-wizard.php:285
 msgid "Thousand Separator"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:326
-#: includes/admin/setup/class-yatra-setup-wizard.php:276
+#: includes/admin/setup/class-yatra-setup-wizard.php:292
 msgid "Thousand separator for price."
 msgstr ""
 
@@ -1396,12 +1464,12 @@ msgid "Number of Decimals"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:334
-#: includes/admin/setup/class-yatra-setup-wizard.php:290
+#: includes/admin/setup/class-yatra-setup-wizard.php:306
 msgid "Number of decimals shown in price."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-general.php:341
-#: includes/admin/setup/class-yatra-setup-wizard.php:296
+#: includes/admin/setup/class-yatra-setup-wizard.php:312
 msgid "Decimal Separator"
 msgstr ""
 
@@ -1410,7 +1478,7 @@ msgid "Decimal separator for price."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-miscellaneous.php:29
-#: includes/admin/setup/class-yatra-setup-wizard.php:71
+#: includes/admin/setup/class-yatra-setup-wizard.php:75
 msgid "Miscellaneous"
 msgstr ""
 
@@ -1434,7 +1502,7 @@ msgid "File"
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-miscellaneous.php:101
-#: includes/modules/status/templates/html-admin-page-status-report.php:511
+#: includes/modules/status/templates/html-admin-page-status-report.php:492
 msgid "Database"
 msgstr ""
 
@@ -1476,30 +1544,32 @@ msgstr ""
 msgid "Show Availability indicator on tour single page"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-miscellaneous.php:133
-msgid "Hide announcement related to Yatra"
-msgstr ""
-
 #: includes/admin/settings/class-yatra-settings-miscellaneous.php:134
-msgid "Hide any announcement related to Yatra on admin dashboard"
-msgstr ""
-
-#: includes/admin/settings/class-yatra-settings-miscellaneous.php:140
 msgid "Date Selection Type"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-miscellaneous.php:141
+#: includes/admin/settings/class-yatra-settings-miscellaneous.php:135
 msgid ""
 "This option allows you to choose date selection type. You can choose either "
 "calendar type or date listing type."
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-miscellaneous.php:147
+#: includes/admin/settings/class-yatra-settings-miscellaneous.php:141
 msgid "Calendar"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-miscellaneous.php:148
+#: includes/admin/settings/class-yatra-settings-miscellaneous.php:142
 msgid "Date Listing"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-miscellaneous.php:146
+msgid "Usage Tracking"
+msgstr ""
+
+#: includes/admin/settings/class-yatra-settings-miscellaneous.php:147
+msgid ""
+"Allow Yatra to anonymously track how this plugin is used and help us to "
+"make the plugin better. No sensitive data is tracked."
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:29
@@ -1522,10 +1592,6 @@ msgid ""
 "only for debugging purpose.</strong>"
 msgstr ""
 
-#: includes/admin/settings/class-yatra-settings-payment-gateways.php:103
-msgid "Test Mode"
-msgstr ""
-
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:104
 msgid ""
 " While in test mode no live transactions are processed. To fully use test "
@@ -1534,7 +1600,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/settings/class-yatra-settings-payment-gateways.php:109
-#: includes/functions.php:897
+#: includes/functions.php:858
 msgid "Payment Gateways"
 msgstr ""
 
@@ -1548,35 +1614,31 @@ msgid ""
 "not want to add tax then just leave it to 0."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:51
+#: includes/admin/setup/class-yatra-setup-wizard.php:55
 msgid "Introduction"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:76
+#: includes/admin/setup/class-yatra-setup-wizard.php:85
 msgid "Final!"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:136
+#: includes/admin/setup/class-yatra-setup-wizard.php:149
 msgid "Yatra &rsaquo; Setup Wizard"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:157
+#: includes/admin/setup/class-yatra-setup-wizard.php:173
 msgid "Return to the WordPress Dashboard"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:205
-msgid "Continue"
-msgstr ""
-
-#: includes/admin/setup/class-yatra-setup-wizard.php:207
+#: includes/admin/setup/class-yatra-setup-wizard.php:223
 msgid "Skip this step"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:219
-msgid "Welcome to Complete Travel & Tour Booking System – Yatra!"
+#: includes/admin/setup/class-yatra-setup-wizard.php:235
+msgid "Welcome to WordPress Travel Booking System – Yatra!"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:220
+#: includes/admin/setup/class-yatra-setup-wizard.php:236
 msgid ""
 "Thank you for choosing Yatra plugin for your travel & tour booking site. "
 "This setup wizard will help you configure the basic settings of the plugin. "
@@ -1584,115 +1646,118 @@ msgid ""
 "minutes.</strong>"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:221
+#: includes/admin/setup/class-yatra-setup-wizard.php:237
 msgid ""
 "No time right now? If you don’t want to go through the wizard, you can skip "
 "and return to the WordPress dashboard."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:224
+#: includes/admin/setup/class-yatra-setup-wizard.php:240
 msgid "Let's Go!"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:226
+#: includes/admin/setup/class-yatra-setup-wizard.php:242
 msgid "Not right now"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:248
+#: includes/admin/setup/class-yatra-setup-wizard.php:264
 msgid "Currency symbol for yatra plugin."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:255
+#: includes/admin/setup/class-yatra-setup-wizard.php:271
 msgid "Currency Position"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:282
-#: includes/modules/status/templates/html-admin-page-status-report.php:791
+#: includes/admin/setup/class-yatra-setup-wizard.php:298
+#: includes/modules/status/templates/html-admin-page-status-report.php:772
 msgid "Number of decimals"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:304
+#: includes/admin/setup/class-yatra-setup-wizard.php:320
 msgid "Decimal separator for price.."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:349
+#: includes/admin/setup/class-yatra-setup-wizard.php:365
 msgid "Pages Options"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:362
+#: includes/admin/setup/class-yatra-setup-wizard.php:378
 msgid "Cart page for yatra plugin."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:374
+#: includes/admin/setup/class-yatra-setup-wizard.php:390
 msgid "Checkout page for yatra plugin."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:387
+#: includes/admin/setup/class-yatra-setup-wizard.php:403
 msgid "My Account page for yatra plugin."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:436
+#: includes/admin/setup/class-yatra-setup-wizard.php:452
 msgid "Design Setup"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:442
+#: includes/admin/setup/class-yatra-setup-wizard.php:458
 msgid "Container Class"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:455
+#: includes/admin/setup/class-yatra-setup-wizard.php:471
 msgid "Tab Layout for tour page\t"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:463
+#: includes/admin/setup/class-yatra-setup-wizard.php:479
 msgid "Tab layout for single tour page."
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:497
+#: includes/admin/setup/class-yatra-setup-wizard.php:513
 msgid "Miscellaneous Setup"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:555
-msgid "Compatible Themes for Yatra Plugin"
+#: includes/admin/setup/class-yatra-setup-wizard.php:573
+msgid "Resa"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:563
-msgid "Yatri"
+#: includes/admin/setup/class-yatra-setup-wizard.php:587
+msgid "Best Compatible Theme for Yatra"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:594
+#: includes/admin/setup/class-yatra-setup-wizard.php:614
 msgid "Details &amp; Preview"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:605
-msgid "Download"
+#: includes/admin/setup/class-yatra-setup-wizard.php:618
+msgid "Install & Activate"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:607
-msgid "Preview"
+#: includes/admin/setup/class-yatra-setup-wizard.php:621
+#: includes/admin/templates/addon/list.php:60
+msgid "Activated"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:635
+#: includes/admin/setup/class-yatra-setup-wizard.php:623
+#: includes/admin/templates/addon/list.php:107
+#: includes/admin/templates/availability/availability-calendar-date.php:25
+msgid "Activate"
+msgstr ""
+
+#: includes/admin/setup/class-yatra-setup-wizard.php:664
 msgid "Your Site is Ready!"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:639
+#: includes/admin/setup/class-yatra-setup-wizard.php:668
 msgid "Next Steps &rarr;"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:644
+#: includes/admin/setup/class-yatra-setup-wizard.php:673
 msgid "Go to Dashboard!"
 msgstr ""
 
-#: includes/admin/setup/class-yatra-setup-wizard.php:648
+#: includes/admin/setup/class-yatra-setup-wizard.php:678
 msgid "Import Sample Data"
 msgstr ""
 
 #: includes/admin/templates/addon/list.php:58
 msgid "Status:"
-msgstr ""
-
-#: includes/admin/templates/addon/list.php:60
-msgid "Activated"
 msgstr ""
 
 #: includes/admin/templates/addon/list.php:62
@@ -1709,18 +1774,13 @@ msgid "Deactivate %s now"
 msgstr ""
 
 #: includes/admin/templates/addon/list.php:87
-#: includes/admin/templates/license/license.php:39
+#: includes/admin/templates/license/license.php:40
 msgid "Deactivate"
 msgstr ""
 
 #: includes/admin/templates/addon/list.php:91
 #. translators: %s: Add-on title
 msgid "Activate %s now"
-msgstr ""
-
-#: includes/admin/templates/addon/list.php:107
-#: includes/admin/templates/availability/availability-calendar-date.php:25
-msgid "Activate"
 msgstr ""
 
 #: includes/admin/templates/addon/list.php:111
@@ -1752,29 +1812,29 @@ msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:22
 #: includes/admin/templates/availability/availability-calendar.php:24
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:52
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:60
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:165
-#: includes/template-tags.php:804 templates/myaccount/tmpl-booking-item.php:65
+#: includes/template-tags.php:847 templates/myaccount/tmpl-booking-item.php:65
 #: templates/myaccount/tmpl-pricing-header.php:7
 msgid "Price Per"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:32
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:60
-#: includes/template-tags.php:809 templates/myaccount/tmpl-pricing-header.php:6
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:68
+#: includes/template-tags.php:852 templates/myaccount/tmpl-pricing-header.php:6
 msgid "Person"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:33
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:61
-#: includes/template-tags.php:810
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:69
+#: includes/template-tags.php:853
 msgid "Group"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:45
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:74
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:82
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:166
-#: includes/template-tags.php:815 includes/template-tags.php:819
+#: includes/template-tags.php:858 includes/template-tags.php:862
 #: templates/myaccount/tmpl-booking-item.php:66
 #: templates/myaccount/tmpl-pricing-header.php:8
 msgid "Group Size"
@@ -1782,48 +1842,48 @@ msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:47
 #: includes/admin/templates/availability/availability-calendar.php:54
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:80
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:88
 msgid "Number of people for one group"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:59
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:86
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:94
 msgid "Regular Price (%s)"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:63
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:90
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:98
 msgid "Please enter regular price (%s)"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:66
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:93
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:101
 msgid "Sales Price (%s)"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:70
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:97
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:105
 msgid "Please enter sales price (%s)"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:76
 #: includes/admin/templates/availability/availability-calendar.php:78
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:6
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:13
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:14
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:21
 #: includes/meta-boxes/class-yatra-metabox-booking-cpt.php:161
-#: includes/template-tags.php:848 includes/template-tags.php:852
+#: includes/template-tags.php:891 includes/template-tags.php:895
 #: templates/myaccount/tmpl-booking-item.php:62
 msgid "Pricing Label"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:84
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:11
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:19
 msgid "Enter pricing label. Ex. Adult Price"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:90
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:28
-#: includes/template-tags.php:737
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:36
+#: includes/template-tags.php:719
 msgid "Minimum People (Pax)"
 msgstr ""
 
@@ -1832,21 +1892,21 @@ msgid "Minimum number of people per booking."
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:100
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:34
-#: includes/template-tags.php:742
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:42
+#: includes/template-tags.php:724
 msgid "Minimum number of people per booking"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:105
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:40
-#: includes/template-tags.php:748
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:48
+#: includes/template-tags.php:730
 msgid "Maximum People (Pax)"
 msgstr ""
 
 #: includes/admin/templates/availability/availability-calendar.php:107
 #: includes/admin/templates/availability/availability-calendar.php:114
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:46
-#: includes/template-tags.php:753
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:54
+#: includes/template-tags.php:735
 msgid "Maximum number of people per booking"
 msgstr ""
 
@@ -1881,15 +1941,15 @@ msgstr ""
 msgid "Expire Date"
 msgstr ""
 
-#: includes/admin/templates/license/license.php:50
+#: includes/admin/templates/license/license.php:56
 msgid "Please enter your license key here"
 msgstr ""
 
-#: includes/admin/templates/license/license.php:56
+#: includes/admin/templates/license/license.php:62
 msgid "Modify License"
 msgstr ""
 
-#: includes/admin/templates/license/license.php:87
+#: includes/admin/templates/license/license.php:93
 msgid "Update"
 msgstr ""
 
@@ -1969,11 +2029,27 @@ msgstr ""
 msgid "Total Price : "
 msgstr ""
 
+#: includes/admin/templates/metabox/tour/box.php:22
+msgid ""
+"This option let you enable/disable booking option for this tour package. "
+"Booking calendar will be hidden if you enable this option. User can only "
+"send enquiry."
+msgstr ""
+
+#: includes/admin/templates/metabox/tour/box.php:22
+msgid "Disable booking? "
+msgstr ""
+
 #: includes/admin/templates/metabox/tour/pricing/add-new.php:4
+#: includes/admin/templates/metabox/tour/pricing/add-new.php:6
 msgid "Add new pricing option"
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:17
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:5
+msgid "[Pricing Label]"
+msgstr ""
+
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:25
 #: includes/template-tags.php:449
 #: includes/widgets/class-yatra-activity-widget.php:44
 #: includes/widgets/class-yatra-destination-widget.php:44
@@ -1982,32 +2058,32 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:22
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:30
 msgid "Ex: Age Between age 16 to 18"
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:24
-#: includes/template-tags.php:858 includes/template-tags.php:862
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:32
+#: includes/template-tags.php:901 includes/template-tags.php:905
 msgid "Pricing Description"
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:36
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:44
 msgid ""
 "Minimum number of people per booking for this pricing. Leave it blank to "
 "use this tour's minimum people (pax) ( From General & Date Settings )."
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:48
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:56
 msgid ""
 "Maximum number of people per booking for this pricing. Leave it blank to "
 "use this tour's maximum people (pax) ( From General & Date Settings )."
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:59
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:67
 msgid "Use Tours price Per"
 msgstr ""
 
-#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:82
+#: includes/admin/templates/metabox/tour/pricing/group-pricing.php:90
 msgid "Number of people for one group for this pricing option."
 msgstr ""
 
@@ -2017,51 +2093,51 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-yatra-ajax.php:59
+#: includes/class-yatra-ajax.php:63
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:67 includes/class-yatra-ajax.php:683
+#: includes/class-yatra-ajax.php:71 includes/class-yatra-ajax.php:721
 msgid "Something wrong, please try again."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:239
+#: includes/class-yatra-ajax.php:273
 msgid "Empty coupon code"
 msgstr ""
 
-#: includes/class-yatra-ajax.php:251
+#: includes/class-yatra-ajax.php:285
 msgid "Coupon Successfully applied"
 msgstr ""
 
-#: includes/class-yatra-ajax.php:324
+#: includes/class-yatra-ajax.php:358
 msgid "Cart Successfully updated"
 msgstr ""
 
-#: includes/class-yatra-ajax.php:388
+#: includes/class-yatra-ajax.php:422
 msgid "Invalid file type. Please use vaild json file."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:394
+#: includes/class-yatra-ajax.php:428
 msgid "File upload failed. Please try again."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:646
+#: includes/class-yatra-ajax.php:684
 msgid "Enquiry form is disabled by admin."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:660
+#: includes/class-yatra-ajax.php:698
 msgid "Error::Enquiry form is disabled by admin."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:669
+#: includes/class-yatra-ajax.php:707
 msgid "You must have to agree privacy policy."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:673 includes/class-yatra-form-handler.php:103
+#: includes/class-yatra-ajax.php:711 includes/class-yatra-form-handler.php:103
 msgid "You must have to agree terms and conditions."
 msgstr ""
 
-#: includes/class-yatra-ajax.php:685
+#: includes/class-yatra-ajax.php:723
 msgid "Thank you for your query. We will get back to you soon"
 msgstr ""
 
@@ -2103,48 +2179,48 @@ msgstr ""
 msgid "Confirm password  not matched with old password"
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:26
+#: includes/class-yatra-checkout-form.php:27
 #: includes/class-yatra-enquiry-form.php:53
 msgid "Select Country"
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:35
-#: includes/class-yatra-checkout-form.php:39
+#: includes/class-yatra-checkout-form.php:36
+#: includes/class-yatra-checkout-form.php:40
 #: includes/class-yatra-enquiry-form.php:66
 msgid "Your full name"
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:44
+#: includes/class-yatra-checkout-form.php:45
 #: includes/class-yatra-enquiry-form.php:71
 msgid "Fullname field is required."
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:57
+#: includes/class-yatra-checkout-form.php:58
 #: includes/class-yatra-enquiry-form.php:82
 msgid "Email address"
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:63
+#: includes/class-yatra-checkout-form.php:64
 #: includes/class-yatra-enquiry-form.php:88
 #: includes/class-yatra-user-form.php:48
 msgid "Email field is required."
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:65
+#: includes/class-yatra-checkout-form.php:66
 #: includes/class-yatra-enquiry-form.php:90
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/class-yatra-checkout-form.php:85
-#: includes/class-yatra-enquiry-form.php:108
+#: includes/class-yatra-checkout-form.php:86
+#: includes/class-yatra-enquiry-form.php:107
 msgid "Your contact number"
 msgstr ""
 
-#: includes/class-yatra-compatibility.php:52 includes/class-yatra.php:98
+#: includes/class-yatra-compatibility.php:52 includes/class-yatra.php:163
 msgid "Cloning is forbidden."
 msgstr ""
 
-#: includes/class-yatra-compatibility.php:62 includes/class-yatra.php:108
+#: includes/class-yatra-compatibility.php:62 includes/class-yatra.php:173
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
@@ -2205,13 +2281,13 @@ msgstr ""
 msgid "Yatra Email could not sent to %s via WP_Mail function"
 msgstr ""
 
-#: includes/class-yatra-enquiry-form.php:113
-#: includes/class-yatra-enquiry-form.php:117
+#: includes/class-yatra-enquiry-form.php:112
+#: includes/class-yatra-enquiry-form.php:116
 msgid "Number of Adults"
 msgstr ""
 
-#: includes/class-yatra-enquiry-form.php:122
-#: includes/class-yatra-enquiry-form.php:126
+#: includes/class-yatra-enquiry-form.php:121
+#: includes/class-yatra-enquiry-form.php:125
 msgid "Number of Children"
 msgstr ""
 
@@ -2286,15 +2362,15 @@ msgid "%1$s was called with an invalid level \"%2$s\"."
 msgstr ""
 
 #: includes/class-yatra-payment.php:8 includes/class-yatra-payment.php:92
-#: includes/functions.php:307 includes/yatra-template-functions.php:213
+#: includes/functions.php:268 includes/yatra-template-functions.php:213
 msgid "Pending"
 msgstr ""
 
-#: includes/class-yatra-payment.php:9 includes/functions.php:310
+#: includes/class-yatra-payment.php:9 includes/functions.php:271
 msgid "Completed"
 msgstr ""
 
-#: includes/class-yatra-payment.php:10 includes/functions.php:309
+#: includes/class-yatra-payment.php:10 includes/functions.php:270
 msgid "On Hold"
 msgstr ""
 
@@ -2302,7 +2378,7 @@ msgstr ""
 msgid "Refunded"
 msgstr ""
 
-#: includes/class-yatra-payment.php:12 includes/functions.php:312
+#: includes/class-yatra-payment.php:12 includes/functions.php:273
 msgid "Failed"
 msgstr ""
 
@@ -2355,19 +2431,19 @@ msgstr ""
 msgid "Your gender"
 msgstr ""
 
-#: includes/class-yatra-user-form.php:79
+#: includes/class-yatra-user-form.php:78
 msgid "Select Gender"
 msgstr ""
 
-#: includes/class-yatra-user-form.php:80
+#: includes/class-yatra-user-form.php:79
 msgid "Male"
 msgstr ""
 
-#: includes/class-yatra-user-form.php:81
+#: includes/class-yatra-user-form.php:80
 msgid "Female"
 msgstr ""
 
-#: includes/class-yatra-user-form.php:99
+#: includes/class-yatra-user-form.php:97
 #: templates/myaccount/tmpl-dashboard.php:37
 msgid "Contact Address"
 msgstr ""
@@ -2376,7 +2452,7 @@ msgstr ""
 msgid "Yatra Customer"
 msgstr ""
 
-#: includes/class-yatra.php:380
+#: includes/class-yatra.php:458
 #. translators: 1: error message 2: file name and path 3: line number
 msgid "%1$s in %2$s on line %3$s"
 msgstr ""
@@ -2408,34 +2484,34 @@ msgid "Booking Full"
 msgstr ""
 
 #: includes/classes/class-yatra-core-tour-availability.php:584
-#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:60
+#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:69
 msgid "Search"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:644
+#: includes/classes/class-yatra-core-tour-availability.php:658
 #. translators: %s: Number of items.
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:685
+#: includes/classes/class-yatra-core-tour-availability.php:699
 msgid "First page"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:696
+#: includes/classes/class-yatra-core-tour-availability.php:710
 msgid "Previous page"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:703
+#: includes/classes/class-yatra-core-tour-availability.php:717
 msgid "Current Page"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:719
+#: includes/classes/class-yatra-core-tour-availability.php:733
 msgid "Next page"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:730
+#: includes/classes/class-yatra-core-tour-availability.php:744
 msgid "Last page"
 msgstr ""
 
@@ -2489,10 +2565,6 @@ msgstr ""
 msgid "Edit Booking"
 msgstr ""
 
-#: includes/custom-post-type/class-yatra-custom-post-type-booking.php:94
-msgid "All Bookings"
-msgstr ""
-
 #: includes/custom-post-type/class-yatra-custom-post-type-booking.php:95
 msgid "View Booking"
 msgstr ""
@@ -2522,11 +2594,6 @@ msgstr ""
 msgid "View Coupon"
 msgstr ""
 
-#: includes/custom-post-type/class-yatra-custom-post-type-coupons.php:29
-#: includes/modules/dashboard/templates/html-admin-dashboard.php:95
-msgid "Coupons"
-msgstr ""
-
 #: includes/custom-post-type/class-yatra-custom-post-type-coupons.php:30
 msgid "Search Coupons"
 msgstr ""
@@ -2547,22 +2614,12 @@ msgstr ""
 msgid "Description."
 msgstr ""
 
-#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:11
-#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:20
-#: includes/modules/dashboard/templates/html-admin-dashboard.php:83
-msgid "Customers"
-msgstr ""
-
 #: includes/custom-post-type/class-yatra-custom-post-type-customers.php:12
 msgid "Customer"
 msgstr ""
 
 #: includes/custom-post-type/class-yatra-custom-post-type-customers.php:13
 msgid "Edit Customers"
-msgstr ""
-
-#: includes/custom-post-type/class-yatra-custom-post-type-customers.php:14
-msgid "All Customers"
 msgstr ""
 
 #: includes/custom-post-type/class-yatra-custom-post-type-customers.php:15
@@ -2598,10 +2655,6 @@ msgstr ""
 msgid "New Tour"
 msgstr ""
 
-#: includes/custom-post-type/class-yatra-custom-post-type-tour.php:19
-msgid "All Tours"
-msgstr ""
-
 #: includes/custom-post-type/class-yatra-custom-post-type-tour.php:20
 msgid "View Tour"
 msgstr ""
@@ -2620,12 +2673,6 @@ msgstr ""
 
 #: includes/custom-post-type/class-yatra-custom-post-type-tour.php:24
 msgid "No Tours found in the Trash"
-msgstr ""
-
-#: includes/custom-post-type/class-yatra-custom-post-type-tour.php:26
-#: includes/modules/blocks/class-yatra-blocks.php:18
-#: includes/modules/dashboard/templates/html-admin-dashboard.php:9
-msgid "Yatra"
 msgstr ""
 
 #: includes/functions.php:24
@@ -2651,54 +2698,54 @@ msgstr ""
 msgid "FAQ"
 msgstr ""
 
-#: includes/functions.php:56
-msgid "General & Dates"
+#: includes/functions.php:61
+msgid "Date & Durations"
 msgstr ""
 
-#: includes/functions.php:61
+#: includes/functions.php:65
 msgid "Pricing"
 msgstr ""
 
-#: includes/functions.php:70
+#: includes/functions.php:74
 msgid "Tour Tabs"
 msgstr ""
 
-#: includes/functions.php:176
+#: includes/functions.php:137
 #. translators: %s template
 msgid "%s does not exist."
 msgstr ""
 
-#: includes/functions.php:193
+#: includes/functions.php:154
 msgid "action_args should not be overwritten when calling yatra_get_template."
 msgstr ""
 
-#: includes/functions.php:308
+#: includes/functions.php:269
 msgid "Processing"
 msgstr ""
 
-#: includes/functions.php:311
+#: includes/functions.php:272
 msgid "Cancelled"
 msgstr ""
 
-#: includes/functions.php:335
+#: includes/functions.php:296
 msgid "Previous Post"
 msgstr ""
 
-#: includes/functions.php:336
+#: includes/functions.php:297
 msgid "Next Post"
 msgstr ""
 
-#: includes/functions.php:367
+#: includes/functions.php:328
 #. translators: 1: SVG icon. 2: post author, only visible to screen readers. 3:
 #. author link.
 msgid "Posted by"
 msgstr ""
 
-#: includes/functions.php:1242 includes/template-tags.php:850
+#: includes/functions.php:1209 includes/template-tags.php:893
 msgid "Guest"
 msgstr ""
 
-#: includes/functions.php:1382
+#: includes/functions.php:1349
 #. translators: 1: class name 2: yatra_logging_class 3: Yatra_Interface_Logger
 msgid "The class %1$s provided by %2$s filter must implement %3$s."
 msgstr ""
@@ -3505,18 +3552,30 @@ msgstr ""
 msgid "Max number of time this coupon can be used."
 msgstr ""
 
-#: includes/meta-boxes/class-yatra-metabox-coupons-cpt.php:190
+#: includes/meta-boxes/class-yatra-metabox-coupons-cpt.php:191
 msgid "Coupon Settings"
 msgstr ""
 
-#: includes/meta-boxes/class-yatra-metabox-tour-cpt.php:51
-msgid "Tour Additional Information"
+#: includes/meta-boxes/class-yatra-metabox-tour-cpt.php:52
+msgid "Tour data"
 msgstr ""
 
+#: includes/modules/blocks/class-yatra-blocks.php:18
 #: includes/modules/dashboard/class-yatra-module-dashboard.php:15
-#: includes/modules/dashboard/class-yatra-module-dashboard.php:16
-#: includes/yatra-template-functions.php:12
-msgid "Dashboard"
+#: includes/modules/dashboard/templates/html-admin-dashboard.php:9
+msgid "Yatra"
+msgstr ""
+
+#: includes/modules/dashboard/class-yatra-module-dashboard.php:14
+msgid "Yatra Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard/class-yatra-module-dashboard.php:24
+msgid "Yatra Home"
+msgstr ""
+
+#: includes/modules/dashboard/class-yatra-module-dashboard.php:25
+msgid "Home"
 msgstr ""
 
 #: includes/modules/dashboard/templates/html-admin-dashboard.php:24
@@ -3539,6 +3598,7 @@ msgstr ""
 #: includes/modules/dashboard/templates/html-admin-dashboard.php:45
 #: includes/modules/filters/includes/sections/class-yatra-module-filter-section-activities.php:7
 #: includes/taxonomy/class-yatra-taxonomy-activity.php:69
+#: templates/parts/advanced-search.php:53
 msgid "Activities"
 msgstr ""
 
@@ -3597,9 +3657,11 @@ msgid "Check Documentation"
 msgstr ""
 
 #: includes/modules/filters/class-yatra-module-filters.php:97
-#: includes/modules/filters/includes/sections/class-yatra-module-filter-section-duration.php:42
-#: includes/modules/filters/includes/sections/class-yatra-module-filter-section-duration.php:43
-#: includes/template-tags.php:184 includes/template-tags.php:1183
+#: includes/modules/filters/includes/sections/class-yatra-module-filter-section-duration.php:44
+#: includes/modules/filters/includes/sections/class-yatra-module-filter-section-duration.php:45
+#: includes/template-tags.php:184 includes/template-tags.php:1226
+#: templates/parts/advanced-search.php:96
+#: templates/parts/advanced-search.php:97
 msgid "Days"
 msgstr ""
 
@@ -3611,20 +3673,19 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:47
+#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:51
 msgid "Filter Criteria"
 msgstr ""
 
-#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:52
+#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:59
 msgid "Clear filter"
 msgstr ""
 
-#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:63
-#: includes/modules/filters/includes/class-yatra-module-filter-top.php:138
-msgid "Search …"
+#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:72
+msgid "Type keyword here.."
 msgstr ""
 
-#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:96
+#: includes/modules/filters/includes/class-yatra-module-filter-sidebar.php:106
 #: includes/modules/status/list-tables/class-yatra-admin-log-list-table.php:215
 msgid "Filter"
 msgstr ""
@@ -3633,8 +3694,12 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
+#: includes/modules/filters/includes/class-yatra-module-filter-top.php:138
+msgid "Search …"
+msgstr ""
+
 #: includes/modules/filters/includes/sections/class-yatra-module-filter-section-duration.php:7
-#: templates/tour/additional.php:7
+#: templates/parts/advanced-search.php:83 templates/tour/additional.php:7
 msgid "Duration"
 msgstr ""
 
@@ -3670,11 +3735,11 @@ msgstr ""
 msgid "Sort by name: z - a"
 msgstr ""
 
-#: includes/modules/status/class-yatra-module-status.php:35
+#: includes/modules/status/class-yatra-module-status.php:36
 msgid "System Status"
 msgstr ""
 
-#: includes/modules/status/class-yatra-module-status.php:37
+#: includes/modules/status/class-yatra-module-status.php:38
 msgid "Logs"
 msgstr ""
 
@@ -3761,12 +3826,12 @@ msgid "cURL installed but unable to retrieve version."
 msgstr ""
 
 #: includes/modules/status/sections/class-yatra-module-section-system-status.php:683
-#: includes/modules/status/templates/html-admin-page-status-report.php:735
+#: includes/modules/status/templates/html-admin-page-status-report.php:716
 msgid "Visit plugin homepage"
 msgstr ""
 
 #: includes/modules/status/sections/class-yatra-module-section-system-status.php:692
-#: includes/modules/status/templates/html-admin-page-status-report.php:878
+#: includes/modules/status/templates/html-admin-page-status-report.php:859
 #. translators: 1: current version. 2: latest version
 msgid "%1$s (update to version %2$s is available)"
 msgstr ""
@@ -3781,7 +3846,7 @@ msgid "Installed version not tested with active version of Yatra %s"
 msgstr ""
 
 #: includes/modules/status/sections/class-yatra-module-section-system-status.php:715
-#: includes/modules/status/templates/html-admin-page-status-report.php:744
+#: includes/modules/status/templates/html-admin-page-status-report.php:725
 #. translators: %s: plugin author
 msgid "by %s"
 msgstr ""
@@ -4081,134 +4146,118 @@ msgid ""
 msgstr ""
 
 #: includes/modules/status/templates/html-admin-page-status-report.php:366
-msgid "SoapClient"
-msgstr ""
-
-#: includes/modules/status/templates/html-admin-page-status-report.php:370
-msgid ""
-"Some webservices like shipping use SOAP to get information from remote "
-"servers, for example, live shipping quotes from FedEx require SOAP to be "
-"installed."
-msgstr ""
-
-#: includes/modules/status/templates/html-admin-page-status-report.php:379
-#. Translators: %s classname and link.
-msgid "Your server does not have the %s class enabled."
-msgstr ""
-
-#: includes/modules/status/templates/html-admin-page-status-report.php:385
 msgid "DOMDocument"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:388
+#: includes/modules/status/templates/html-admin-page-status-report.php:369
 msgid "HTML/Multipart emails use DOMDocument to generate inline CSS in templates."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:397
+#: includes/modules/status/templates/html-admin-page-status-report.php:378
 #. Translators: %s: classname and link.
 msgid ""
 "Your server does not have the %s class enabled - HTML/Multipart emails, and "
 "also some extensions, will not work without DOMDocument."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:403
+#: includes/modules/status/templates/html-admin-page-status-report.php:384
 msgid "GZip"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:406
+#: includes/modules/status/templates/html-admin-page-status-report.php:387
 msgid "GZip (gzopen) is used to open the GEOIP database from MaxMind."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:415
+#: includes/modules/status/templates/html-admin-page-status-report.php:396
 #. Translators: %s: classname and link.
 msgid ""
 "Your server does not support the %s function - this is required to use the "
 "GeoIP database from MaxMind."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:421
+#: includes/modules/status/templates/html-admin-page-status-report.php:402
 msgid "Multibyte string"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:424
+#: includes/modules/status/templates/html-admin-page-status-report.php:405
 msgid ""
 "Multibyte String (mbstring) is used to convert character encoding, like for "
 "emails or converting characters to lowercase."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:433
+#: includes/modules/status/templates/html-admin-page-status-report.php:414
 #. Translators: %s: classname and link.
 msgid ""
 "Your server does not support the %s functions - this is required for better "
 "character encoding. Some fallbacks will be used instead for it."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:439
+#: includes/modules/status/templates/html-admin-page-status-report.php:420
 msgid "Remote post"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:442
+#: includes/modules/status/templates/html-admin-page-status-report.php:423
 msgid ""
 "PayPal uses this method of communicating when sending back transaction "
 "information."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:451
-#: includes/modules/status/templates/html-admin-page-status-report.php:469
+#: includes/modules/status/templates/html-admin-page-status-report.php:432
+#: includes/modules/status/templates/html-admin-page-status-report.php:450
 #. Translators: %s: function name.
 msgid "%s failed. Contact your hosting provider."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:457
+#: includes/modules/status/templates/html-admin-page-status-report.php:438
 msgid "Remote get"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:460
+#: includes/modules/status/templates/html-admin-page-status-report.php:441
 msgid ""
 "Yatra plugins may use this method of communication when checking for plugin "
 "updates."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:520
+#: includes/modules/status/templates/html-admin-page-status-report.php:501
 msgid "Database prefix"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:526
+#: includes/modules/status/templates/html-admin-page-status-report.php:507
 #. Translators: %1$s: Database prefix, %2$s: Docs link.
 msgid "%1$s - We recommend using a prefix with less than 20 characters. See: %2$s"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:526
+#: includes/modules/status/templates/html-admin-page-status-report.php:507
 msgid "How to update your database table prefix"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:536
+#: includes/modules/status/templates/html-admin-page-status-report.php:517
 msgid "Total Database Size"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:542
+#: includes/modules/status/templates/html-admin-page-status-report.php:523
 msgid "Database Data Size"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:548
+#: includes/modules/status/templates/html-admin-page-status-report.php:529
 msgid "Database Index Size"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:562
+#: includes/modules/status/templates/html-admin-page-status-report.php:543
 msgid "Table does not exist"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:565
-#: includes/modules/status/templates/html-admin-page-status-report.php:579
+#: includes/modules/status/templates/html-admin-page-status-report.php:546
+#: includes/modules/status/templates/html-admin-page-status-report.php:560
 #. Translators: %1$f: Table size, %2$f: Index size, %3$s Engine.
 msgid "Data: %1$.2fMB + Index: %2$.2fMB + Engine %3$s"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:586
+#: includes/modules/status/templates/html-admin-page-status-report.php:567
 msgid "Database information:"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:590
+#: includes/modules/status/templates/html-admin-page-status-report.php:571
 msgid ""
 "Unable to retrieve database information. Usually, this is not a problem, "
 "and it only means that your install is using a class that replaces the "
@@ -4216,160 +4265,160 @@ msgid ""
 "database information."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:605
+#: includes/modules/status/templates/html-admin-page-status-report.php:586
 msgid "Post Type Counts"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:626
+#: includes/modules/status/templates/html-admin-page-status-report.php:607
 msgid "Security"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:631
+#: includes/modules/status/templates/html-admin-page-status-report.php:612
 msgid "Secure connection (HTTPS)"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:636
+#: includes/modules/status/templates/html-admin-page-status-report.php:617
 msgid "Is the connection to your site secure?"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:645
+#: includes/modules/status/templates/html-admin-page-status-report.php:626
 #. Translators: %s: docs link.
 msgid "Your site is not using HTTPS"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:652
+#: includes/modules/status/templates/html-admin-page-status-report.php:633
 msgid "Hide errors from visitors"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:654
+#: includes/modules/status/templates/html-admin-page-status-report.php:635
 msgid ""
 "Error messages can contain sensitive information about your site "
 "environment. These should be hidden from untrusted visitors."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:661
+#: includes/modules/status/templates/html-admin-page-status-report.php:642
 msgid "Error messages should not be shown to visitors."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:672
+#: includes/modules/status/templates/html-admin-page-status-report.php:653
 msgid "Active Plugins"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:683
+#: includes/modules/status/templates/html-admin-page-status-report.php:664
 msgid "Inactive Plugins"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:699
+#: includes/modules/status/templates/html-admin-page-status-report.php:680
 msgid "Dropin Plugins"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:726
+#: includes/modules/status/templates/html-admin-page-status-report.php:707
 msgid "Must Use Plugins"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:764
+#: includes/modules/status/templates/html-admin-page-status-report.php:745
 msgid ""
 "What currency prices are listed and which currency gateways will take "
 "payments in."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:770
+#: includes/modules/status/templates/html-admin-page-status-report.php:751
 msgid "Currency position"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:772
+#: includes/modules/status/templates/html-admin-page-status-report.php:753
 msgid "The position of the currency symbol."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:777
+#: includes/modules/status/templates/html-admin-page-status-report.php:758
 msgid "Thousand separator"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:779
+#: includes/modules/status/templates/html-admin-page-status-report.php:760
 msgid "The thousand separator of displayed prices."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:784
+#: includes/modules/status/templates/html-admin-page-status-report.php:765
 msgid "Decimal separator"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:786
+#: includes/modules/status/templates/html-admin-page-status-report.php:767
 msgid "The decimal separator of displayed prices."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:793
+#: includes/modules/status/templates/html-admin-page-status-report.php:774
 msgid "The number of decimal points shown in displayed prices."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:803
+#: includes/modules/status/templates/html-admin-page-status-report.php:784
 msgid "Yatra Pages"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:815
+#: includes/modules/status/templates/html-admin-page-status-report.php:796
 #. Translators: %s: page name.
 msgid "Edit %s page"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:825
+#: includes/modules/status/templates/html-admin-page-status-report.php:806
 #. Translators: %s: page name.
 msgid "The URL of your %s page (along with the Page ID)."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:830
+#: includes/modules/status/templates/html-admin-page-status-report.php:811
 msgid "Page not set"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:833
+#: includes/modules/status/templates/html-admin-page-status-report.php:814
 msgid "Page ID is set, but the page does not exist"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:837
+#: includes/modules/status/templates/html-admin-page-status-report.php:818
 #. Translators: %s: docs link.
 msgid "Page visibility should be <a href=\"%s\" target=\"_blank\">public</a>"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:844
+#: includes/modules/status/templates/html-admin-page-status-report.php:825
 #. Translators: %1$s: shortcode text, %2$s: block slug.
 msgid "Page does not contain the %1$s shortcode or the %2$s block."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:844
+#: includes/modules/status/templates/html-admin-page-status-report.php:825
 msgid "Page does not contain the %s shortcode."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:862
+#: includes/modules/status/templates/html-admin-page-status-report.php:843
 msgid "Theme"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:868
+#: includes/modules/status/templates/html-admin-page-status-report.php:849
 msgid "The name of the current active theme."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:872
+#: includes/modules/status/templates/html-admin-page-status-report.php:853
 msgid "Version"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:873
+#: includes/modules/status/templates/html-admin-page-status-report.php:854
 msgid "The installed version of the current active theme."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:886
+#: includes/modules/status/templates/html-admin-page-status-report.php:867
 msgid "Author URL"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:887
+#: includes/modules/status/templates/html-admin-page-status-report.php:868
 msgid "The theme developers URL."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:891
+#: includes/modules/status/templates/html-admin-page-status-report.php:872
 msgid "Child theme"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:892
+#: includes/modules/status/templates/html-admin-page-status-report.php:873
 msgid "Displays whether or not the current theme is a child theme."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:899
+#: includes/modules/status/templates/html-admin-page-status-report.php:880
 #. Translators: %s docs link.
 msgid ""
 "If you are modifying Yatra on a parent theme that you did not build "
@@ -4377,84 +4426,84 @@ msgid ""
 "target=\"_blank\">How to create a child theme</a>"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:906
+#: includes/modules/status/templates/html-admin-page-status-report.php:887
 msgid "Parent theme name"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:907
+#: includes/modules/status/templates/html-admin-page-status-report.php:888
 msgid "The name of the parent theme."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:911
+#: includes/modules/status/templates/html-admin-page-status-report.php:892
 msgid "Parent theme version"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:913
+#: includes/modules/status/templates/html-admin-page-status-report.php:894
 msgid "The installed version of the parent theme."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:919
+#: includes/modules/status/templates/html-admin-page-status-report.php:900
 #. translators: %s: parent theme latest version
 msgid "%s is available"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:925
+#: includes/modules/status/templates/html-admin-page-status-report.php:906
 msgid "Parent theme author URL"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:928
+#: includes/modules/status/templates/html-admin-page-status-report.php:909
 msgid "The parent theme developers URL."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:938
+#: includes/modules/status/templates/html-admin-page-status-report.php:919
 msgid "Templates"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:941
+#: includes/modules/status/templates/html-admin-page-status-report.php:922
 msgid ""
 "This section shows any files that are overriding the default Yatra template "
 "pages."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:949
+#: includes/modules/status/templates/html-admin-page-status-report.php:930
 msgid "Archive template"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:951
+#: includes/modules/status/templates/html-admin-page-status-report.php:932
 msgid ""
 "Your theme has a yatra.php file, you will not be able to override the "
 "yatra/archive-product.php custom template since yatra.php has priority over "
 "archive-product.php. This is intended to prevent display issues."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:956
-#: includes/modules/status/templates/html-admin-page-status-report.php:985
+#: includes/modules/status/templates/html-admin-page-status-report.php:937
+#: includes/modules/status/templates/html-admin-page-status-report.php:966
 msgid "Overrides"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:967
+#: includes/modules/status/templates/html-admin-page-status-report.php:948
 #. Translators: %1$s: Template name, %2$s: Template version, %3$s: Core
 #. version.
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:993
+#: includes/modules/status/templates/html-admin-page-status-report.php:974
 msgid "Outdated templates"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:1000
+#: includes/modules/status/templates/html-admin-page-status-report.php:981
 msgid "Learn how to update"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:1014
+#: includes/modules/status/templates/html-admin-page-status-report.php:995
 msgid "Status Report Information"
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:1016
+#: includes/modules/status/templates/html-admin-page-status-report.php:997
 msgid "This section shows information about this status report."
 msgstr ""
 
-#: includes/modules/status/templates/html-admin-page-status-report.php:1024
+#: includes/modules/status/templates/html-admin-page-status-report.php:1005
 msgid "Generated at"
 msgstr ""
 
@@ -4505,7 +4554,7 @@ msgid "Paypal Standard"
 msgstr ""
 
 #: includes/shortcodes/class-yatra-shortcode-checkout.php:69
-#: templates/tmpl-checkout.php:6
+#: templates/tmpl-checkout.php:9
 msgid "Your cart is empty. Please add any of the tour on the cart first."
 msgstr ""
 
@@ -4623,6 +4672,7 @@ msgstr ""
 
 #: includes/taxonomy/class-yatra-taxonomy-destination.php:71
 #: includes/taxonomy/class-yatra-taxonomy-destination.php:80
+#: templates/parts/advanced-search.php:24
 msgid "Destination"
 msgstr ""
 
@@ -4663,7 +4713,7 @@ msgstr ""
 msgid ",&nbsp;"
 msgstr ""
 
-#: includes/template-tags.php:189 includes/template-tags.php:1187
+#: includes/template-tags.php:189 includes/template-tags.php:1230
 msgid "Nights"
 msgstr ""
 
@@ -4800,87 +4850,103 @@ msgstr ""
 msgid "Tour Attributes"
 msgstr ""
 
-#: includes/template-tags.php:666
-msgid "Fixed Departure"
+#: includes/template-tags.php:667
+msgid "External tour URL"
 msgstr ""
 
-#: includes/template-tags.php:668
-msgid ""
-"This option let you enable/disable fix depdeparture option for this tour "
-"package. "
+#: includes/template-tags.php:669
+msgid "Enter the external URL to the tour package. "
 msgstr ""
 
-#: includes/template-tags.php:676
-msgid "Tour Availability Date Ranges"
+#: includes/template-tags.php:680
+msgid "Button text"
 msgstr ""
 
-#: includes/template-tags.php:677
-msgid ""
-"You can choose date range slot for this tour availability. Do not add any "
-"date range slot to show this tour on all dates."
-msgstr ""
-
-#: includes/template-tags.php:687
-msgid "Tour Duration Days"
-msgstr ""
-
-#: includes/template-tags.php:688
-msgid "Total duration days for this tour"
+#: includes/template-tags.php:682
+msgid "This text will be shown on the button linking to the external tour package "
 msgstr ""
 
 #: includes/template-tags.php:692
-msgid "Number of days"
-msgstr ""
-
-#: includes/template-tags.php:701
-msgid "Tour Duration Nights"
-msgstr ""
-
-#: includes/template-tags.php:705
-msgid "Number of nights"
-msgstr ""
-
-#: includes/template-tags.php:727
 msgid "Feature this tour"
 msgstr ""
 
-#: includes/template-tags.php:729
+#: includes/template-tags.php:694
 msgid "This option let you enable/disable feature option for this tour package. "
 msgstr ""
 
-#: includes/template-tags.php:738
+#: includes/template-tags.php:720
 msgid ""
 "Minimum number of people per booking. Leave it blank to ignore minimum "
 "limit per booking."
 msgstr ""
 
-#: includes/template-tags.php:749
+#: includes/template-tags.php:731
 msgid ""
 "Maximum number of people per booking. Leave it blank to ignore maximum "
 "limit per booking."
 msgstr ""
 
-#: includes/template-tags.php:761 includes/template-tags.php:762
+#: includes/template-tags.php:743 includes/template-tags.php:744
 msgid "Maximum number of traveller"
 msgstr ""
 
-#: includes/template-tags.php:766
+#: includes/template-tags.php:748
 msgid "Maximum number of traveller for this tour package."
 msgstr ""
 
-#: includes/template-tags.php:828
+#: includes/template-tags.php:784
+msgid "Fixed Departure"
+msgstr ""
+
+#: includes/template-tags.php:786
+msgid ""
+"This option let you enable/disable fix depdeparture option for this tour "
+"package. "
+msgstr ""
+
+#: includes/template-tags.php:795
+msgid "Tour Availability Date Ranges"
+msgstr ""
+
+#: includes/template-tags.php:796
+msgid ""
+"You can choose date range slot for this tour availability. Do not add any "
+"date range slot to show this tour on all dates."
+msgstr ""
+
+#: includes/template-tags.php:806
+msgid "Tour Duration Days"
+msgstr ""
+
+#: includes/template-tags.php:807
+msgid "Total duration days for this tour"
+msgstr ""
+
+#: includes/template-tags.php:811
+msgid "Number of days"
+msgstr ""
+
+#: includes/template-tags.php:820
+msgid "Tour Duration Nights"
+msgstr ""
+
+#: includes/template-tags.php:824
+msgid "Number of nights"
+msgstr ""
+
+#: includes/template-tags.php:871
 msgid "Tour Price- Regular (%s)"
 msgstr ""
 
-#: includes/template-tags.php:832
+#: includes/template-tags.php:875
 msgid "Tour Price - Regular (%s)"
 msgstr ""
 
-#: includes/template-tags.php:838
+#: includes/template-tags.php:881
 msgid "Tour Price- Sales Price (%s)"
 msgstr ""
 
-#: includes/template-tags.php:842
+#: includes/template-tags.php:885
 msgid ""
 "Tour Price - Sales Price (%s). Leave it empty if you do not want to show "
 "sales price."
@@ -5009,27 +5075,27 @@ msgstr ""
 msgid "Taxonomy (%s) not found"
 msgstr ""
 
-#: includes/yatra-html-functions.php:374
+#: includes/yatra-html-functions.php:377
 msgid "View Privacy Policy"
 msgstr ""
 
-#: includes/yatra-html-functions.php:383
+#: includes/yatra-html-functions.php:386
 msgid "Privacy policy page is not setup properly."
 msgstr ""
 
-#: includes/yatra-html-functions.php:419
+#: includes/yatra-html-functions.php:426
 msgid "View Terms & Conditions"
 msgstr ""
 
-#: includes/yatra-html-functions.php:428
+#: includes/yatra-html-functions.php:435
 msgid "Terms and conditions page is not setup properly."
 msgstr ""
 
-#: includes/yatra-html-functions.php:521
+#: includes/yatra-html-functions.php:528
 msgid "Please select any of the month"
 msgstr ""
 
-#: includes/yatra-html-functions.php:559
+#: includes/yatra-html-functions.php:566
 msgid "Not available any dates on "
 msgstr ""
 
@@ -5039,6 +5105,10 @@ msgstr ""
 
 #: includes/yatra-template-functions.php:9
 msgid "Account"
+msgstr ""
+
+#: includes/yatra-template-functions.php:12
+msgid "Dashboard"
 msgstr ""
 
 #: includes/yatra-template-functions.php:16
@@ -5093,6 +5163,7 @@ msgid "Total Price: "
 msgstr ""
 
 #: templates/myaccount/tmpl-booking-item.php:61
+#: templates/tmpl-mini-cart-table.php:54
 msgid "Number of person"
 msgstr ""
 
@@ -5211,6 +5282,30 @@ msgstr ""
 msgid "Make Payment "
 msgstr ""
 
+#: templates/parts/advanced-search.php:17
+msgid "Type search keyword here.."
+msgstr ""
+
+#: templates/parts/advanced-search.php:28
+msgid "Pick a destination"
+msgstr ""
+
+#: templates/parts/advanced-search.php:57
+msgid "Choose an activity"
+msgstr ""
+
+#: templates/parts/advanced-search.php:86
+msgid "Trip duration"
+msgstr ""
+
+#: templates/parts/advanced-search.php:107
+msgid "Budget"
+msgstr ""
+
+#: templates/parts/advanced-search.php:110
+msgid "Your budget range"
+msgstr ""
+
 #: templates/parts/content-none.php:16
 msgid "Nothing Found"
 msgstr ""
@@ -5245,7 +5340,7 @@ msgstr ""
 msgid "From "
 msgstr ""
 
-#: templates/parts/price.php:7 templates/tour/sidebar.php:18
+#: templates/parts/price.php:7 templates/tour/sidebar.php:22
 msgid "Free"
 msgstr ""
 
@@ -5254,15 +5349,28 @@ msgid "Person - Per - Pricing"
 msgstr ""
 
 #: templates/tmpl-cart-table.php:90
-msgid "Apply coupon"
+msgid "Apply Coupon"
 msgstr ""
 
 #: templates/tmpl-cart-table.php:109 templates/tmpl-cart-table.php:112
+#: templates/tmpl-mini-cart-table.php:78 templates/tmpl-mini-cart-table.php:81
 msgid "Sub Total"
 msgstr ""
 
 #: templates/tmpl-cart-table.php:150
 msgid "[Remove]"
+msgstr ""
+
+#: templates/tmpl-mini-cart-table.php:16
+msgid "Persons"
+msgstr ""
+
+#: templates/tmpl-mini-cart.php:23
+msgid "You have %d items on the cart"
+msgstr ""
+
+#: templates/tmpl-mini-cart.php:35
+msgid "View Cart"
 msgstr ""
 
 #: templates/tour/additional.php:28
@@ -5273,7 +5381,7 @@ msgstr ""
 msgid "Min Pax"
 msgstr ""
 
-#: templates/tour/book-now-button.php:2
+#: templates/tour/book-now-button.php:6
 msgid "Book now"
 msgstr ""
 
@@ -5281,7 +5389,7 @@ msgstr ""
 msgid "Please pick the date"
 msgstr ""
 
-#: templates/tour/sidebar.php:16
+#: templates/tour/sidebar.php:20
 msgid " from "
 msgstr ""
 
@@ -5325,7 +5433,7 @@ msgctxt "slug"
 msgid "attributes"
 msgstr ""
 
-#: includes/classes/class-yatra-core-tour-availability.php:708
+#: includes/classes/class-yatra-core-tour-availability.php:722
 #. translators: 1: Current page, 2: Total pages.
 msgctxt "paging"
 msgid "%1$s of %2$s"
