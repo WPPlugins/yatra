@@ -93,7 +93,7 @@ final class Yatra_Admin
 
     public function promotional_offer()
     {
-        return;
+return;
         if (!current_user_can('manage_yatra')) {
             return;
         }
@@ -395,7 +395,7 @@ final class Yatra_Admin
             esc_url(
                 add_query_arg(
                     ['page' => 'yatra-settings'],
-                    admin_url('edit.php?post_type=tour')
+                    admin_url('admin.php')
                 )
             ),
             esc_attr__('Go to Yatra Settings page', 'yatra'),

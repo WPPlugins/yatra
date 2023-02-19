@@ -90,8 +90,8 @@ class Tracking
      */
     public function handshake_and_request_api()
     {
-        $this->request_api(true, true); // for Handshake
-        $this->request_api(true); // For Request
+        $this->request_api(true); //handshake
+        $this->request_api(); // For Request
 
 
     }
@@ -173,13 +173,14 @@ class Tracking
             ? $_SERVER['SERVER_SOFTWARE']
             : '';
 
+        $installed_date = date('Y-m-d H:i:s', get_option('yatra_install_date', strtotime($date)));
         // Setup data.
         $data = array(
             'php_version' => phpversion(),
             'yatra_version' => YATRA_VERSION,
             'wp_version' => get_bloginfo('version'),
             'server' => $server,
-            'install_date' => $date,
+            'install_date' => $installed_date,
             'multisite' => is_multisite(),
             'url' => home_url(),
             'theme' => $theme,
@@ -204,7 +205,7 @@ class Tracking
 
         $data['active_plugins'] = $active_plugins;
         $data['inactive_plugins'] = $plugins;
-        $data['active_gateways'] = array_keys(yatra_get_active_payment_gateways());
+        $data['active_gateways'] = yatra_get_active_payment_gateways();
         $data['tours'] = wp_count_posts('tour')->publish;
         $data['locale'] = get_locale();
         return $data;
@@ -266,16 +267,15 @@ class Tracking
      *
      * @access public
      *
-     * @param bool $override If we should override the tracking setting.
      * @param bool $do_handshake If it is just handshake to get secret key.
      *
      * @return void|mixed
      * @since 2.1.12
      */
-    public function request_api($override = false, $do_handshake = false)
+    public function request_api($do_handshake = false)
     {
 
-        if (!$this->get_opt_data('allow_tracking') && !$override) {
+        if (!$this->get_opt_data('allow_tracking')) {
             return false;
         }
 
@@ -400,6 +400,9 @@ class Tracking
     {
 
         if (!wp_doing_cron()) {
+            return;
+        }
+        if (!$this->get_opt_data('allow_tracking')) {
             return;
         }
         add_action('yatra_weekly_scheduled_events', array($this, 'handshake_and_request_api'));

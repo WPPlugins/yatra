@@ -558,7 +558,11 @@ if (!function_exists('yatra_booking_smart_tags')) {
 
         $smart_tags['booking_status'] = '';
 
+        $smart_tags['total_number_of_persons'] = '';
+
         $tour_lists = array();
+
+        $total_number_of_persons = 0;
 
         if ($booking_id > 0) {
 
@@ -582,13 +586,21 @@ if (!function_exists('yatra_booking_smart_tags')) {
 
             $smart_tags['net_booking_price'] = yatra_get_price(yatra_get_current_currency_symbol($booking->get_currency_code()), $booking->get_total(true));
 
+            $smart_tags['gross_booking_price'] = yatra_get_price(yatra_get_current_currency_symbol($booking->get_currency_code()), $booking->get_total());
+
+            $smart_tags['discount'] = yatra_get_price(yatra_get_current_currency_symbol($booking->get_currency_code()), $booking->get_discount_amount());
+
             foreach ($booking_meta as $tour_id => $meta) {
 
                 $booked_date = $meta['yatra_selected_date'] ?? '';
 
                 $number_of_person = $meta['number_of_person'] ?? '';
 
+                $total_tour_price = $meta['total_tour_price'] ?? '';
+
                 $number_of_person = is_array($number_of_person) ? array_sum($number_of_person) : $number_of_person;
+
+                $total_number_of_persons += absint($number_of_person);
 
                 $tour_list = array();
 
@@ -598,6 +610,8 @@ if (!function_exists('yatra_booking_smart_tags')) {
 
                 $tour_list['number_of_person'] = $number_of_person;
 
+                $tour_list['total_tour_price'] = yatra_get_price(yatra_get_current_currency_symbol($booking->get_currency_code()), $total_tour_price);
+
                 array_push($tour_lists, $tour_list);
             }
 
@@ -605,9 +619,13 @@ if (!function_exists('yatra_booking_smart_tags')) {
 
         $smart_tags['tour_lists'] = $tour_lists;
 
+        $smart_tags['booking_tours_count'] = count($tour_lists);
+
+        $smart_tags['total_number_of_persons'] = $total_number_of_persons;
+
         return apply_filters(
-            'yatra_booking_smart_tags',
-            $smart_tags
+            'yatra_booking_smart_tags', $smart_tags,
+            ['booking_id' => $booking_id]
         );
     }
 }
@@ -640,8 +658,8 @@ if (!function_exists('yatra_customer_smart_tags')) {
         }
 
         return apply_filters(
-            'yatra_customer_smart_tags',
-            $smart_tags
+            'yatra_customer_smart_tags', $smart_tags,
+            ['booking_id' => $booking_id]
         );
     }
 }
@@ -689,7 +707,7 @@ if (!function_exists('yatra_maybe_parse_smart_tags')) {
     function yatra_maybe_parse_smart_tags($all_smart_tags = array(), $content = '')
     {
 
-
+        //For Back Compatibility
         $content = str_replace("{{tour_lists}}", "{{tour_lists_loop_start}}{{tour_name}}{{tour_lists_loop_end}}", $content);
 
         $looped_content = yatra_get_string_between($content, '{{tour_lists_loop_start}}', '{{tour_lists_loop_end}}');
@@ -698,6 +716,8 @@ if (!function_exists('yatra_maybe_parse_smart_tags')) {
         foreach ($all_smart_tags as $tag => $tag_value) {
 
             $content = yatra_parse_smart_tag_item($tag, $tag_value, $content);
+
+            $looped_content = yatra_parse_smart_tag_item($tag, $tag_value, $looped_content);
 
         }
         $parsed_looped_content = array();
@@ -764,7 +784,7 @@ if (!function_exists('yatra_all_smart_tags')) {
 
         $all_tags = array_merge($yatra_global_smart_tags, $yatra_booking_smart_tags, $yatra_customer_smart_tags);
 
-        return apply_filters('yatra_all_smart_tags', $all_tags);
+        return apply_filters('yatra_all_smart_tags', $all_tags, ['booking_id' => $booking_id]);
     }
 }
 

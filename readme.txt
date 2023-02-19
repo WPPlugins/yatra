@@ -1,10 +1,10 @@
 === Best Travel Booking WordPress Plugin, Tour Booking System, Trip Booking WordPress Plugin - Yatra ===
-Contributors: Mantrabrain, ughimire1
+Contributors: MantraBrain, ughimire1
 Tags: travel-agency, travel, tour-booking, travel-booking, tour-operator
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.0
-Stable tag: 2.1.12
+Stable tag: 2.1.13
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -57,6 +57,7 @@ It's really simple & easy to create trip, itinerary & trekking packages with the
 * [Yatra Stripe](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-stripe)
 * [Yatra Authorize.Net](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-authorizenet)
 * [Yatra Razorpay](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-razorpay)
+* [Yatra 2Checkout](https://wpyatra.com/pricing/?ref=wordpress.org&addon=yatra-2checkout)
 
 == Other Premium Extensions/Addons ==
 
@@ -104,6 +105,10 @@ Shortcode for Search:
 * {{blog_info}} : Get blog info of a website
 * {{booking_code}} : Get booking code of specific booking
 * {{booking_status}} : Get current booking status of specific booking
+* {{booking_tours_count}} : Total tour count on  specific booking
+* {{total_number_of_persons}} : Get total number of persons on the specific booking.
+* {{gross_booking_price}} : Get current booking gross price of specific booking.
+* {{discount}} : Get discount amount of specific booking.
 * {{net_booking_price}} : Get current booking net price of specific booking.
 To show the tour list, You need to wrap as follows.
 You have to start and end tour_list_loop by using **{{tour_lists_loop_start}}** and **{{tour_lists_loop_end}}** to use the **{{tour_name}}**, **{{tour_date}}** and **{{number_of_person}}**.
@@ -111,6 +116,7 @@ You have to start and end tour_list_loop by using **{{tour_lists_loop_start}}** 
     * **{{tour_name}}** - Name of the particular tour
     * **{{tour_date}}**  - Tour Date ( which was selected by user while booking the tour package )
     * **{{number_of_person}}** - Number of person ( which was enter by user while booking the tour package )
+    * **{{total_tour_price}}** - Total tour price for individual tour
 * **{{tour_lists_loop_end}}**
 * {{customer_name}} : Get customer name of specific booking
 * {{customer_email}} : Get customer email of specific booking
@@ -132,7 +138,11 @@ You have to start and end tour_list_loop by using **{{tour_lists_loop_start}}** 
 * {{enquiry_date}} :  Date of enquiry form submission
 
 
+== YATRA SPECIFIC THEME ==
+* [Resa](https://wordpress.org/themes/resa/?ref=yatrapluginorg) by MantraBrain
+
 == COMPATIBLE THEMES ==
+* [Resa](https://wordpress.org/themes/resa/?ref=yatrapluginorg) by MantraBrain
 * [Blocksy](https://wordpress.org/themes/blocksy/?ref=yatrapluginorg) by creativethemeshq
 * [Kadence](https://wordpress.org/themes/kadence/) by Ben Ritner - Kadence WP
 
@@ -181,30 +191,17 @@ No, you don't need any coding skills. You can create unlimited tour packages wit
 
 == Changelog ==
 
-= 2.1.12 | 2022-11-10
-* Added - Show current version of addon on license manager
-* Added - Mini cart shortcode [yatra_mini_cart]
-* Added - Search shortcode [yatra_search]
-* Added - Disable booking option for each tour
-* Added - Tour type option added on each tour ( regular and external)
-* Added - Icon added on admin bar menu
-* Update - Separate menu on admin
-* Update - Session management restructured
-* Update - Button css update
-* Update - CSS color style update with css variable style
-* Update - Booking calendar design optimized
-* Update - Variable pricing design update
-* Update - Setup wizard design fixes
-* Update - Feature icon update on admin tour list table
-* Update - Update font awesome to Font Awesome 6.2.0
-* Fixed - Responsive issue fixed
-* Fixed - jQuery UI mobile slider not working on touch or drag issue fixed
-* Fixed - Made normal pagination design
-* Fixed - Figure css for single tour only
-* Fixed - Pagination issue resolved
-* Fixed - Upgrade to pro link issue fixed
-* Fixed - Coupon issue fixed
-* Fixed - Tab issue fixed
-* Removed - Remove unused content from status page
+= 2.1.13 | 2023-02-19
+* Added - Page header ( on admin ) for all yatra pages
+* Added - Order by date added on archive page
+* Added - New smart tag added
+* Added - Shortcode support on tabs & custom tabs
+* Added - CSS class added for sidebar filter blocks
+* Added - Powered by link added on email template
+* Update - Pagination icon issue fixed
+* Update - Email template design enhancement
+* Fixed - Setting link issue resolved
+* Fixed - Tour update message issue fixed
+* Fixed - Cart issue fixed
 
 
