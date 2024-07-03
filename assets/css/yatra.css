@@ -90,6 +90,13 @@
   float: right;
   cursor: pointer; }
 
+.yatra-tabs section.yatra-tab-content h3.tab-title .yatra-expand-collapse {
+  float: right;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: underline; }
+
 .yatra-field-wrap p {
   padding-left: 10px;
   padding-right: 10px; }
@@ -138,6 +145,12 @@
       .yatra-tabs.heading-and-content .yatra-tab-item .yatra-tab-content .tab-title .yatra-icon {
         float: right;
         cursor: pointer; }
+      .yatra-tabs.heading-and-content .yatra-tab-item .yatra-tab-content .tab-title .yatra-expand-collapse {
+        float: right;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 400;
+        text-decoration: underline; }
     .yatra-tabs.heading-and-content .yatra-tab-item .yatra-tab-content .cost-info-half li {
       line-height: unset; }
 
@@ -441,8 +454,8 @@ del {
   cursor: pointer; }
 
 .yatra-itinerary-list .itinerary-heading, .yatra-itinerary-list .faq-heading, .yatra-faq-list-item .itinerary-heading, .yatra-faq-list-item .faq-heading {
-  font-size: 20px;
-  font-weight: 500; }
+  font-size: 17px;
+  font-weight: 600; }
   .yatra-itinerary-list .itinerary-heading .fa, .yatra-itinerary-list .itinerary-heading svg, .yatra-itinerary-list .faq-heading .fa, .yatra-itinerary-list .faq-heading svg, .yatra-faq-list-item .itinerary-heading .fa, .yatra-faq-list-item .itinerary-heading svg, .yatra-faq-list-item .faq-heading .fa, .yatra-faq-list-item .faq-heading svg {
     float: right;
     cursor: pointer; }
