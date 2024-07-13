@@ -8,6 +8,7 @@
             bindEvents: function () {
                 var _that = this;
                 $('body').on('click', '.yatra-responsive-tab-title', _that.toggle_tabs);
+                _that.initSlider();
             },
             toggle_tabs: function (event) {
                 var _that = this;
@@ -28,6 +29,35 @@
 
                 }
 
+            },
+            initSlider: function () {
+
+                $('#yatra-tour-slider').lightSlider({
+                    gallery: true,
+                    adaptiveHeight: false,
+                    item: 1,
+                    loop: true,
+                    slideMargin: 0,
+                    thumbItem: 9,
+                    mode: 'fade',
+                    prevHtml: '<i class="fa fa-angle-left prev" aria-hidden="true"></i>',
+                    nextHtml: '<i class="fa fa-angle-right next" aria-hidden="true"></i>',
+                    onSliderLoad: function (el) {
+                        var maxHeight = 0,
+                            container = $(el),
+                            children = container.children();
+                        children.each(function () {
+                            var childHeight = $(this).height();
+                            if (childHeight > maxHeight) {
+                                maxHeight = childHeight;
+                            }
+                        });
+
+
+                        //container.height(500);
+                    }
+
+                });
             }
 
 

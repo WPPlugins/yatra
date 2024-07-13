@@ -1828,6 +1828,8 @@ del {
         display: none; }
       .yatra-tour-filter-sidebar .yatra-tour-filter-sidebar-inner .yatra-sidebar-filter-field ul.yatra-terms-list li.yatra-terms-more .show-less {
         display: none; }
+  .yatra-tour-filter-sidebar .yatra-tour-filter-sidebar-inner .yatra-sidebar-filter-field input[name="s"] {
+    width: 100%; }
   .yatra-tour-filter-sidebar .yatra-tour-filter-sidebar-inner .yatra-sidebar-filter-field:not(:last-child) {
     padding-bottom: 24px;
     margin-bottom: 24px;
@@ -2334,7 +2336,8 @@ body.single-tour .tour-thumbnail-inner img {
 body.single-tour figure {
   margin: 0; }
   body.single-tour figure img {
-    max-width: 100%; }
+    max-width: 100%;
+    height: auto; }
 
 .yatra-tour-additional-info {
   padding: 0;
@@ -2725,6 +2728,48 @@ body.single-tour figure {
   .yatra-calendar-date-listing ul.yatra-calendar-listing:after {
     content: "";
     clear: both; }
+
+.tour-slider {
+  width: 100%; }
+  .tour-slider ul {
+    list-style: none outside none;
+    padding: 0;
+    margin: 0; }
+  .tour-slider li {
+    display: block;
+    float: left;
+    margin-right: 6px;
+    cursor: pointer;
+    height: auto; }
+  .tour-slider img {
+    display: block;
+    height: 500px;
+    max-width: 100%;
+    width: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    margin: 0 auto;
+    border-radius: 10px; }
+  .tour-slider .lSSlideOuter .lSPager.lSGallery img {
+    border-radius: 0px; }
+  .tour-slider .lSAction .prev, .tour-slider .lSAction .next {
+    -webkit-tap-highlight-color: transparent;
+    color: #fff;
+    font-size: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    z-index: 99999; }
+  .tour-slider .lSAction > a {
+    background-image: none;
+    opacity: 1; }
+  .tour-slider #yatra-tour-slider:not(.lightSlider) li {
+    display: none; }
+    .tour-slider #yatra-tour-slider:not(.lightSlider) li:first-child {
+      display: block;
+      float: none;
+      margin: 0;
+      cursor: initial;
+      max-height: 500px;
+      overflow: hidden; }
 
 .yatra-shortcode-wrapper {
   max-width: 100%;

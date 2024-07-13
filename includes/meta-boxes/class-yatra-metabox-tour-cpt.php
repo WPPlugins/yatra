@@ -18,6 +18,11 @@ if (!class_exists('Yatra_Metabox_Tour_CPT')) {
             add_action('yatra_tour_meta_tab_content_attributes', array($this, 'attributes_tab_content'));
             add_action('yatra_tour_meta_tab_content_tour_tabs', array($this, 'tour_tabs_tab_content'));
 
+            //Featured Gallery
+
+
+            add_filter('admin_post_thumbnail_html', array($this, 'slider_meta'), 10, 3);
+
 
         }
 
@@ -350,6 +355,28 @@ if (!class_exists('Yatra_Metabox_Tour_CPT')) {
                 }
             }
 
+            // Slider Item & Enable Disable Code
+            $is_slider_enabled = isset($_POST['yatra_tour_enable_slider']) ? absint($_POST['yatra_tour_enable_slider']) : 0;
+
+            $slider_items_comma = isset($_POST['yatra_tour_slider_items']) ? sanitize_text_field($_POST['yatra_tour_slider_items']) : "";
+
+            $slider_item_array = explode(',', $slider_items_comma);
+
+            $slider_item_array = array_map('absint', $slider_item_array);
+
+
+            // Remove elements with value 0
+            $slider_item_array = array_filter($slider_item_array, function($value) {
+                return $value !== 0;
+            });
+
+            // Reindex array to maintain sequential keys if needed
+            $slider_item_array = array_values($slider_item_array);
+
+
+            update_post_meta($post_id, 'yatra_tour_slider_items', $slider_item_array);
+
+            update_post_meta($post_id, 'yatra_tour_enable_slider', $is_slider_enabled);
 
             do_action('yatra_after_tour_update', $post_id);
         }
@@ -636,6 +663,81 @@ if (!class_exists('Yatra_Metabox_Tour_CPT')) {
 
             return $content;
 
+
+        }
+
+        public function slider_meta($content, $post_id, $thumbnail_id)
+        {
+            if (get_post_type($post_id) !== 'tour') {
+                return $content;
+            }
+            ob_start();
+
+            $slider_item_array = get_post_meta($post_id, 'yatra_tour_slider_items', true);
+
+            $slider_item_array = is_array($slider_item_array) ? $slider_item_array : array();
+
+            $is_slider_enabled = (boolean)get_post_meta($post_id, 'yatra_tour_enable_slider', true);
+
+            $slider_items_comma = implode(',', $slider_item_array);
+
+            ?>
+
+            <div class="yatra-tour-slider-admin">
+                <p>
+                    <input class="widefat" id="yatra_tour_enable_slider" name="yatra_tour_enable_slider"
+                           type="checkbox" <?php checked($is_slider_enabled, true) ?>
+                           value="1">
+                    <label for="yatra_tour_enable_slider"><?php echo esc_html__("Enable tour slider", "yatra"); ?></label>
+                </p>
+                <div class="mb-admin-gallery <?php echo !$is_slider_enabled ? "hidden" : ""; ?> add-slider-item">
+                    <p><input class="widefat" id="yatra_tour_slider_items" name="yatra_tour_slider_items" type="hidden"
+                              value="<?php echo esc_attr($slider_items_comma); ?>">
+                    </p>
+                    <div class="mb-gallery-add-wrap">
+                        <a class="mb-gallery-add" href="#"
+                           data-uploader-title="<?php esc_attr_e('Add image(s) to gallery', 'yatra'); ?>"
+                           data-uploader-button-text="<?php esc_attr_e('Add image(s)', 'yatra'); ?>"
+                        >
+                            <img src="<?php echo YATRA_PLUGIN_URI; ?>/assets/images/upload-image.png"/>
+                            <h3><?php echo esc_html__('Drop your file here, or', 'yatra'); ?>
+                                <span><?php echo esc_html__('browse', 'yatra'); ?></span></h3>
+                            <p><?php echo esc_html__('Supports: JPG, JPEG, PNG', 'yatra'); ?></p>
+                        </a>
+                    </div>
+                    <ul class="mb-selected-gallery-list">
+                        <?php
+                        if (count($slider_item_array) > 0) {
+                            //wp_attachment_is_image
+
+                            for ($i = 0; $i < count($slider_item_array); $i++) {
+                                $src = wp_get_attachment_url($slider_item_array[$i]);
+                                if (wp_attachment_is_image($slider_item_array[$i]) && $src) {
+
+                                    echo '<li data-id="' . absint($slider_item_array[$i]) . '">';
+                                    echo '<div class="image-wrapper">';
+                                    echo '<div class="image-content">';
+                                    echo '<img src="' . esc_url_raw($src) . '" alt="">';
+                                    echo '<div class="image-overlay">';
+                                    echo '<a class="remove dashicons dashicons-trash"></a>';
+                                    echo '</div>';
+                                    echo '</div>';
+                                    echo '</div>';
+                                    echo '</li>';
+                                }
+                            }
+
+
+                        }
+                        ?>
+                    </ul>
+                </div>
+            </div>
+
+            <?php
+            $content .= ob_get_clean();
+
+            return $content;
 
         }
 

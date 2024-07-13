@@ -10,6 +10,7 @@ body.single-tour {
       .yatra-tour-meta {
         width: 100%;
         display: inline-block;
+
         .yatra-cat-links, .yatra-tour-duration {
           float: left;
         }
@@ -46,6 +47,7 @@ body.single-tour {
 
     img {
       max-width: 100%;
+      height:auto;
     }
   }
 }
@@ -427,3 +429,68 @@ body.single-tour {
 }
 
 @import "parts/calendar-date-listing";
+
+.tour-slider {
+  width: 100%;
+
+  ul {
+    list-style: none outside none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: block;
+    float: left;
+    margin-right: 6px;
+    cursor: pointer;
+    height:auto;
+    &.lslide.active{
+      //height:100%;
+
+    }
+  }
+
+  img {
+    display: block;
+    height: 500px;
+    max-width: 100%;
+    width:100%;
+    object-fit: cover;
+    margin:0 auto;
+    border-radius:10px;
+
+  }
+  .lSSlideOuter .lSPager.lSGallery img{
+    border-radius:0px;
+  }
+  .lSAction { 
+    .prev,.next{
+    -webkit-tap-highlight-color: transparent;
+    color: #fff;
+    font-size: 40px;
+    
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, .15);
+    z-index: 99999;
+    }
+    & > a
+    {
+    background-image:none;
+    opacity:1;
+    }
+}
+
+  #yatra-tour-slider:not(.lightSlider) li {
+    display: none;
+
+    &:first-child {
+      display: block;
+      float: none;
+      margin: 0;
+      cursor: initial;
+      max-height: 500px;
+      overflow:hidden;
+
+    }
+  }
+}

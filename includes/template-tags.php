@@ -68,6 +68,55 @@ if (!function_exists('yatra_tour_thumbnail')) {
     }
 }
 
+if (!function_exists('yatra_tour_slider')) {
+
+    function yatra_tour_slider()
+    {
+        $tour_id = get_the_ID();
+
+        $enable_slider = (boolean)get_post_meta($tour_id, 'yatra_tour_enable_slider', true);
+
+        if (!$enable_slider) {
+            return;
+        }
+
+        $slider_item_array = get_post_meta($tour_id, 'yatra_tour_slider_items', true);
+
+        if (!is_array($slider_item_array)) {
+            return;
+        }
+        if (count($slider_item_array) < 1) {
+            return;
+        }
+
+        ?>
+        <div class="tour-slider">
+
+            <ul id="yatra-tour-slider">
+                <?php
+                for ($item_array = 0; $item_array < count($slider_item_array); $item_array++) {
+
+                    $image_src = wp_get_attachment_url($slider_item_array[$item_array]);
+
+                    if (wp_attachment_is_image($slider_item_array[$item_array]) && $image_src) {
+
+                        ?>
+                        <li data-thumb="<?php echo wp_get_attachment_image_url($slider_item_array[$item_array]) ?>">
+                            <img src="<?php echo esc_url_raw($image_src) ?>"/>
+                        </li>
+                        <?php
+
+
+                    }
+
+                }
+                ?>
+            </ul>
+        </div>
+        <?php
+    }
+}
+
 if (!function_exists('yatra_entry_post_content')) {
 
     function yatra_entry_post_content()
@@ -459,7 +508,7 @@ if (!function_exists('yatra_tour_tab_default_configurations')) {
             ),
             'map' => array(
                 'label' => __('Map', 'yatra'),
-                'icon' => 'fas fa-directions',
+                'icon' => 'fa fa-map',
                 'options' =>
                     array(
                         'map_visibility' => array(
